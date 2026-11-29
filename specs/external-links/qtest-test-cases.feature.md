@@ -23,9 +23,9 @@ qTest never sees it.
 - and a url with no id, an id with no url, or a url that is not http or
   https blocks the save with a message instead of being saved half-done
 
-[test: the chip reads the program and the test case id : https://github.com/SpecDriven/specdriven-app/blob/main/tests/qtestLinks.test.ts#L303 ]
-[test: empty is no link; a whole one resolves; anything partial is an error : https://github.com/SpecDriven/specdriven-app/blob/main/tests/qtestLinks.test.ts#L288 ]
-[test: writes the test cases into the file while links are published : https://github.com/SpecDriven/specdriven-app/blob/main/tests/qtestLinks.test.ts#L223 ]
+[test: the chip reads the program and the test case id : https://github.com/SpecDriven/specdriven-app/blob/main/tests/qtestLinks.test.ts#L305 ]
+[test: empty is no link; a whole one resolves; anything partial is an error : https://github.com/SpecDriven/specdriven-app/blob/main/tests/qtestLinks.test.ts#L290 ]
+[test: writes the test cases into the file while links are published : https://github.com/SpecDriven/specdriven-app/blob/main/tests/qtestLinks.test.ts#L225 ]
 
 ## S2: Link a qTest test case to a scenario @v1 [proposed]
 
@@ -39,9 +39,9 @@ qTest never sees it.
 - and the field is there for a published scenario too, because the link is
   bookkeeping around the spec, not the spec
 
-[test: the autosave signature follows the test case : https://github.com/SpecDriven/specdriven-app/blob/main/tests/qtestLinks.test.ts#L315 ]
-[test: a published scenario's test case stays editable : https://github.com/SpecDriven/specdriven-app/blob/main/tests/qtestLinks.test.ts#L196 ]
-[test: publishing keeps the scenario's test case : https://github.com/SpecDriven/specdriven-app/blob/main/tests/qtestLinks.test.ts#L257 ]
+[test: the autosave signature follows the test case : https://github.com/SpecDriven/specdriven-app/blob/main/tests/qtestLinks.test.ts#L317 ]
+[test: a published scenario's test case stays editable : https://github.com/SpecDriven/specdriven-app/blob/main/tests/qtestLinks.test.ts#L198 ]
+[test: publishing keeps the scenario's test case : https://github.com/SpecDriven/specdriven-app/blob/main/tests/qtestLinks.test.ts#L259 ]
 
 ## S3: Publishing qTest links into projected feature (.md) files @v1 [proposed]
 
@@ -56,14 +56,14 @@ qTest never sees it.
   never as the ticket; the line may come before or after the ticket line
 - and a second qTest line under the same heading is ordinary content
 
-[test: is lifted into qtest, beside the ticket, under the heading it belongs to : https://github.com/SpecDriven/specdriven-app/blob/main/tests/qtestLinks.test.ts#L101 ]
-[test: survives a parse/serialize round trip : https://github.com/SpecDriven/specdriven-app/blob/main/tests/qtestLinks.test.ts#L115 ]
-[test: may come before the ticket line, and is written back after it : https://github.com/SpecDriven/specdriven-app/blob/main/tests/qtestLinks.test.ts#L121 ]
-[test: is told from a ticket by its program, whatever its case : https://github.com/SpecDriven/specdriven-app/blob/main/tests/qtestLinks.test.ts#L129 ]
-[test: a second qTest line is content, not a second link : https://github.com/SpecDriven/specdriven-app/blob/main/tests/qtestLinks.test.ts#L138 ]
-[test: is left out with the ticket links when links are not written : https://github.com/SpecDriven/specdriven-app/blob/main/tests/qtestLinks.test.ts#L144 ]
-[test: keeps them out of the projection while Publish external links is off : https://github.com/SpecDriven/specdriven-app/blob/main/tests/qtestLinks.test.ts#L162 ]
-[test: with links unpublished the file has none, but the editor sees and keeps them : https://github.com/SpecDriven/specdriven-app/blob/main/tests/qtestLinks.test.ts#L230 ]
+[test: is lifted into qtest, beside the ticket, under the heading it belongs to : https://github.com/SpecDriven/specdriven-app/blob/main/tests/qtestLinks.test.ts#L103 ]
+[test: survives a parse/serialize round trip : https://github.com/SpecDriven/specdriven-app/blob/main/tests/qtestLinks.test.ts#L117 ]
+[test: may come before the ticket line, and is written back after it : https://github.com/SpecDriven/specdriven-app/blob/main/tests/qtestLinks.test.ts#L123 ]
+[test: is told from a ticket by its program, whatever its case : https://github.com/SpecDriven/specdriven-app/blob/main/tests/qtestLinks.test.ts#L131 ]
+[test: a second qTest line is content, not a second link : https://github.com/SpecDriven/specdriven-app/blob/main/tests/qtestLinks.test.ts#L140 ]
+[test: is left out with the ticket links when links are not written : https://github.com/SpecDriven/specdriven-app/blob/main/tests/qtestLinks.test.ts#L146 ]
+[test: keeps them out of the projection while Publish external links is off : https://github.com/SpecDriven/specdriven-app/blob/main/tests/qtestLinks.test.ts#L164 ]
+[test: with links unpublished the file has none, but the editor sees and keeps them : https://github.com/SpecDriven/specdriven-app/blob/main/tests/qtestLinks.test.ts#L232 ]
 
 ## S4: qTest is reserved for test cases @v1 [proposed]
 
@@ -73,8 +73,8 @@ qTest never sees it.
 - Then: it is refused with a message, because a ticket written as
   [qTest:…](…) would be read back as the test case
 
-[test: a ticket can't be recorded under qTest, where it would read back as the test case : https://github.com/SpecDriven/specdriven-app/blob/main/tests/qtestLinks.test.ts#L307 ]
-[test: qTest can't be the project management tool : https://github.com/SpecDriven/specdriven-app/blob/main/tests/qtestLinks.test.ts#L376 ]
+[test: a ticket can't be recorded under qTest, where it would read back as the test case : https://github.com/SpecDriven/specdriven-app/blob/main/tests/qtestLinks.test.ts#L309 ]
+[test: qTest can't be the project management tool : https://github.com/SpecDriven/specdriven-app/blob/main/tests/qtestLinks.test.ts#L400 ]
 
 ## S5: Settings switch qTest test cases on @v1 [proposed]
 
@@ -82,13 +82,21 @@ qTest never sees it.
 - When: the user turns **qTest test cases** on
 - Then: features and scenarios offer a qTest link: a chip in the feature
   header, a field in the scenario editor, a chip on the scenario card
-- and it is off unless turned on; off is stored as an absent key
-- and turning it off hides the chip and field; links already recorded stay
-  in the documents, and in the files while "Publish external links" is on,
-  and show again when it is turned back on
+- and it is off unless turned on
+- and the switch is the qTest plugin's (app/plugins.feature.md): on puts
+  qTest in the open folder's plugins, where Settings → Plugins lists it,
+  and off takes it out — the switch itself is stored nowhere else
+- and a settings file from when qTest was built in, with the switch on,
+  keeps it on: qTest joins the plugins of every folder the file knows
+- and turning it off hides the chip and field, the ⋯ menu's qTest items
+  and the token; links already recorded stay in the documents, and in the
+  files while "Publish external links" is on, and show again when it is
+  turned back on
 
-[test: is off unless explicitly turned on : https://github.com/SpecDriven/specdriven-app/blob/main/tests/qtestLinks.test.ts#L355 ]
-[test: round-trips through the settings file, off stored as an absent key : https://github.com/SpecDriven/specdriven-app/blob/main/tests/qtestLinks.test.ts#L362 ]
+[test: is off unless explicitly turned on : https://github.com/SpecDriven/specdriven-app/blob/main/tests/qtestLinks.test.ts#L357 ]
+[test: turns the qTest plugin on and off in the folder's list, the switch itself stored nowhere : https://github.com/SpecDriven/specdriven-app/blob/main/tests/qtestLinks.test.ts#L368 ]
+[test: a settings file from when qTest was built in keeps it on, in every folder's list : https://github.com/SpecDriven/specdriven-app/blob/main/tests/qtestLinks.test.ts#L383 ]
+[test: its routes answer while qTest is on, and 404 while it is off : https://github.com/SpecDriven/specdriven-app/blob/main/tests/qtestPlugin.test.tsx#L90 ]
 
 ## S6: The links survive everything the markdown does @v1 [proposed]
 
@@ -104,10 +112,10 @@ qTest never sees it.
   side only stands
 - and replacing or clearing the test case leaves the ticket link alone
 
-[test: holds the qTest links and projects them back : https://github.com/SpecDriven/specdriven-app/blob/main/tests/qtestLinks.test.ts#L155 ]
-[test: reconcile sets, replaces and clears them — and a no-op stays one : https://github.com/SpecDriven/specdriven-app/blob/main/tests/qtestLinks.test.ts#L171 ]
-[test: a three-way merge keeps the side that changed it, ours when both did : https://github.com/SpecDriven/specdriven-app/blob/main/tests/qtestLinks.test.ts#L203 ]
-[test: a file in the other form is not drift; an edited test case is : https://github.com/SpecDriven/specdriven-app/blob/main/tests/qtestLinks.test.ts#L244 ]
+[test: holds the qTest links and projects them back : https://github.com/SpecDriven/specdriven-app/blob/main/tests/qtestLinks.test.ts#L157 ]
+[test: reconcile sets, replaces and clears them — and a no-op stays one : https://github.com/SpecDriven/specdriven-app/blob/main/tests/qtestLinks.test.ts#L173 ]
+[test: a three-way merge keeps the side that changed it, ours when both did : https://github.com/SpecDriven/specdriven-app/blob/main/tests/qtestLinks.test.ts#L205 ]
+[test: a file in the other form is not drift; an edited test case is : https://github.com/SpecDriven/specdriven-app/blob/main/tests/qtestLinks.test.ts#L246 ]
 
 ## S7: The test case id comes from the url when the url gives it away @v1 [proposed]
 
@@ -119,8 +127,8 @@ qTest never sees it.
 - and an id typed by hand is never replaced when the url changes; an id
   that came from the old url follows the new one
 
-[test: the id comes off the url only when the url spells it out : https://github.com/SpecDriven/specdriven-app/blob/main/tests/qtestLinks.test.ts#L270 ]
-[test: a url fills the id while it is empty or derived; a typed one stays : https://github.com/SpecDriven/specdriven-app/blob/main/tests/qtestLinks.test.ts#L279 ]
+[test: the id comes off the url only when the url spells it out : https://github.com/SpecDriven/specdriven-app/blob/main/tests/qtestLinks.test.ts#L272 ]
+[test: a url fills the id while it is empty or derived; a typed one stays : https://github.com/SpecDriven/specdriven-app/blob/main/tests/qtestLinks.test.ts#L281 ]
 
 ## S8: One qTest token is kept on this device @v1 [proposed]
 
@@ -144,19 +152,21 @@ qTest never sees it.
   key store in the desktop app — never settings.yaml or the data repo
 - and the hosted app, which keeps no device secrets, offers none of this
 
-[test: a token qTest accepts is kept, owner-only, and listed without the token : https://github.com/SpecDriven/specdriven-app/blob/main/tests/qtestPublish.test.ts#L344 ]
-[test: a token qTest refuses, or that sees no project, is not kept : https://github.com/SpecDriven/specdriven-app/blob/main/tests/qtestPublish.test.ts#L354 ]
-[test: a blank token or a url that is no site is refused before qTest is asked : https://github.com/SpecDriven/specdriven-app/blob/main/tests/qtestPublish.test.ts#L364 ]
-[test: a token pasted with a leading Bearer is kept as the token alone : https://github.com/SpecDriven/specdriven-app/blob/main/tests/qtestPublish.test.ts#L370 ]
-[test: a saved token replaces the site's last one, and can be removed : https://github.com/SpecDriven/specdriven-app/blob/main/tests/qtestPublish.test.ts#L378 ]
-[test: one token is kept, so saving one for another site replaces the last : https://github.com/SpecDriven/specdriven-app/blob/main/tests/qtestPublish.test.ts#L387 ]
-[test: a refused token leaves the saved one in place : https://github.com/SpecDriven/specdriven-app/blob/main/tests/qtestPublish.test.ts#L395 ]
-[test: the hosted app refuses qTest altogether : https://github.com/SpecDriven/specdriven-app/blob/main/tests/qtestPublish.test.ts#L766 ]
+[test: a token qTest accepts is kept, owner-only, and listed without the token : https://github.com/SpecDriven/specdriven-app/blob/main/tests/qtestPublish.test.ts#L351 ]
+[test: a token qTest refuses, or that sees no project, is not kept : https://github.com/SpecDriven/specdriven-app/blob/main/tests/qtestPublish.test.ts#L361 ]
+[test: a blank token or a url that is no site is refused before qTest is asked : https://github.com/SpecDriven/specdriven-app/blob/main/tests/qtestPublish.test.ts#L371 ]
+[test: a token pasted with a leading Bearer is kept as the token alone : https://github.com/SpecDriven/specdriven-app/blob/main/tests/qtestPublish.test.ts#L377 ]
+[test: a saved token replaces the site's last one, and can be removed : https://github.com/SpecDriven/specdriven-app/blob/main/tests/qtestPublish.test.ts#L385 ]
+[test: one token is kept, so saving one for another site replaces the last : https://github.com/SpecDriven/specdriven-app/blob/main/tests/qtestPublish.test.ts#L394 ]
+[test: a refused token leaves the saved one in place : https://github.com/SpecDriven/specdriven-app/blob/main/tests/qtestPublish.test.ts#L402 ]
+[test: the hosted app refuses qTest altogether : https://github.com/SpecDriven/specdriven-app/blob/main/tests/qtestPublish.test.ts#L775 ]
 [test: shows the saved site in the url field and what its token reaches, never the token : https://github.com/SpecDriven/specdriven-app/blob/main/tests/qtestDialogs.test.tsx#L74 ]
 [test: offers only the url and token fields, the token as a password, and Save : https://github.com/SpecDriven/specdriven-app/blob/main/tests/qtestDialogs.test.tsx#L83 ]
 [test: is the site itself, or any portal url of it, normalized : https://github.com/SpecDriven/specdriven-app/blob/main/tests/qtestUrl.test.ts#L63 ]
 [test: two urls are the same site by origin and context path, whatever the case : https://github.com/SpecDriven/specdriven-app/blob/main/tests/qtestUrl.test.ts#L70 ]
-[test: each kind keeps its own file, and a kind gives the same store every time : https://github.com/SpecDriven/specdriven-app/blob/main/tests/persistence/siteTokens.test.ts#L114 ]
+[test: each kind keeps its own file, and a kind gives the same store every time : https://github.com/SpecDriven/specdriven-app/blob/main/tests/persistence/siteTokens.test.ts#L115 ]
+[test: shows the saved site and what its token reaches : https://github.com/SpecDriven/specdriven-app/blob/main/tests/qtestOverlay.test.tsx#L194 ]
+
 
 ## S9: Create qTest test cases from a feature @v1 [proposed]
 
@@ -189,20 +199,26 @@ qTest never sees it.
   its scenarios there; "Create anyway" opens the dialog, Cancel leaves it
   closed
 
-[test: makes a module named after the feature under the parent, a test case per scenario, and links them back : https://github.com/SpecDriven/specdriven-app/blob/main/tests/qtestPublish.test.ts#L403 ]
-[test: a feature published before offers the parent module it was published under, kept with the feature : https://github.com/SpecDriven/specdriven-app/blob/main/tests/qtestPublish.test.ts#L455 ]
-[test: published only leaves the proposed scenarios out, keeping the numbers the app shows : https://github.com/SpecDriven/specdriven-app/blob/main/tests/qtestPublish.test.ts#L645 ]
-[test: a test case qTest refuses stops the run, and what was written is still linked back : https://github.com/SpecDriven/specdriven-app/blob/main/tests/qtestPublish.test.ts#L671 ]
+[test: makes a module named after the feature under the parent, a test case per scenario, and links them back : https://github.com/SpecDriven/specdriven-app/blob/main/tests/qtestPublish.test.ts#L410 ]
+[test: a feature published before offers the parent module it was published under, kept with the feature : https://github.com/SpecDriven/specdriven-app/blob/main/tests/qtestPublish.test.ts#L464 ]
+[test: published only leaves the proposed scenarios out, keeping the numbers the app shows : https://github.com/SpecDriven/specdriven-app/blob/main/tests/qtestPublish.test.ts#L654 ]
+[test: a test case qTest refuses stops the run, and what was written is still linked back : https://github.com/SpecDriven/specdriven-app/blob/main/tests/qtestPublish.test.ts#L680 ]
 [test: a test case refused mid-run keeps the dialog open on it, with its details : https://github.com/SpecDriven/specdriven-app/blob/main/tests/qtestFailureDetails.test.tsx#L135 ]
-[test: the fields are read before the module is made, so a failure there leaves none behind : https://github.com/SpecDriven/specdriven-app/blob/main/tests/qtestPublish.test.ts#L747 ]
-[test: what cannot be published says why : https://github.com/SpecDriven/specdriven-app/blob/main/tests/qtestPublish.test.ts#L713 ]
-[test: a token qTest no longer accepts is reported as such : https://github.com/SpecDriven/specdriven-app/blob/main/tests/qtestPublish.test.ts#L729 ]
+[test: the fields are read before the module is made, so a failure there leaves none behind : https://github.com/SpecDriven/specdriven-app/blob/main/tests/qtestPublish.test.ts#L756 ]
+[test: what cannot be published says why : https://github.com/SpecDriven/specdriven-app/blob/main/tests/qtestPublish.test.ts#L722 ]
+[test: a token qTest no longer accepts is reported as such : https://github.com/SpecDriven/specdriven-app/blob/main/tests/qtestPublish.test.ts#L738 ]
 [test: a modal dialog with the parent module url, the two scopes and Publish test cases : https://github.com/SpecDriven/specdriven-app/blob/main/tests/qtestDialogs.test.tsx#L18 ]
 [test: Create waits for a module url on a site with a token, and says what is missing : https://github.com/SpecDriven/specdriven-app/blob/main/tests/qtestDialogs.test.tsx#L56 ]
 [test: names the site, the project and the module : https://github.com/SpecDriven/specdriven-app/blob/main/tests/qtestUrl.test.ts#L21 ]
 [test: reads the fragment in qTest's own order, id first : https://github.com/SpecDriven/specdriven-app/blob/main/tests/qtestUrl.test.ts#L26 ]
 [test: keeps an on-premise context path in the site : https://github.com/SpecDriven/specdriven-app/blob/main/tests/qtestUrl.test.ts#L31 ]
 [test: is not a test case url, a project url or a non-url : https://github.com/SpecDriven/specdriven-app/blob/main/tests/qtestUrl.test.ts#L36 ]
+[test: a feature with no Confluence page asks first, and Cancel leaves the dialog closed : https://github.com/SpecDriven/specdriven-app/blob/main/tests/qtestOverlay.test.tsx#L109 ]
+[test: a feature with a Confluence page opens the dialog without asking : https://github.com/SpecDriven/specdriven-app/blob/main/tests/qtestOverlay.test.tsx#L123 ]
+[test: show for the feature in the pane, offering the last parent module used on this device : https://github.com/SpecDriven/specdriven-app/blob/main/tests/qtestOverlay.test.tsx#L135 ]
+[test: close when another feature is open in the pane : https://github.com/SpecDriven/specdriven-app/blob/main/tests/qtestOverlay.test.tsx#L146 ]
+[test: says what was created, updated, deleted and linked, and offers Open module : https://github.com/SpecDriven/specdriven-app/blob/main/tests/qtestOverlay.test.tsx#L162 ]
+
 
 ## S10: Each scenario becomes one test case @v1 [proposed]
 
@@ -229,12 +245,12 @@ qTest never sees it.
 - and a token that may not read the project's field settings still creates
   them: they go without those fields, and qTest names any it requires
 
-[test: a feature on a Confluence page links each test case to its scenario there, not to the file : https://github.com/SpecDriven/specdriven-app/blob/main/tests/qtestPublish.test.ts#L657 ]
+[test: a feature on a Confluence page links each test case to its scenario there, not to the file : https://github.com/SpecDriven/specdriven-app/blob/main/tests/qtestPublish.test.ts#L666 ]
 [test: with a Confluence page, the description links the scenario's anchor there; a draft links the page : https://github.com/SpecDriven/specdriven-app/blob/main/tests/qtestSteps.test.ts#L92 ]
 [test: the description is HTML, so the feature's name and the link are escaped : https://github.com/SpecDriven/specdriven-app/blob/main/tests/qtestSteps.test.ts#L104 ]
 [test: names the anchor after the page title, spaces and hyphens dropped, other punctuation kept : https://github.com/SpecDriven/specdriven-app/blob/main/tests/confluenceUrl.test.ts#L89 ]
 [test: replaces a fragment the page url had; a draft, with no number, links the page : https://github.com/SpecDriven/specdriven-app/blob/main/tests/confluenceUrl.test.ts#L95 ]
-[test: a token that cannot read the project's fields still makes the module and the test cases : https://github.com/SpecDriven/specdriven-app/blob/main/tests/qtestPublish.test.ts#L737 ]
+[test: a token that cannot read the project's fields still makes the module and the test cases : https://github.com/SpecDriven/specdriven-app/blob/main/tests/qtestPublish.test.ts#L746 ]
 [test: read bold keywords, colon keywords, and And lines alike : https://github.com/SpecDriven/specdriven-app/blob/main/tests/qtestSteps.test.ts#L19 ]
 [test: a wrapped line continues the line before; a plain list item joins the block : https://github.com/SpecDriven/specdriven-app/blob/main/tests/qtestSteps.test.ts#L33 ]
 [test: text before any keyword counts as Given : https://github.com/SpecDriven/specdriven-app/blob/main/tests/qtestSteps.test.ts#L45 ]
@@ -271,16 +287,16 @@ qTest never sees it.
   and linked back either way
 - and nothing is written to the feature when every link already stands
 
-[test: a scenario deleted from the feature has its test case deleted, so no two test cases share a number : https://github.com/SpecDriven/specdriven-app/blob/main/tests/qtestPublish.test.ts#L552 ]
-[test: published only after all deletes the left-out scenario's test case, and its link goes : https://github.com/SpecDriven/specdriven-app/blob/main/tests/qtestPublish.test.ts#L583 ]
-[test: every page of the module's test cases is read, so a module of many is emptied of leftovers : https://github.com/SpecDriven/specdriven-app/blob/main/tests/qtestPublish.test.ts#L596 ]
-[test: a delete qTest refuses is a warning; the test cases are still written and linked back : https://github.com/SpecDriven/specdriven-app/blob/main/tests/qtestPublish.test.ts#L612 ]
-[test: a run that stops at a refused test case deletes nothing from the module : https://github.com/SpecDriven/specdriven-app/blob/main/tests/qtestPublish.test.ts#L628 ]
-[test: creating them again leaves the test cases' properties alone, so a Status set in qTest stays : https://github.com/SpecDriven/specdriven-app/blob/main/tests/qtestPublish.test.ts#L491 ]
-[test: creating them again updates the test cases the scenarios link, in the module the feature links : https://github.com/SpecDriven/specdriven-app/blob/main/tests/qtestPublish.test.ts#L470 ]
-[test: the linked module moves under a new parent; a deleted one is found by name, or made anew : https://github.com/SpecDriven/specdriven-app/blob/main/tests/qtestPublish.test.ts#L506 ]
-[test: a scenario whose test case was deleted in qTest gets a new one : https://github.com/SpecDriven/specdriven-app/blob/main/tests/qtestPublish.test.ts#L524 ]
-[test: with Publish external links off the file has no line, but the feature keeps the links : https://github.com/SpecDriven/specdriven-app/blob/main/tests/qtestPublish.test.ts#L703 ]
+[test: a scenario deleted from the feature has its test case deleted, so no two test cases share a number : https://github.com/SpecDriven/specdriven-app/blob/main/tests/qtestPublish.test.ts#L561 ]
+[test: published only after all deletes the left-out scenario's test case, and its link goes : https://github.com/SpecDriven/specdriven-app/blob/main/tests/qtestPublish.test.ts#L592 ]
+[test: every page of the module's test cases is read, so a module of many is emptied of leftovers : https://github.com/SpecDriven/specdriven-app/blob/main/tests/qtestPublish.test.ts#L605 ]
+[test: a delete qTest refuses is a warning; the test cases are still written and linked back : https://github.com/SpecDriven/specdriven-app/blob/main/tests/qtestPublish.test.ts#L621 ]
+[test: a run that stops at a refused test case deletes nothing from the module : https://github.com/SpecDriven/specdriven-app/blob/main/tests/qtestPublish.test.ts#L637 ]
+[test: creating them again leaves the test cases' properties alone, so a Status set in qTest stays : https://github.com/SpecDriven/specdriven-app/blob/main/tests/qtestPublish.test.ts#L500 ]
+[test: creating them again updates the test cases the scenarios link, in the module the feature links : https://github.com/SpecDriven/specdriven-app/blob/main/tests/qtestPublish.test.ts#L479 ]
+[test: the linked module moves under a new parent; a deleted one is found by name, or made anew : https://github.com/SpecDriven/specdriven-app/blob/main/tests/qtestPublish.test.ts#L515 ]
+[test: a scenario whose test case was deleted in qTest gets a new one : https://github.com/SpecDriven/specdriven-app/blob/main/tests/qtestPublish.test.ts#L533 ]
+[test: with Publish external links off the file has no line, but the feature keeps the links : https://github.com/SpecDriven/specdriven-app/blob/main/tests/qtestPublish.test.ts#L712 ]
 [test: a feature whose test cases were created before says creating them again updates its module : https://github.com/SpecDriven/specdriven-app/blob/main/tests/qtestDialogs.test.tsx#L40 ]
 [test: gives its numeric id, and a module url none : https://github.com/SpecDriven/specdriven-app/blob/main/tests/qtestUrl.test.ts#L49 ]
 
@@ -308,10 +324,10 @@ qTest never sees it.
 - and a failure the app finds before asking qTest (no token, a url that names
   no module) stays a plain sentence with no detail box
 
-[test: every call to qTest is logged under qtest, with both bodies and never the token : https://github.com/SpecDriven/specdriven-app/blob/main/tests/qtestPublish.test.ts#L974 ]
-[test: a failure answers the request and qTest's answer as details, and is logged as a warning : https://github.com/SpecDriven/specdriven-app/blob/main/tests/qtestPublish.test.ts#L995 ]
-[test: a token qTest refuses comes back with what qTest answered : https://github.com/SpecDriven/specdriven-app/blob/main/tests/qtestPublish.test.ts#L1011 ]
-[test: an unreachable site is logged as an error with the network error, and no status : https://github.com/SpecDriven/specdriven-app/blob/main/tests/qtestPublish.test.ts#L1018 ]
+[test: every call to qTest is logged under qtest, with both bodies and never the token : https://github.com/SpecDriven/specdriven-app/blob/main/tests/qtestPublish.test.ts#L983 ]
+[test: a failure answers the request and qTest's answer as details, and is logged as a warning : https://github.com/SpecDriven/specdriven-app/blob/main/tests/qtestPublish.test.ts#L1004 ]
+[test: a token qTest refuses comes back with what qTest answered : https://github.com/SpecDriven/specdriven-app/blob/main/tests/qtestPublish.test.ts#L1020 ]
+[test: an unreachable site is logged as an error with the network error, and no status : https://github.com/SpecDriven/specdriven-app/blob/main/tests/qtestPublish.test.ts#L1027 ]
 [test: shows the error as a line that opens the request, what was sent and qTest's answer : https://github.com/SpecDriven/specdriven-app/blob/main/tests/qtestFailureDetails.test.tsx#L104 ]
 [test: an error without details stays plain text : https://github.com/SpecDriven/specdriven-app/blob/main/tests/qtestFailureDetails.test.tsx#L160 ]
 [test: shows qTest's answer on click : https://github.com/SpecDriven/specdriven-app/blob/main/tests/qtestFailureDetails.test.tsx#L169 ]
@@ -354,16 +370,16 @@ qTest never sees it.
   requirements still link; a search qTest refuses ends the looking, and the
   warning names the keys left
 
-[test: publishing links every test case to the requirement whose name starts with the feature's Jira key : https://github.com/SpecDriven/specdriven-app/blob/main/tests/qtestPublish.test.ts#L784 ]
-[test: publishing again links only the test cases not yet linked, and says so : https://github.com/SpecDriven/specdriven-app/blob/main/tests/qtestPublish.test.ts#L808 ]
-[test: a key the link's url names serves as well, whatever the tool it was filed under : https://github.com/SpecDriven/specdriven-app/blob/main/tests/qtestPublish.test.ts#L826 ]
-[test: no requirement starting with the key is a warning, and the test cases are written without one : https://github.com/SpecDriven/specdriven-app/blob/main/tests/qtestPublish.test.ts#L834 ]
-[test: several requirements starting with the key link the first by id, and say so : https://github.com/SpecDriven/specdriven-app/blob/main/tests/qtestPublish.test.ts#L850 ]
-[test: a search qTest refuses is a warning, not a failure; a refused test case mid-run still links the ones written : https://github.com/SpecDriven/specdriven-app/blob/main/tests/qtestPublish.test.ts#L861 ]
-[test: a link qTest refuses is a warning, and the test cases stay linked back from the feature : https://github.com/SpecDriven/specdriven-app/blob/main/tests/qtestPublish.test.ts#L888 ]
-[test: a feature with no Jira link gets its test cases, with a warning that no requirement covers them : https://github.com/SpecDriven/specdriven-app/blob/main/tests/qtestPublish.test.ts#L757 ]
-[test: with several tickets, each key's requirement is found and every test case is linked to each of them : https://github.com/SpecDriven/specdriven-app/blob/main/tests/qtestPublish.test.ts#L911 ]
-[test: a key with no requirement is a warning while the other ticket's requirement still links; a refused search names the keys left : https://github.com/SpecDriven/specdriven-app/blob/main/tests/qtestPublish.test.ts#L948 ]
+[test: publishing links every test case to the requirement whose name starts with the feature's Jira key : https://github.com/SpecDriven/specdriven-app/blob/main/tests/qtestPublish.test.ts#L793 ]
+[test: publishing again links only the test cases not yet linked, and says so : https://github.com/SpecDriven/specdriven-app/blob/main/tests/qtestPublish.test.ts#L817 ]
+[test: a key the link's url names serves as well, whatever the tool it was filed under : https://github.com/SpecDriven/specdriven-app/blob/main/tests/qtestPublish.test.ts#L835 ]
+[test: no requirement starting with the key is a warning, and the test cases are written without one : https://github.com/SpecDriven/specdriven-app/blob/main/tests/qtestPublish.test.ts#L843 ]
+[test: several requirements starting with the key link the first by id, and say so : https://github.com/SpecDriven/specdriven-app/blob/main/tests/qtestPublish.test.ts#L859 ]
+[test: a search qTest refuses is a warning, not a failure; a refused test case mid-run still links the ones written : https://github.com/SpecDriven/specdriven-app/blob/main/tests/qtestPublish.test.ts#L870 ]
+[test: a link qTest refuses is a warning, and the test cases stay linked back from the feature : https://github.com/SpecDriven/specdriven-app/blob/main/tests/qtestPublish.test.ts#L897 ]
+[test: a feature with no Jira link gets its test cases, with a warning that no requirement covers them : https://github.com/SpecDriven/specdriven-app/blob/main/tests/qtestPublish.test.ts#L766 ]
+[test: with several tickets, each key's requirement is found and every test case is linked to each of them : https://github.com/SpecDriven/specdriven-app/blob/main/tests/qtestPublish.test.ts#L920 ]
+[test: a key with no requirement is a warning while the other ticket's requirement still links; a refused search names the keys left : https://github.com/SpecDriven/specdriven-app/blob/main/tests/qtestPublish.test.ts#L957 ]
 
 ## S14: Publish the page and the test cases from one dialog @v1 [proposed]
 
@@ -397,3 +413,6 @@ qTest never sees it.
 [test: the page goes first, and the test cases follow it : https://github.com/SpecDriven/specdriven-app/blob/main/tests/wikiQtestPublishDialog.test.tsx#L120 ]
 [test: a page that conflicts or fails stops the run before any test case is written : https://github.com/SpecDriven/specdriven-app/blob/main/tests/wikiQtestPublishDialog.test.tsx#L127 ]
 [test: a page published in this run is not published again when the test cases are retried : https://github.com/SpecDriven/specdriven-app/blob/main/tests/wikiQtestPublishDialog.test.tsx#L140 ]
+[test: the Wiki & qTest dialog asks for the parent page and the parent module : https://github.com/SpecDriven/specdriven-app/blob/main/tests/qtestOverlay.test.tsx#L153 ]
+[test: the store follows the state payload, the plugin's parent module and Confluence's switch : https://github.com/SpecDriven/specdriven-app/blob/main/tests/qtestOverlay.test.tsx#L200 ]
+[test: a component reading the store renders again as it changes : https://github.com/SpecDriven/specdriven-app/blob/main/tests/qtestOverlay.test.tsx#L207 ]
