@@ -46,7 +46,7 @@ again into the feature it made.
 [test: is the origin of the site url, or of any record url of it : https://github.com/SpecDriven/specdriven-app/blob/main/tests/ahaUrl.test.ts#L82 ]
 [test: two urls are the same site by origin, whatever the case : https://github.com/SpecDriven/specdriven-app/blob/main/tests/ahaUrl.test.ts#L88 ]
 [test: each kind keeps its own file, and a kind gives the same store every time : https://github.com/SpecDriven/specdriven-app/blob/main/tests/persistence/siteTokens.test.ts#L115 ]
-[test: two tokens saved at the same moment are both kept : https://github.com/SpecDriven/specdriven-app/blob/main/tests/persistence/siteTokens.test.ts#L171 ]
+[test: two tokens saved at the same moment are both kept : https://github.com/SpecDriven/specdriven-app/blob/main/tests/persistence/siteTokens.test.ts#L173 ]
 [test: one kind's tokens are not another's : https://github.com/SpecDriven/specdriven-app/blob/main/tests/siteTokens.test.ts#L66 ]
 
 ## S2: Import a feature by its url @v1 [proposed]
