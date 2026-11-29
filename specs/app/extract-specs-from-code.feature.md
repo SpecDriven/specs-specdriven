@@ -701,12 +701,12 @@ Final result:
 - **And** "Link tests to specs…" shows the same field for such a repository, and links to what it holds
 - **And** a link to a file on a GitHub Enterprise host is a test link like one on github.com: it is kept under Automated tests, the scenario dialog takes it, it opens in the IDE, and its test's name is read from that host's API with the sign-in made there
 
-[test: a git remote is read as the GitHub repository it would be, on any host : https://github.com/SpecDriven/specdriven-app/blob/main/tests/githubRepoUrl.test.ts#L21 ]
-[test: a remote that names no repository on a GitHub is not read as one : https://github.com/SpecDriven/specdriven-app/blob/main/tests/githubRepoUrl.test.ts#L37 ]
-[test: a typed GitHub url names its repository, whatever page of it was pasted : https://github.com/SpecDriven/specdriven-app/blob/main/tests/githubRepoUrl.test.ts#L50 ]
-[test: what is typed is no GitHub url without a host, an owner and a repository : https://github.com/SpecDriven/specdriven-app/blob/main/tests/githubRepoUrl.test.ts#L60 ]
-[test: a repository is named with its host when that is not github.com : https://github.com/SpecDriven/specdriven-app/blob/main/tests/githubRepoUrl.test.ts#L72 ]
-[test: any host may be a GitHub but the ones known to be something else : https://github.com/SpecDriven/specdriven-app/blob/main/tests/githubRepoUrl.test.ts#L78 ]
+[test: a git remote is read as the GitHub repository it would be, on any host : https://github.com/SpecDriven/specdriven-app/blob/main/tests/githubRepoUrl.test.ts#L24 ]
+[test: a remote that names no repository on a GitHub is not read as one : https://github.com/SpecDriven/specdriven-app/blob/main/tests/githubRepoUrl.test.ts#L40 ]
+[test: a typed GitHub url names its repository, whatever page of it was pasted : https://github.com/SpecDriven/specdriven-app/blob/main/tests/githubRepoUrl.test.ts#L53 ]
+[test: what is typed is no GitHub url without a host, an owner and a repository : https://github.com/SpecDriven/specdriven-app/blob/main/tests/githubRepoUrl.test.ts#L63 ]
+[test: a repository is named with its host when that is not github.com : https://github.com/SpecDriven/specdriven-app/blob/main/tests/githubRepoUrl.test.ts#L75 ]
+[test: any host may be a GitHub but the ones known to be something else : https://github.com/SpecDriven/specdriven-app/blob/main/tests/githubRepoUrl.test.ts#L84 ]
 [test: a project on GitHub Enterprise links to the repository its origin names : https://github.com/SpecDriven/specdriven-app/blob/main/tests/intentTestLinks.test.ts#L250 ]
 [test: the GitHub URL the dialog names is where the links point, whatever the origin says : https://github.com/SpecDriven/specdriven-app/blob/main/tests/intentTestLinks.test.ts#L267 ]
 [test: a dialog is told to ask for the GitHub URL of every project that is not on github.com : https://github.com/SpecDriven/specdriven-app/blob/main/tests/intentTestLinks.test.ts#L280 ]
