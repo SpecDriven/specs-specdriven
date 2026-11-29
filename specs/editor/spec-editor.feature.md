@@ -151,7 +151,8 @@ where it is and keeps working.
   scenario, copy link, `+` for a new scenario after this one (key `c`: the
   pane saves first, then the new draft opens right after where that save
   landed the scenario), the save indicator, and a `⋯` menu with New scenario
-  below, Clone, New version (published only), Copy link and, last and
+  below, New version below (ui.feature.md "New version below"), Clone, Copy
+  link and, last and
   red, Delete (where the scenario can be deleted). No filled button sits in
   the bar.
 - Under the bar, beside the title — editable for a draft or proposed
@@ -185,7 +186,7 @@ where it is and keeps working.
 - The reload cron and Sync leave an open pane alone, as they did the dialog.
 
 [test: shows its editor, not the error note : https://github.com/SpecDriven/specdriven-app/blob/main/tests/scenarioEditorDraft.test.tsx#L140 ]
-[test: insertAfterScenario lands right after the pane's scenario, wherever its save left it : https://github.com/SpecDriven/specdriven-app/blob/main/tests/scenarioOrderClient.test.tsx#L62 ]
+[test: insertAfterScenario lands right after the pane's scenario, wherever its save left it : https://github.com/SpecDriven/specdriven-app/blob/main/tests/scenarioOrderClient.test.tsx#L64 ]
 [test: single letters stand down in a contenteditable body and behind a false `when` : https://github.com/SpecDriven/specdriven-app/blob/main/tests/shortcuts.test.tsx#L125 ]
 [test: an opened, unedited scenario's card is where it was : https://github.com/SpecDriven/specdriven-app/blob/main/tests/specEditorPane.test.tsx#L26 ]
 [test: a new scenario is appended (or placed at insertAt) and its card is found there : https://github.com/SpecDriven/specdriven-app/blob/main/tests/specEditorPane.test.tsx#L34 ]

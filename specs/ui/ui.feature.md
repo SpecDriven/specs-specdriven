@@ -246,7 +246,7 @@ the editor pane as a draft. It is saved the moment it opens — with an empty
 body if nothing has been typed yet — so naming a scenario is enough to add
 it.
 
-[test: newScenarioDraft is a new draft under the cleaned name, at insertAt when given : https://github.com/SpecDriven/specdriven-app/blob/main/tests/scenarioOrderClient.test.tsx#L53 ]
+[test: newScenarioDraft is a new draft under the cleaned name, at insertAt when given : https://github.com/SpecDriven/specdriven-app/blob/main/tests/scenarioOrderClient.test.tsx#L55 ]
 [test: saves the named draft right away, with an empty body : https://github.com/SpecDriven/specdriven-app/blob/main/tests/scenarioEditorDraft.test.tsx#L158 ]
 
 ## S3: Auto-save commits say what changed @v1 [proposed]
@@ -381,7 +381,7 @@ can put them in the order the feature reads best in.
   last, and neither while the editor pane is open.
 - A published scenario can be moved: its name, version and body are
   untouched, so it stays immutable.
-- `New version` on a published scenario opens its next version right after
+- `New version below` on a scenario opens its next version right after
   it, where the reader looks for it; `New scenario below` on a card, and the
   editor pane's `+` (or `c`), insert after that scenario; the header's `+`
   adds at the end.
@@ -415,12 +415,12 @@ can put them in the order the feature reads best in.
 [test: threeWayFeature keeps a reorder made on one side : https://github.com/SpecDriven/specdriven-app/blob/main/tests/scenarioOrder.test.ts#L260 ]
 [test: a save in a new order writes the file renumbered, and the editor reads it back in that order : https://github.com/SpecDriven/specdriven-app/blob/main/tests/scenarioOrder.test.ts#L282 ]
 [test: the sync tick leaves a file from before the numbers alone until it is saved : https://github.com/SpecDriven/specdriven-app/blob/main/tests/scenarioOrder.test.ts#L313 ]
-[test: withScenario keeps the order, replacing in place, inserting at insertAt, else appending : https://github.com/SpecDriven/specdriven-app/blob/main/tests/scenarioOrderClient.test.tsx#L24 ]
-[test: withScenarioMoved moves one scenario and leaves the rest in order : https://github.com/SpecDriven/specdriven-app/blob/main/tests/scenarioOrderClient.test.tsx#L32 ]
-[test: scenarioNumbers counts the scenarios the file holds and skips drafts : https://github.com/SpecDriven/specdriven-app/blob/main/tests/scenarioOrderClient.test.tsx#L41 ]
+[test: withScenario keeps the order, replacing in place, inserting at insertAt, else appending : https://github.com/SpecDriven/specdriven-app/blob/main/tests/scenarioOrderClient.test.tsx#L26 ]
+[test: withScenarioMoved moves one scenario and leaves the rest in order : https://github.com/SpecDriven/specdriven-app/blob/main/tests/scenarioOrderClient.test.tsx#L34 ]
+[test: scenarioNumbers counts the scenarios the file holds and skips drafts : https://github.com/SpecDriven/specdriven-app/blob/main/tests/scenarioOrderClient.test.tsx#L43 ]
 [test: a new scenario is appended (or placed at insertAt) and its card is found there : https://github.com/SpecDriven/specdriven-app/blob/main/tests/specEditorPane.test.tsx#L34 ]
-[test: newScenarioDraft is a new draft under the cleaned name, at insertAt when given : https://github.com/SpecDriven/specdriven-app/blob/main/tests/scenarioOrderClient.test.tsx#L53 ]
-[test: insertAfterScenario lands right after the pane's scenario, wherever its save left it : https://github.com/SpecDriven/specdriven-app/blob/main/tests/scenarioOrderClient.test.tsx#L62 ]
+[test: newScenarioDraft is a new draft under the cleaned name, at insertAt when given : https://github.com/SpecDriven/specdriven-app/blob/main/tests/scenarioOrderClient.test.tsx#L55 ]
+[test: insertAfterScenario lands right after the pane's scenario, wherever its save left it : https://github.com/SpecDriven/specdriven-app/blob/main/tests/scenarioOrderClient.test.tsx#L64 ]
 
 ## S9: Recent folder list @v1 [published]
 
@@ -708,3 +708,31 @@ ssh host key art included — came up as a toast.
 [test: the remote is shown without its scheme, a credential or .git : https://github.com/SpecDriven/specdriven-app/blob/main/tests/readOnlyRepoDialog.test.tsx#L141 ]
 [test: the Read only line says why in one sentence, and a sign-in problem points to Settings : https://github.com/SpecDriven/specdriven-app/blob/main/tests/readOnlyRepoDialog.test.tsx#L148 ]
 [test: only no remote and a refusal lock the folder; anything else the server says leaves it editable : https://github.com/SpecDriven/specdriven-app/blob/main/tests/readOnlyRepoDialog.test.tsx#L156 ]
+
+## S20: New version below @v1 [proposed]
+
+- Given: a feature open on its page, with a scenario at any status —
+  draft, proposed or published — say `Renewal` at v1
+- When: the user picks `New version below` from the scenario card's `⋯`
+  menu, right after `New scenario below`
+- Then: a copy of the scenario — its body, test links, ticket and other
+  links, attributes and polarity — is added right after it as its next
+  version: one past the highest version carrying its name, so v1 becomes
+  v2, and v2 becomes v3
+- and the copy is a draft, saved the moment it opens in the editor pane,
+  like a scenario added with `New scenario below`; the user edits it from
+  there, and the scenario it was copied from is left as it was
+- and the pane shows the copy's version — v2 — from the moment it opens,
+  while that first save is still on its way too, never one past it
+- and the copy starts with no files of its own: they stay with the
+  version they were attached to
+- The editor pane's `⋯` offers `New version below` too, after `New
+  scenario below`: the pane saves first, and the copy is made of the
+  scenario as that save left it.
+- `New version below` is unavailable on a card while the editor pane is
+  open.
+
+[test: newVersionDraft copies the scenario as its next version, right after it : https://github.com/SpecDriven/specdriven-app/blob/main/tests/scenarioOrderClient.test.tsx#L76 ]
+[test: adds a copy of the scenario as its next version, right after it : https://github.com/SpecDriven/specdriven-app/blob/main/tests/scenarioEditorDraft.test.tsx#L192 ]
+[test: editorVersion leaves the pane's own entry out while its first save is away : https://github.com/SpecDriven/specdriven-app/blob/main/tests/scenarioOrderClient.test.tsx#L101 ]
+[test: the pane shows v2, not v3, until the save comes back : https://github.com/SpecDriven/specdriven-app/blob/main/tests/scenarioEditorDraft.test.tsx#L226 ]
