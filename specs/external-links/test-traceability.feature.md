@@ -82,9 +82,9 @@ Display test as QuoteHomeownersPolicyTest.
 
 Read as the table, every line under the heading that held no url used to be dropped the next time the scenario was saved, with no error — once, a manual checklist and the steps after it.
 
-[test: a Tests heading over notes or steps stays in the body : https://github.com/SpecDriven/specdriven-app/blob/main/tests/traceability.test.ts#L363 ]
-[test: a Tests heading followed by another scenario-like section keeps both : https://github.com/SpecDriven/specdriven-app/blob/main/tests/traceability.test.ts#L376 ]
-[test: a Tests section whose only link points off GitHub is content : https://github.com/SpecDriven/specdriven-app/blob/main/tests/traceability.test.ts#L387 ]
+[test: a Tests heading over notes or steps stays in the body : https://github.com/SpecDriven/specdriven-app/blob/main/tests/traceability.test.ts#L380 ]
+[test: a Tests heading followed by another scenario-like section keeps both : https://github.com/SpecDriven/specdriven-app/blob/main/tests/traceability.test.ts#L393 ]
+[test: a Tests section whose only link points off GitHub is content : https://github.com/SpecDriven/specdriven-app/blob/main/tests/traceability.test.ts#L404 ]
 [test: a Tests heading with notes under it survives the save : https://github.com/SpecDriven/specdriven-app/blob/main/tests/features.test.ts#L961 ]
 
 ## S7: a Tests table in an older file is still read @v1 [proposed]
@@ -150,11 +150,11 @@ Read as the table, every line under the heading that held no url used to be drop
 - And: the name can be changed by hand before or after it is filled in, and is written to the file as `[test: <name> : <url> ]`
 - And: a title a formatter wrapped onto the line under `test(`, and a test declared through a name the file binds to a test function (`const withImages = test.if(…)`), are named the same way, from the call's line, the title's line or the body
 
-[test: a title a formatter wrapped under `test(` is named from the call, the title or the body : https://github.com/SpecDriven/specdriven-app/blob/main/tests/testName.test.ts#L171 ]
-[test: a wrapped title under a chained `test.if(…)(` is named, however nested the condition : https://github.com/SpecDriven/specdriven-app/blob/main/tests/testName.test.ts#L199 ]
-[test: modifier arguments over several lines, and a title in pieces, are read through : https://github.com/SpecDriven/specdriven-app/blob/main/tests/testName.test.ts#L225 ]
-[test: a test declared through an alias the file binds is named by its title : https://github.com/SpecDriven/specdriven-app/blob/main/tests/testName.test.ts#L250 ]
-[test: an alias is a test function with modifiers and no title, bound by const, let or var : https://github.com/SpecDriven/specdriven-app/blob/main/tests/testName.test.ts#L283 ]
+[test: a title a formatter wrapped under `test(` is named from the call, the title or the body : https://github.com/SpecDriven/specdriven-app/blob/main/tests/testName.test.ts#L186 ]
+[test: a wrapped title under a chained `test.if(…)(` is named, however nested the condition : https://github.com/SpecDriven/specdriven-app/blob/main/tests/testName.test.ts#L214 ]
+[test: modifier arguments over several lines, and a title in pieces, are read through : https://github.com/SpecDriven/specdriven-app/blob/main/tests/testName.test.ts#L240 ]
+[test: a test declared through an alias the file binds is named by its title : https://github.com/SpecDriven/specdriven-app/blob/main/tests/testName.test.ts#L265 ]
+[test: an alias is a test function with modifiers and no title, bound by const, let or var : https://github.com/SpecDriven/specdriven-app/blob/main/tests/testName.test.ts#L298 ]
 
 ## S13: the test name is the file name @v1 [proposed]
 
