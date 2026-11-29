@@ -167,7 +167,6 @@ qTest never sees it.
 [test: each kind keeps its own file, and a kind gives the same store every time : https://github.com/SpecDriven/specdriven-app/blob/main/tests/persistence/siteTokens.test.ts#L115 ]
 [test: shows the saved site and what its token reaches : https://github.com/SpecDriven/specdriven-app/blob/main/tests/qtestOverlay.test.tsx#L194 ]
 
-
 ## S9: Create qTest test cases from a feature @v1 [proposed]
 
 - Given: a feature is open, qTest test cases are switched on, and this
@@ -218,7 +217,6 @@ qTest never sees it.
 [test: show for the feature in the pane, offering the last parent module used on this device : https://github.com/SpecDriven/specdriven-app/blob/main/tests/qtestOverlay.test.tsx#L135 ]
 [test: close when another feature is open in the pane : https://github.com/SpecDriven/specdriven-app/blob/main/tests/qtestOverlay.test.tsx#L146 ]
 [test: says what was created, updated, deleted and linked, and offers Open module : https://github.com/SpecDriven/specdriven-app/blob/main/tests/qtestOverlay.test.tsx#L162 ]
-
 
 ## S10: Each scenario becomes one test case @v1 [proposed]
 
