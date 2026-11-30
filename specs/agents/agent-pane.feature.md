@@ -234,9 +234,9 @@
 [test: an image goes as it is when its type and size fit, else it is scaled to fit : https://github.com/SpecDriven/specdriven-app/blob/main/tests/agentImagePaste.test.tsx#L100 ]
 [test: a pasted image shows as a thumbnail, can be removed, and is sent with the first message : https://github.com/SpecDriven/specdriven-app/blob/main/tests/agentImagePaste.test.tsx#L146 ]
 [test: an agent that reads no images refuses the paste by name : https://github.com/SpecDriven/specdriven-app/blob/main/tests/agentImagePaste.test.tsx#L221 ]
-[test: images pasted into a message reach the provider, are kept in the session's folder and served back : https://github.com/SpecDriven/specdriven-app/blob/main/tests/agentEngine.test.ts#L787 ]
-[test: a session started with pasted images hands them to the provider with its first turn : https://github.com/SpecDriven/specdriven-app/blob/main/tests/agentEngine.test.ts#L827 ]
-[test: pasted images are refused for an agent that reads none, and when they are not images, too many or too big : https://github.com/SpecDriven/specdriven-app/blob/main/tests/agentEngine.test.ts#L843 ]
+[test: images pasted into a message reach the provider, are kept in the session's folder and served back : https://github.com/SpecDriven/specdriven-app/blob/main/tests/agentEngine.test.ts#L851 ]
+[test: a session started with pasted images hands them to the provider with its first turn : https://github.com/SpecDriven/specdriven-app/blob/main/tests/agentEngine.test.ts#L891 ]
+[test: pasted images are refused for an agent that reads none, and when they are not images, too many or too big : https://github.com/SpecDriven/specdriven-app/blob/main/tests/agentEngine.test.ts#L907 ]
 [test: a pasted image gets a reply that says the simulation cannot look at it : https://github.com/SpecDriven/specdriven-app/blob/main/tests/demoAgent.test.ts#L399 ]
 [test: pasted images go to Claude as image blocks before the text, and images alone carry no text block : https://github.com/SpecDriven/plugins/blob/main/plugins/agent-claude/test/pane.test.ts#L645 ]
 [test: pasted images go to Codex as localImage items, read from the copies the app keeps : https://github.com/SpecDriven/plugins/blob/main/plugins/agent-codex/test/codexChat.test.ts#L682 ]
@@ -417,8 +417,8 @@
 [test: a context event leaves the transcript as it was : https://github.com/SpecDriven/specdriven-app/blob/main/tests/sessionRail.test.tsx#L191 ]
 [test: the header ring opens the session popover on the folder, its branch and the window : https://github.com/SpecDriven/specdriven-app/blob/main/tests/agentRail.test.tsx#L156 ]
 [test: Refresh asks the agent to count every category, and a count on the stream moves the ring : https://github.com/SpecDriven/specdriven-app/blob/main/tests/agentRail.test.tsx#L249 ]
-[test: a provider's context count reaches the pane, the log keeps the newest, and the record its totals : https://github.com/SpecDriven/specdriven-app/blob/main/tests/agentEngine.test.ts#L476 ]
-[test: the pane's Refresh asks the provider to count again, and is refused where it cannot : https://github.com/SpecDriven/specdriven-app/blob/main/tests/agentEngine.test.ts#L524 ]
+[test: a provider's context count reaches the pane, the log keeps the newest, and the record its totals : https://github.com/SpecDriven/specdriven-app/blob/main/tests/agentEngine.test.ts#L540 ]
+[test: the pane's Refresh asks the provider to count again, and is refused where it cannot : https://github.com/SpecDriven/specdriven-app/blob/main/tests/agentEngine.test.ts#L588 ]
 [test: a demo session counts its context window, and counts it again on request : https://github.com/SpecDriven/specdriven-app/blob/main/tests/demoAgent.test.ts#L303 ]
 [test: Codex's token usage is the context count, the last request's tokens of the model's window : https://github.com/SpecDriven/plugins/blob/main/plugins/agent-codex/test/codexChat.test.ts#L1002 ]
 [test: a Codex session shows its context count as Codex reports it, once per change : https://github.com/SpecDriven/plugins/blob/main/plugins/agent-codex/test/codexChat.test.ts#L1019 ]
@@ -602,10 +602,10 @@
 [test: the open file goes with a message unless removed; pinned files stay : https://github.com/SpecDriven/specdriven-app/blob/main/tests/agentComposer.test.tsx#L113 ]
 [test: the open feature goes with a message; it can be kept, removed and added back : https://github.com/SpecDriven/specdriven-app/blob/main/tests/agentComposer.test.tsx#L241 ]
 [test: a message to a running session carries the files : https://github.com/SpecDriven/specdriven-app/blob/main/tests/agentComposer.test.tsx#L309 ]
-[test: a file is named relative to the agent's folder, or in full outside it : https://github.com/SpecDriven/specdriven-app/blob/main/tests/agentEngine.test.ts#L912 ]
-[test: the files follow the user's words in one line; a /command goes as it is : https://github.com/SpecDriven/specdriven-app/blob/main/tests/agentEngine.test.ts#L925 ]
-[test: only paths inside the open folder are taken : https://github.com/SpecDriven/specdriven-app/blob/main/tests/agentEngine.test.ts#L933 ]
-[test: a message's files are shown under it and told to the agent : https://github.com/SpecDriven/specdriven-app/blob/main/tests/agentEngine.test.ts#L945 ]
+[test: a file is named relative to the agent's folder, or in full outside it : https://github.com/SpecDriven/specdriven-app/blob/main/tests/agentEngine.test.ts#L976 ]
+[test: the files follow the user's words in one line; a /command goes as it is : https://github.com/SpecDriven/specdriven-app/blob/main/tests/agentEngine.test.ts#L989 ]
+[test: only paths inside the open folder are taken : https://github.com/SpecDriven/specdriven-app/blob/main/tests/agentEngine.test.ts#L997 ]
+[test: a message's files are shown under it and told to the agent : https://github.com/SpecDriven/specdriven-app/blob/main/tests/agentEngine.test.ts#L1009 ]
 
 ## S18: Switching folders closes the other folder's sessions @v1 [proposed]
 
@@ -791,7 +791,7 @@ Note: When Code agent pane has minimal width, the footer is difficult to use.
 [test: the message box takes a message while the agent works, not while it starts or after it ended : https://github.com/SpecDriven/specdriven-app/blob/main/tests/agentWaitingPane.test.tsx#L109 ]
 [test: a waiting message offers Send now where the agent can be stopped or is ready, and never after the end : https://github.com/SpecDriven/specdriven-app/blob/main/tests/agentWaitingPane.test.tsx#L118 ]
 [test: a waiting row shows the message, what it waits for, Send now and a way to take it back : https://github.com/SpecDriven/specdriven-app/blob/main/tests/agentWaitingPane.test.tsx#L133 ]
-[test: the message box sends a message mid-turn, and Send now and remove on a waiting one call the server : https://github.com/SpecDriven/specdriven-app/blob/main/tests/agentWaitingPane.test.tsx#L197 ]
+[test: the message box sends a message mid-turn, and Send now and remove on a waiting one call the server : https://github.com/SpecDriven/specdriven-app/blob/main/tests/agentWaitingPane.test.tsx#L182 ]
 
 ## S22: A message that waited is tried again before its failure shows @v1 [proposed]
 
@@ -858,8 +858,8 @@ Note: When Code agent pane has minimal width, the footer is difficult to use.
 [test: before the agent answered the count waits; no servers and a failed list say so : https://github.com/SpecDriven/specdriven-app/blob/main/tests/sessionRail.test.tsx#L380 ]
 [test: the popover has the row only for an agent that lists its servers, and only while the session runs : https://github.com/SpecDriven/specdriven-app/blob/main/tests/sessionRail.test.tsx#L391 ]
 [test: the popover lists the MCP servers, a switch turns one off, and Sign in opens the page and waits for the server : https://github.com/SpecDriven/specdriven-app/blob/main/tests/agentRail.test.tsx#L282 ]
-[test: the popover's MCP servers are the provider's, and each action is relayed and answered with the list : https://github.com/SpecDriven/specdriven-app/blob/main/tests/agentEngine.test.ts#L575 ]
-[test: MCP servers are refused for an agent that does not list them, a session still starting, and an ended one : https://github.com/SpecDriven/specdriven-app/blob/main/tests/agentEngine.test.ts#L666 ]
+[test: the popover's MCP servers are the provider's, and each action is relayed and answered with the list : https://github.com/SpecDriven/specdriven-app/blob/main/tests/agentEngine.test.ts#L639 ]
+[test: MCP servers are refused for an agent that does not list them, a session still starting, and an ended one : https://github.com/SpecDriven/specdriven-app/blob/main/tests/agentEngine.test.ts#L730 ]
 [test: a demo session lists its MCP servers, and turning one off, signing in and reconnecting change the list : https://github.com/SpecDriven/specdriven-app/blob/main/tests/demoAgent.test.ts#L338 ]
 
 ## S24: A coding session is told the repository's default branch @v1 [proposed]
@@ -1231,3 +1231,26 @@ Note: When Code agent pane has minimal width, the footer is difficult to use.
 [test: Keep planning sends what should change as a denial : https://github.com/SpecDriven/specdriven-app/blob/main/tests/planApproval.test.tsx#L172 ]
 [test: closing the dialog answers nothing, and Review plan brings it back : https://github.com/SpecDriven/specdriven-app/blob/main/tests/planApproval.test.tsx#L188 ]
 [test: an agent with no permission modes is asked only whether to go ahead : https://github.com/SpecDriven/specdriven-app/blob/main/tests/planApproval.test.tsx#L202 ]
+
+## S32: The pane says the agent is working whenever it works @v1 [proposed]
+
+- Given: a session in the coding agent pane whose turn has ended, so the
+  line under the message box shows the keys again
+- When: the agent takes up work by itself — a background task of its own
+  has finished, a wake-up it scheduled has come due, it carries on after a
+  Stop — and its words, its thinking or a tool call arrive with no message
+  sent from the pane
+- Then: the session is at work again: the line under the message box says
+  "Claude is working — Enter queues a message for when this turn ends", the
+  tab's dot lights up and Stop is offered, until that turn's result
+- and a message sent meanwhile waits for that turn as it would for one the
+  pane sent (S21), and goes when it ends
+- and this is the app's doing, the same for every agent: an agent plugin
+  need not say that a turn began
+- and what a subagent says does not start a turn: it may trail the turn
+  that started it, and nothing of its own would end one
+- and the line that says the agent is starting or working is shown in the
+  accent colour, apart from the grey hints around it
+
+[test: an agent that speaks outside a turn is working until that turn's result : https://github.com/SpecDriven/specdriven-app/blob/main/tests/agentEngine.test.ts#L477 ]
+[test: the message box sends a message mid-turn, and Send now and remove on a waiting one call the server : https://github.com/SpecDriven/specdriven-app/blob/main/tests/agentWaitingPane.test.tsx#L182 ]
