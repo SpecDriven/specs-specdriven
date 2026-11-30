@@ -179,8 +179,8 @@
 [test: the effort row offers the levels the model takes, after the agent's own default : https://github.com/SpecDriven/specdriven-app/blob/main/tests/agentPane.test.tsx#L835 ]
 [test: the pane's model list is loaded again once it has gone stale, and readers at once share the load : https://github.com/SpecDriven/specdriven-app/blob/main/tests/agentModelRefresh.test.tsx#L83 ]
 [test: the pane's model list is loaded again when the model picker opens, and it lists what came back : https://github.com/SpecDriven/specdriven-app/blob/main/tests/agentModelRefresh.test.tsx#L112 ]
-[test: the pane switches a running session's model and effort, and the pick becomes the agent's default : https://github.com/SpecDriven/specdriven-app/blob/main/tests/agentEngine.test.ts#L265 ]
-[test: an agent's choices and defaults are listed for the pane and kept through the provider : https://github.com/SpecDriven/specdriven-app/blob/main/tests/agentEngine.test.ts#L306 ]
+[test: the pane switches a running session's model and effort, and the pick becomes the agent's default : https://github.com/SpecDriven/specdriven-app/blob/main/tests/agentEngine.test.ts#L299 ]
+[test: an agent's choices and defaults are listed for the pane and kept through the provider : https://github.com/SpecDriven/specdriven-app/blob/main/tests/agentEngine.test.ts#L340 ]
 
 ## S7: A new session starts from the message box @v1 [proposed]
 
@@ -201,7 +201,7 @@
 
 [test: a new session starts from the message box, with the folder and mode in its bar : https://github.com/SpecDriven/specdriven-app/blob/main/tests/agentPane.test.tsx#L858 ]
 [test: a session is named after the first line of its first message : https://github.com/SpecDriven/specdriven-app/blob/main/tests/agentPane.test.tsx#L852 ]
-[test: a session starts on the model and effort the pane picked, and refuses ones that are none : https://github.com/SpecDriven/specdriven-app/blob/main/tests/agentEngine.test.ts#L242 ]
+[test: a session starts on the model and effort the pane picked, and refuses ones that are none : https://github.com/SpecDriven/specdriven-app/blob/main/tests/agentEngine.test.ts#L276 ]
 
 ## S8: Paste an image into the message @v1 [proposed]
 
@@ -234,9 +234,9 @@
 [test: an image goes as it is when its type and size fit, else it is scaled to fit : https://github.com/SpecDriven/specdriven-app/blob/main/tests/agentImagePaste.test.tsx#L100 ]
 [test: a pasted image shows as a thumbnail, can be removed, and is sent with the first message : https://github.com/SpecDriven/specdriven-app/blob/main/tests/agentImagePaste.test.tsx#L146 ]
 [test: an agent that reads no images refuses the paste by name : https://github.com/SpecDriven/specdriven-app/blob/main/tests/agentImagePaste.test.tsx#L221 ]
-[test: images pasted into a message reach the provider, are kept in the session's folder and served back : https://github.com/SpecDriven/specdriven-app/blob/main/tests/agentEngine.test.ts#L753 ]
-[test: a session started with pasted images hands them to the provider with its first turn : https://github.com/SpecDriven/specdriven-app/blob/main/tests/agentEngine.test.ts#L793 ]
-[test: pasted images are refused for an agent that reads none, and when they are not images, too many or too big : https://github.com/SpecDriven/specdriven-app/blob/main/tests/agentEngine.test.ts#L809 ]
+[test: images pasted into a message reach the provider, are kept in the session's folder and served back : https://github.com/SpecDriven/specdriven-app/blob/main/tests/agentEngine.test.ts#L787 ]
+[test: a session started with pasted images hands them to the provider with its first turn : https://github.com/SpecDriven/specdriven-app/blob/main/tests/agentEngine.test.ts#L827 ]
+[test: pasted images are refused for an agent that reads none, and when they are not images, too many or too big : https://github.com/SpecDriven/specdriven-app/blob/main/tests/agentEngine.test.ts#L843 ]
 [test: a pasted image gets a reply that says the simulation cannot look at it : https://github.com/SpecDriven/specdriven-app/blob/main/tests/demoAgent.test.ts#L399 ]
 [test: pasted images go to Claude as image blocks before the text, and images alone carry no text block : https://github.com/SpecDriven/plugins/blob/main/plugins/agent-claude/test/pane.test.ts#L645 ]
 [test: pasted images go to Codex as localImage items, read from the copies the app keeps : https://github.com/SpecDriven/plugins/blob/main/plugins/agent-codex/test/codexChat.test.ts#L682 ]
@@ -417,8 +417,8 @@
 [test: a context event leaves the transcript as it was : https://github.com/SpecDriven/specdriven-app/blob/main/tests/sessionRail.test.tsx#L191 ]
 [test: the header ring opens the session popover on the folder, its branch and the window : https://github.com/SpecDriven/specdriven-app/blob/main/tests/agentRail.test.tsx#L156 ]
 [test: Refresh asks the agent to count every category, and a count on the stream moves the ring : https://github.com/SpecDriven/specdriven-app/blob/main/tests/agentRail.test.tsx#L249 ]
-[test: a provider's context count reaches the pane, the log keeps the newest, and the record its totals : https://github.com/SpecDriven/specdriven-app/blob/main/tests/agentEngine.test.ts#L442 ]
-[test: the pane's Refresh asks the provider to count again, and is refused where it cannot : https://github.com/SpecDriven/specdriven-app/blob/main/tests/agentEngine.test.ts#L490 ]
+[test: a provider's context count reaches the pane, the log keeps the newest, and the record its totals : https://github.com/SpecDriven/specdriven-app/blob/main/tests/agentEngine.test.ts#L476 ]
+[test: the pane's Refresh asks the provider to count again, and is refused where it cannot : https://github.com/SpecDriven/specdriven-app/blob/main/tests/agentEngine.test.ts#L524 ]
 [test: a demo session counts its context window, and counts it again on request : https://github.com/SpecDriven/specdriven-app/blob/main/tests/demoAgent.test.ts#L303 ]
 [test: Codex's token usage is the context count, the last request's tokens of the model's window : https://github.com/SpecDriven/plugins/blob/main/plugins/agent-codex/test/codexChat.test.ts#L1002 ]
 [test: a Codex session shows its context count as Codex reports it, once per change : https://github.com/SpecDriven/plugins/blob/main/plugins/agent-codex/test/codexChat.test.ts#L1019 ]
@@ -602,10 +602,10 @@
 [test: the open file goes with a message unless removed; pinned files stay : https://github.com/SpecDriven/specdriven-app/blob/main/tests/agentComposer.test.tsx#L113 ]
 [test: the open feature goes with a message; it can be kept, removed and added back : https://github.com/SpecDriven/specdriven-app/blob/main/tests/agentComposer.test.tsx#L241 ]
 [test: a message to a running session carries the files : https://github.com/SpecDriven/specdriven-app/blob/main/tests/agentComposer.test.tsx#L309 ]
-[test: a file is named relative to the agent's folder, or in full outside it : https://github.com/SpecDriven/specdriven-app/blob/main/tests/agentEngine.test.ts#L878 ]
-[test: the files follow the user's words in one line; a /command goes as it is : https://github.com/SpecDriven/specdriven-app/blob/main/tests/agentEngine.test.ts#L891 ]
-[test: only paths inside the open folder are taken : https://github.com/SpecDriven/specdriven-app/blob/main/tests/agentEngine.test.ts#L899 ]
-[test: a message's files are shown under it and told to the agent : https://github.com/SpecDriven/specdriven-app/blob/main/tests/agentEngine.test.ts#L911 ]
+[test: a file is named relative to the agent's folder, or in full outside it : https://github.com/SpecDriven/specdriven-app/blob/main/tests/agentEngine.test.ts#L912 ]
+[test: the files follow the user's words in one line; a /command goes as it is : https://github.com/SpecDriven/specdriven-app/blob/main/tests/agentEngine.test.ts#L925 ]
+[test: only paths inside the open folder are taken : https://github.com/SpecDriven/specdriven-app/blob/main/tests/agentEngine.test.ts#L933 ]
+[test: a message's files are shown under it and told to the agent : https://github.com/SpecDriven/specdriven-app/blob/main/tests/agentEngine.test.ts#L945 ]
 
 ## S18: Switching folders closes the other folder's sessions @v1 [proposed]
 
@@ -858,8 +858,8 @@ Note: When Code agent pane has minimal width, the footer is difficult to use.
 [test: before the agent answered the count waits; no servers and a failed list say so : https://github.com/SpecDriven/specdriven-app/blob/main/tests/sessionRail.test.tsx#L380 ]
 [test: the popover has the row only for an agent that lists its servers, and only while the session runs : https://github.com/SpecDriven/specdriven-app/blob/main/tests/sessionRail.test.tsx#L391 ]
 [test: the popover lists the MCP servers, a switch turns one off, and Sign in opens the page and waits for the server : https://github.com/SpecDriven/specdriven-app/blob/main/tests/agentRail.test.tsx#L282 ]
-[test: the popover's MCP servers are the provider's, and each action is relayed and answered with the list : https://github.com/SpecDriven/specdriven-app/blob/main/tests/agentEngine.test.ts#L541 ]
-[test: MCP servers are refused for an agent that does not list them, a session still starting, and an ended one : https://github.com/SpecDriven/specdriven-app/blob/main/tests/agentEngine.test.ts#L632 ]
+[test: the popover's MCP servers are the provider's, and each action is relayed and answered with the list : https://github.com/SpecDriven/specdriven-app/blob/main/tests/agentEngine.test.ts#L575 ]
+[test: MCP servers are refused for an agent that does not list them, a session still starting, and an ended one : https://github.com/SpecDriven/specdriven-app/blob/main/tests/agentEngine.test.ts#L666 ]
 [test: a demo session lists its MCP servers, and turning one off, signing in and reconnecting change the list : https://github.com/SpecDriven/specdriven-app/blob/main/tests/demoAgent.test.ts#L338 ]
 
 ## S24: A coding session is told the repository's default branch @v1 [proposed]
