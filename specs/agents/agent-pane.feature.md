@@ -1186,3 +1186,48 @@ Note: When Code agent pane has minimal width, the footer is difficult to use.
 [test: a removed worktree is checked out again at its path, and one that still stands is refused : https://github.com/SpecDriven/specdriven-app/blob/main/tests/agentWorktree.test.ts#L629 ]
 [test: an ended session whose agent resumes takes a message that carries it on, and is followed again : https://github.com/SpecDriven/specdriven-app/blob/main/tests/agentHistoryPane.test.tsx#L331 ]
 [test: an ended session whose agent cannot resume, or never named its conversation, stays read-only : https://github.com/SpecDriven/specdriven-app/blob/main/tests/agentHistoryPane.test.tsx#L360 ]
+
+## S31: Approving a plan picks the mode it is carried out in @v1 [proposed]
+
+- Given: a Claude session in plan mode in the coding agent pane
+- When: Claude has finished planning and asks to leave plan mode (its
+  ExitPlanMode tool, which Claude Code shows as "Claude wants to use
+  ExitPlanMode")
+- Then: in place of a permission card the transcript shows a plan card,
+  "Claude has a plan", with the plan behind a "Plan" row that opens, and a
+  dialog "Implement this plan?" opens by itself over the pane with the plan
+  in it, rendered as markdown
+- and the dialog offers "Permissions for the rest of this session": every
+  mode the agent offers but Plan, each with its one-line description,
+  starting on the mode new sessions start in (else Accept edits, else the
+  first); an agent with no permission modes is asked only whether to go
+  ahead
+- When: the user clicks "Implement plan"
+- Then: the session switches to the mode picked first — the mode chip shows
+  it — and the request is then allowed, so Claude carries the plan out in
+  that mode rather than the one it had before planning; the card says
+  "Approved"
+- When: the user clicks "Keep planning…"
+- Then: the dialog asks "What should change?" in a box Claude reads; "Keep
+  planning" denies the request with those words (or a plain "keep
+  planning"), the mode stays Plan, and the card says "Kept planning"; Back
+  returns to the modes
+- and closing the dialog (×, Escape, a click outside) answers nothing: the
+  request stays open on its card, "Review plan…" opens the dialog again,
+  and it does not open again by itself when the transcript is shown again
+- and a plan nobody answered closes like any card: "Not approved (stopped)"
+  or "(session ended)"
+- and POST /api/agent/chat/:id/permission takes a `permissionMode` with an
+  allow: the session switches to it before the request is answered, a value
+  that is not a mode is refused with a 400, and a switch the agent refuses
+  leaves the request unanswered
+
+[test: an approved plan switches the session to the mode picked before the call runs : https://github.com/SpecDriven/specdriven-app/blob/main/tests/agentEngine.test.ts#L203 ]
+[test: only ExitPlanMode with a plan is a plan : https://github.com/SpecDriven/specdriven-app/blob/main/tests/planApproval.test.tsx#L114 ]
+[test: every mode but plan is offered, starting on the default, else Accept edits, else the first : https://github.com/SpecDriven/specdriven-app/blob/main/tests/planApproval.test.tsx#L120 ]
+[test: keeping Claude planning tells it what the user said, or just to keep planning : https://github.com/SpecDriven/specdriven-app/blob/main/tests/planApproval.test.tsx#L130 ]
+[test: a plan card shows the plan and says how it was answered : https://github.com/SpecDriven/specdriven-app/blob/main/tests/planApproval.test.tsx#L137 ]
+[test: the dialog opens by itself and Implement plan answers with the mode picked : https://github.com/SpecDriven/specdriven-app/blob/main/tests/planApproval.test.tsx#L156 ]
+[test: Keep planning sends what should change as a denial : https://github.com/SpecDriven/specdriven-app/blob/main/tests/planApproval.test.tsx#L172 ]
+[test: closing the dialog answers nothing, and Review plan brings it back : https://github.com/SpecDriven/specdriven-app/blob/main/tests/planApproval.test.tsx#L188 ]
+[test: an agent with no permission modes is asked only whether to go ahead : https://github.com/SpecDriven/specdriven-app/blob/main/tests/planApproval.test.tsx#L202 ]
