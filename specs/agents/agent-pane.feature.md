@@ -1076,3 +1076,112 @@ Note: When Code agent pane has minimal width, the footer is difficult to use.
 [test: an MCP tool the agent calls is counted, and a result that comes back an error is its error : https://github.com/SpecDriven/specdriven-app/blob/main/tests/agentMcpCatalog.test.ts#L168 ]
 [test: the sessions' counts are summed by server, the longest name that fits a tool taking it : https://github.com/SpecDriven/specdriven-app/blob/main/tests/agentMcpCatalog.test.ts#L192 ]
 [test: a record's count is read back only where it has the shape, and a record without one says nothing : https://github.com/SpecDriven/specdriven-app/blob/main/tests/agentMcpCatalog.test.ts#L218 ]
+
+## S29: Earlier sessions are listed and open in a tab @v1 [proposed]
+
+- Given: coding agent sessions the user started with a folder open in the
+  app, and has since closed
+- Then: the app has kept each session's conversation as it went, beside its
+  record in the settings folder and never in the data repo: every event of
+  its log on a line of its own, without the streamed pieces of a message,
+  which the whole message carries, and without the context counts, whose
+  totals the record has
+- and the record says which folder was open, the first message that is no
+  /command cut to one short line, how many messages the user sent and when
+  the session was last active
+- and a session whose agent never started keeps no conversation, and neither
+  does a session of the demo
+- When: the user clicks "Earlier sessions", the clock in the pane's header
+  line, which is there with or without a tab open
+- Then: a dialog lists the open folder's sessions that are closed and whose
+  conversation was kept, the last active first, each with its agent's mark,
+  its name, its first message where that is not its name, when it was last
+  active — how long ago within the day, the date and time before that — its
+  folder, its worktree's branch, how many messages it has, and "read-only"
+  where a message would not carry it on
+- and a session open as a tab, a session of another folder and a session
+  from before the app kept conversations are not listed; with none to list
+  the dialog says so
+- and a filter narrows the list to the sessions that have every word of it
+  in their name, first message, folder or branch
+- When: the user picks a session
+- Then: it opens as a tab and is shown, with its conversation as it was and
+  its status ended; no agent is started; the images pasted into it show
+  again; and once its tab is closed it is listed again
+- and a session the app was closed under opens ended as well: a permission
+  card nobody answered is answered as denied, a note says SpecDriven was
+  closed while the session was open, and a last line the app was still
+  writing is dropped
+- and with five tabs open the clock is greyed out and says "At most 5
+  sessions — close one to open an earlier one"
+- and GET /api/agent/history answers the list; POST
+  /api/agent/history/:id/open opens one, answering the session as it is when
+  it is open already, 409 when five tabs are open, and 404 for what is no
+  earlier session of the open folder or for one whose agent plugin is not
+  installed
+
+[test: a session's conversation is kept as it goes, without the streamed pieces, and its record says what the list shows : https://github.com/SpecDriven/specdriven-app/blob/main/tests/agentHistory.test.ts#L148 ]
+[test: a session whose agent never started keeps no conversation : https://github.com/SpecDriven/specdriven-app/blob/main/tests/agentHistory.test.ts#L171 ]
+[test: a session started to keep no conversation is not listed once it is closed : https://github.com/SpecDriven/specdriven-app/blob/main/tests/agentHistory.test.ts#L510 ]
+[test: the open folder's earlier sessions are listed, last active first, without the open ones, another folder's, or one with no conversation : https://github.com/SpecDriven/specdriven-app/blob/main/tests/agentHistory.test.ts#L181 ]
+[test: an earlier session opens as a tab, ended, with its conversation, and no agent started : https://github.com/SpecDriven/specdriven-app/blob/main/tests/agentHistory.test.ts#L218 ]
+[test: what is no earlier session of this folder does not open, and a sixth tab is refused : https://github.com/SpecDriven/specdriven-app/blob/main/tests/agentHistory.test.ts#L247 ]
+[test: a session whose agent plugin is gone does not open : https://github.com/SpecDriven/specdriven-app/blob/main/tests/agentHistory.test.ts#L265 ]
+[test: a session the app went down under opens ended, its open card answered and its torn last line dropped : https://github.com/SpecDriven/specdriven-app/blob/main/tests/agentHistory.test.ts#L401 ]
+[test: pasted images of an earlier session are served again : https://github.com/SpecDriven/specdriven-app/blob/main/tests/agentHistory.test.ts#L449 ]
+[test: the kept lines read back as the log, in order, only what parses, a waiting message once : https://github.com/SpecDriven/specdriven-app/blob/main/tests/agentHistory.test.ts#L466 ]
+[test: a first message is cut to one short line, and a session id is nothing that steps out of the folder : https://github.com/SpecDriven/specdriven-app/blob/main/tests/agentHistory.test.ts#L499 ]
+[test: a record reads back as a session only when it says enough to list it : https://github.com/SpecDriven/specdriven-app/blob/main/tests/agentHistory.test.ts#L532 ]
+[test: the sessions folder is read as it stands, a missing one as no sessions : https://github.com/SpecDriven/specdriven-app/blob/main/tests/agentHistory.test.ts#L591 ]
+[test: an earlier session opened twice at once is one tab : https://github.com/SpecDriven/specdriven-app/blob/main/tests/agentHistory.test.ts#L615 ]
+[test: the header's Earlier sessions button lists the folder's closed sessions, with or without a tab open : https://github.com/SpecDriven/specdriven-app/blob/main/tests/agentHistoryPane.test.tsx#L244 ]
+[test: a session named after its first message says it once : https://github.com/SpecDriven/specdriven-app/blob/main/tests/agentHistoryPane.test.tsx#L279 ]
+[test: with no earlier session the dialog says so : https://github.com/SpecDriven/specdriven-app/blob/main/tests/agentHistoryPane.test.tsx#L288 ]
+[test: picking an earlier session opens it as a tab with its conversation, and closes the dialog : https://github.com/SpecDriven/specdriven-app/blob/main/tests/agentHistoryPane.test.tsx#L296 ]
+[test: five open tabs leave no room for an earlier session, and the button says so and opens nothing : https://github.com/SpecDriven/specdriven-app/blob/main/tests/agentHistoryPane.test.tsx#L316 ]
+[test: the demo offers no earlier sessions : https://github.com/SpecDriven/specdriven-app/blob/main/tests/agentHistoryPane.test.tsx#L325 ]
+[test: the filter takes every word, in the name, the first message, the folder or the branch : https://github.com/SpecDriven/specdriven-app/blob/main/tests/agentHistoryPane.test.tsx#L387 ]
+[test: a row says when the session was last active, how long ago within the day and the date before : https://github.com/SpecDriven/specdriven-app/blob/main/tests/agentHistoryPane.test.tsx#L403 ]
+[test: a row's facts name the folder, the worktree's branch, the messages and what cannot be carried on : https://github.com/SpecDriven/specdriven-app/blob/main/tests/agentHistoryPane.test.tsx#L414 ]
+
+## S30: An ended session continues with the next message @v1 [proposed]
+
+- Given: an ended session in a tab — an earlier one opened from the list, or
+  one that ended while its tab was open — whose agent carries a conversation
+  on in a new run, as Claude does, and said which conversation the session
+  had
+- Then: the message box is open and reads "Message Claude to continue this
+  session", and the line under it says "This session has ended — your next
+  message continues it with Claude"
+- When: the user sends a message
+- Then: the agent starts again in the folder the session ran in, on the
+  conversation it had and with the model, effort and mode it ran on, and the
+  message is that conversation's next turn
+- and the session is the same one: its tab, its name and its conversation,
+  which goes on where it stopped and is kept in the same file; whatever the
+  run before still says reaches nobody
+- and a worktree session whose worktree was removed when it closed gets it
+  back at the same path, on its branch, before the agent starts; closing the
+  session then tidies the worktree up as before, and an earlier session that
+  was only read leaves its worktree as it was
+- and when the agent cannot start — the conversation is gone, the sign-in
+  fails — the session ends again and says why, the message stays in the
+  transcript, and the next message tries again
+- and when the folder the session ran in is gone, or its worktree's branch
+  is, the message is refused and says so, and the session stays as it was
+- and a session of an agent that cannot carry a conversation on, or one that
+  ended before its agent said which conversation it had, stays read-only:
+  the message box reads "Session ended", the line under it says "This
+  session has ended — start a new one with +", and POST
+  /api/agent/chat/:id/message answers 409 "The session has ended"
+
+[test: a message carries an ended session on where its agent resumes, as a new run on the same conversation, in the same tab : https://github.com/SpecDriven/specdriven-app/blob/main/tests/agentHistory.test.ts#L275 ]
+[test: a session that ended in its tab is carried on the same way : https://github.com/SpecDriven/specdriven-app/blob/main/tests/agentHistory.test.ts#L329 ]
+[test: an agent that cannot resume, or never said which conversation it had, leaves the ended session read-only : https://github.com/SpecDriven/specdriven-app/blob/main/tests/agentHistory.test.ts#L342 ]
+[test: a start that fails ends the session again and says why; the message stays, and the next one tries again : https://github.com/SpecDriven/specdriven-app/blob/main/tests/agentHistory.test.ts#L365 ]
+[test: a session whose folder is gone is not carried on : https://github.com/SpecDriven/specdriven-app/blob/main/tests/agentHistory.test.ts#L383 ]
+[test: a message to an ended worktree session brings its worktree back on its branch, and the agent runs there again : https://github.com/SpecDriven/specdriven-app/blob/main/tests/agentWorktree.test.ts#L590 ]
+[test: an ended worktree session whose branch is gone is not carried on : https://github.com/SpecDriven/specdriven-app/blob/main/tests/agentWorktree.test.ts#L616 ]
+[test: a removed worktree is checked out again at its path, and one that still stands is refused : https://github.com/SpecDriven/specdriven-app/blob/main/tests/agentWorktree.test.ts#L629 ]
+[test: an ended session whose agent resumes takes a message that carries it on, and is followed again : https://github.com/SpecDriven/specdriven-app/blob/main/tests/agentHistoryPane.test.tsx#L331 ]
+[test: an ended session whose agent cannot resume, or never named its conversation, stays read-only : https://github.com/SpecDriven/specdriven-app/blob/main/tests/agentHistoryPane.test.tsx#L360 ]
