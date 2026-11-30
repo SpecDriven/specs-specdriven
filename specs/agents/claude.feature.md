@@ -57,7 +57,7 @@ The choice saves itself the moment it changes, to
 Note: this section is not offered in the demo or the hosted app, which run no Claude of their own
 
 [test: the stored choice is normalized; a url must be http(s) : https://github.com/SpecDriven/plugins/blob/main/plugins/agent-claude/test/auth.test.ts#L156 ]
-[test: the sign-in Settings chose reaches Claude as a --settings override (src/auth.ts) : https://github.com/SpecDriven/plugins/blob/main/plugins/agent-claude/test/pane.test.ts#L1549 ]
+[test: the sign-in Settings chose reaches Claude as a --settings override (src/auth.ts) : https://github.com/SpecDriven/plugins/blob/main/plugins/agent-claude/test/pane.test.ts#L1618 ]
 
 ## S3: Claude cli options @v1 [proposed]
 
@@ -240,9 +240,9 @@ The switch is ON by default, and the setting is saved to
   running as it was, with a note saying to start a new session
 
 [test: a sign-in, a sign-out and another mode, proxy or token each tell the app Claude's sign-in changed : https://github.com/SpecDriven/plugins/blob/main/plugins/agent-claude/test/auth.test.ts#L746 ]
-[test: a sign-in change restarts an idle Claude session under it, carrying the conversation on : https://github.com/SpecDriven/plugins/blob/main/plugins/agent-claude/test/pane.test.ts#L1039 ]
-[test: a turn under way finishes before the session picks up a new sign-in : https://github.com/SpecDriven/plugins/blob/main/plugins/agent-claude/test/pane.test.ts#L1077 ]
-[test: a new sign-in that cannot start Claude leaves the session as it was, saying so : https://github.com/SpecDriven/plugins/blob/main/plugins/agent-claude/test/pane.test.ts#L1093 ]
+[test: a sign-in change restarts an idle Claude session under it, carrying the conversation on : https://github.com/SpecDriven/plugins/blob/main/plugins/agent-claude/test/pane.test.ts#L1094 ]
+[test: a turn under way finishes before the session picks up a new sign-in : https://github.com/SpecDriven/plugins/blob/main/plugins/agent-claude/test/pane.test.ts#L1132 ]
+[test: a new sign-in that cannot start Claude leaves the session as it was, saying so : https://github.com/SpecDriven/plugins/blob/main/plugins/agent-claude/test/pane.test.ts#L1148 ]
 [test: a provider's sign-in change is a change for its id alone; an unknown id is nothing : https://github.com/SpecDriven/specdriven-app/blob/main/tests/agentRegistry.test.ts#L89 ]
 [test: an agent's sign-in change has every open page re-read the agents : https://github.com/SpecDriven/specdriven-app/blob/main/tests/agentRegistry.test.ts#L100 ]
 [test: a provider's sign-in change refreshes its live sessions, and a failed refresh is a note : https://github.com/SpecDriven/specdriven-app/blob/main/tests/agentEngine.test.ts#L681 ]
@@ -302,9 +302,9 @@ The switch is ON by default, and the setting is saved to
 [test: GET /api/claude/models lists the signed-in account's models, asked of Claude Code once per sign-in : https://github.com/SpecDriven/plugins/blob/main/plugins/agent-claude/test/auth.test.ts#L676 ]
 [test: Claude Code's model rows become account models, dropping what is no model id and repeats : https://github.com/SpecDriven/plugins/blob/main/plugins/agent-claude/test/defaultModel.test.tsx#L185 ]
 [test: the launch steers Claude Code through --settings, which beats its own files : https://github.com/SpecDriven/plugins/blob/main/plugins/agent-claude/test/auth.test.ts#L209 ]
-[test: a new session starts on the default model Settings names while the list holds it, else the first listed, else Claude Code's own : https://github.com/SpecDriven/plugins/blob/main/plugins/agent-claude/test/pane.test.ts#L1392 ]
+[test: a new session starts on the default model Settings names while the list holds it, else the first listed, else Claude Code's own : https://github.com/SpecDriven/plugins/blob/main/plugins/agent-claude/test/pane.test.ts#L1447 ]
 [test: a default in Settings the data repo's list does not hold gives way to the list's first : https://github.com/SpecDriven/plugins/blob/main/plugins/agent-claude/test/oneShot.test.ts#L94 ]
-[test: a session carried on under a new sign-in keeps the model it ran on : https://github.com/SpecDriven/plugins/blob/main/plugins/agent-claude/test/pane.test.ts#L1413 ]
+[test: a session carried on under a new sign-in keeps the model it ran on : https://github.com/SpecDriven/plugins/blob/main/plugins/agent-claude/test/pane.test.ts#L1468 ]
 [test: a model asked for wins over the default Settings names : https://github.com/SpecDriven/plugins/blob/main/plugins/agent-claude/test/oneShot.test.ts#L67 ]
 
 ## S13: Pick Claude's model and effort in the pane @v1 [proposed]
@@ -323,10 +323,10 @@ The switch is ON by default, and the setting is saved to
 - and Settings → Claude has "Default effort" beside "Default model": Claude
   Code's default, or a level
 
-[test: a session starts on the model and effort the pane picked, over the defaults Settings names : https://github.com/SpecDriven/plugins/blob/main/plugins/agent-claude/test/pane.test.ts#L1432 ]
-[test: the pane switches a running Claude's model and effort, and the pick becomes Settings → Claude's default : https://github.com/SpecDriven/plugins/blob/main/plugins/agent-claude/test/pane.test.ts#L1453 ]
-[test: the pane's choices are the models the sign-in offers, else Claude Code's aliases, narrowed to the data repo's list : https://github.com/SpecDriven/plugins/blob/main/plugins/agent-claude/test/pane.test.ts#L1470 ]
-[test: a session carried on under a new sign-in keeps the model and effort the pane switched to : https://github.com/SpecDriven/plugins/blob/main/plugins/agent-claude/test/pane.test.ts#L1540 ]
+[test: a session starts on the model and effort the pane picked, over the defaults Settings names : https://github.com/SpecDriven/plugins/blob/main/plugins/agent-claude/test/pane.test.ts#L1487 ]
+[test: the pane switches a running Claude's model and effort, and the pick becomes Settings → Claude's default : https://github.com/SpecDriven/plugins/blob/main/plugins/agent-claude/test/pane.test.ts#L1508 ]
+[test: the pane's choices are the models the sign-in offers, else Claude Code's aliases, narrowed to the data repo's list : https://github.com/SpecDriven/plugins/blob/main/plugins/agent-claude/test/pane.test.ts#L1525 ]
+[test: a session carried on under a new sign-in keeps the model and effort the pane switched to : https://github.com/SpecDriven/plugins/blob/main/plugins/agent-claude/test/pane.test.ts#L1609 ]
 [test: an account model keeps the effort levels Claude Code lists for it : https://github.com/SpecDriven/plugins/blob/main/plugins/agent-claude/test/defaultModel.test.tsx#L217 ]
 
 ## S14: Claude reports its context usage to the pane @v1 [proposed]
@@ -356,9 +356,9 @@ The switch is ON by default, and the setting is saved to
 - and the plugin runs on apps without the popover too, where it counts
   nothing
 
-[test: Claude Code's context count becomes the pane's slices, with what each is made of : https://github.com/SpecDriven/plugins/blob/main/plugins/agent-claude/test/pane.test.ts#L1623 ]
-[test: Claude counts its context once ready, as a turn fills the window and after it, and Refresh measures it : https://github.com/SpecDriven/plugins/blob/main/plugins/agent-claude/test/pane.test.ts#L1668 ]
-[test: a Claude Code that cannot count its context is asked once, then each turn's totals stand in : https://github.com/SpecDriven/plugins/blob/main/plugins/agent-claude/test/pane.test.ts#L1718 ]
+[test: Claude Code's context count becomes the pane's slices, with what each is made of : https://github.com/SpecDriven/plugins/blob/main/plugins/agent-claude/test/pane.test.ts#L1692 ]
+[test: Claude counts its context once ready, as a turn fills the window and after it, and Refresh measures it : https://github.com/SpecDriven/plugins/blob/main/plugins/agent-claude/test/pane.test.ts#L1737 ]
+[test: a Claude Code that cannot count its context is asked once, then each turn's totals stand in : https://github.com/SpecDriven/plugins/blob/main/plugins/agent-claude/test/pane.test.ts#L1787 ]
 
 ## S15: Claude reports its thinking to the pane @v1 [proposed]
 
@@ -383,10 +383,10 @@ The switch is ON by default, and the setting is saved to
 - and the plugin runs on apps from before the transcript views too, which
   ignore the thinking
 
-[test: what Claude thinks streams into the event log and settles as a thinking block of its message : https://github.com/SpecDriven/plugins/blob/main/plugins/agent-claude/test/pane.test.ts#L466 ]
-[test: mapSdkMessage passes on what Claude thinks, streamed and whole, and nothing for thinking Claude keeps to itself : https://github.com/SpecDriven/plugins/blob/main/plugins/agent-claude/test/pane.test.ts#L497 ]
-[test: a session asks Claude Code for a summary of its thinking and leaves thinking itself as its settings have it : https://github.com/SpecDriven/plugins/blob/main/plugins/agent-claude/test/pane.test.ts#L560 ]
-[test: a Claude Code that refuses the thinking request still runs the session : https://github.com/SpecDriven/plugins/blob/main/plugins/agent-claude/test/pane.test.ts#L576 ]
+[test: what Claude thinks streams into the event log and settles as a thinking block of its message : https://github.com/SpecDriven/plugins/blob/main/plugins/agent-claude/test/pane.test.ts#L514 ]
+[test: mapSdkMessage passes on what Claude thinks, streamed and whole, and nothing for thinking Claude keeps to itself : https://github.com/SpecDriven/plugins/blob/main/plugins/agent-claude/test/pane.test.ts#L545 ]
+[test: a session asks Claude Code for a summary of its thinking and leaves thinking itself as its settings have it : https://github.com/SpecDriven/plugins/blob/main/plugins/agent-claude/test/pane.test.ts#L608 ]
+[test: a Claude Code that refuses the thinking request still runs the session : https://github.com/SpecDriven/plugins/blob/main/plugins/agent-claude/test/pane.test.ts#L624 ]
 
 ## S16: Claude lists its MCP servers, turns them on and off and signs in to them @v1 [proposed]
 
@@ -409,11 +409,11 @@ The switch is ON by default, and the setting is saved to
 - and a Claude Code that does not know the sign-in request says to run
   `claude` in a terminal and sign in with /mcp
 
-[test: Claude Code's MCP servers become the popover's rows with the status, where each comes from and what can be done : https://github.com/SpecDriven/plugins/blob/main/plugins/agent-claude/test/pane.test.ts#L1866 ]
-[test: a started sign-in gives the page to open, and none when nothing is left for the user to do : https://github.com/SpecDriven/plugins/blob/main/plugins/agent-claude/test/pane.test.ts#L1888 ]
-[test: the popover's MCP list is Claude Code's, and its switch, Reconnect and Sign in are Claude Code's requests : https://github.com/SpecDriven/plugins/blob/main/plugins/agent-claude/test/pane.test.ts#L1906 ]
-[test: a Claude Code that cannot start an MCP sign-in says how to sign in instead : https://github.com/SpecDriven/plugins/blob/main/plugins/agent-claude/test/pane.test.ts#L1944 ]
-[test: the Claude agent says it lists its MCP servers : https://github.com/SpecDriven/plugins/blob/main/plugins/agent-claude/test/pane.test.ts#L1955 ]
+[test: Claude Code's MCP servers become the popover's rows with the status, where each comes from and what can be done : https://github.com/SpecDriven/plugins/blob/main/plugins/agent-claude/test/pane.test.ts#L1873 ]
+[test: a started sign-in gives the page to open, and none when nothing is left for the user to do : https://github.com/SpecDriven/plugins/blob/main/plugins/agent-claude/test/pane.test.ts#L1895 ]
+[test: the popover's MCP list is Claude Code's, and its switch, Reconnect and Sign in are Claude Code's requests : https://github.com/SpecDriven/plugins/blob/main/plugins/agent-claude/test/pane.test.ts#L1913 ]
+[test: a Claude Code that cannot start an MCP sign-in says how to sign in instead : https://github.com/SpecDriven/plugins/blob/main/plugins/agent-claude/test/pane.test.ts#L1951 ]
+[test: the Claude agent says it lists its MCP servers : https://github.com/SpecDriven/plugins/blob/main/plugins/agent-claude/test/pane.test.ts#L1962 ]
 
 ## S17: Claude manages its MCP servers before a session @v1 [proposed]
 
