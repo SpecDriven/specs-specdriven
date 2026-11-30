@@ -5,3 +5,7 @@
 **Date:** 2026-11-30
 
 **Kind:** Observation
+
+Claude Desktop:
+
+![image](/.images/image-9f053401.png)
