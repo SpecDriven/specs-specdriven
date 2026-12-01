@@ -24,3 +24,5 @@ https://therecsfiles.dev/
 https://github.com/mattpocock/skills/blob/main/skills/engineering/grill-with-docs/SKILL.md
 
 https://agentsinthecloud.com/
+
+https://mrjeffpatton.github.io/Story-Mapping-Plugin-Resources/
