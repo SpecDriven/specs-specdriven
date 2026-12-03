@@ -10,4 +10,4 @@ Should "background" be a reserved word in our schema?
 
 Ex from Jason Gorman
 
-![image](/.images/image-c42d9f36.png)
+![image](/.images/image-markup-8b16ec4b.png)
