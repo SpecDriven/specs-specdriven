@@ -462,12 +462,12 @@ its folder is.
 
 [test: plugin release adds package.json's version to the release folder as a zip, and never writes one again : https://github.com/SpecDriven/specdriven-app/blob/main/tests/pluginCli.test.ts#L115 ]
 [test: plugin release keeps the newest ten versions when --keep does not say otherwise : https://github.com/SpecDriven/specdriven-app/blob/main/tests/pluginCli.test.ts#L175 ]
-[test: a zip unpacks to the files it was written from : https://github.com/SpecDriven/specdriven-app/blob/main/tests/pluginZip.test.ts#L50 ]
-[test: the same files give the same bytes, whatever order they are handed in : https://github.com/SpecDriven/specdriven-app/blob/main/tests/pluginZip.test.ts#L61 ]
-[test: the system's unzip reads a zip this app wrote : https://github.com/SpecDriven/specdriven-app/blob/main/tests/pluginZip.test.ts#L146 ]
-[test: this app reads a zip the system's zip wrote, folders and all : https://github.com/SpecDriven/specdriven-app/blob/main/tests/pluginZip.test.ts#L155 ]
-[test: a zip is unpacked into a folder, its subfolders made : https://github.com/SpecDriven/specdriven-app/blob/main/tests/pluginZip.test.ts#L67 ]
-[test: the checksum is the one every zip tool computes : https://github.com/SpecDriven/specdriven-app/blob/main/tests/pluginZip.test.ts#L74 ]
+[test: a zip unpacks to the files it was written from : https://github.com/SpecDriven/specdriven-app/blob/main/tests/pluginZip.test.ts#L51 ]
+[test: the same files give the same bytes, whatever order they are handed in : https://github.com/SpecDriven/specdriven-app/blob/main/tests/pluginZip.test.ts#L62 ]
+[test: the system's unzip reads a zip this app wrote : https://github.com/SpecDriven/specdriven-app/blob/main/tests/pluginZip.test.ts#L151 ]
+[test: this app reads a zip the system's zip wrote, folders and all : https://github.com/SpecDriven/specdriven-app/blob/main/tests/pluginZip.test.ts#L160 ]
+[test: a zip is unpacked into a folder, its subfolders made : https://github.com/SpecDriven/specdriven-app/blob/main/tests/pluginZip.test.ts#L68 ]
+[test: the checksum is the one every zip tool computes : https://github.com/SpecDriven/specdriven-app/blob/main/tests/pluginZip.test.ts#L75 ]
 [test: releases.json is read newest first, and refused when it is not a list of zips with checksums : https://github.com/SpecDriven/specdriven-app/blob/main/tests/pluginUpdates.test.ts#L111 ]
 [test: a release is named after its plugin and version, a scope folded into the name : https://github.com/SpecDriven/specdriven-app/blob/main/tests/pluginUpdates.test.ts#L149 ]
 [test: the marketplace lists a plugin's released versions, newest first, with why this app cannot run one : https://github.com/SpecDriven/specdriven-app/blob/main/tests/pluginReleases.test.ts#L212 ]
@@ -555,12 +555,12 @@ its folder is.
   row, where nothing of it installs, and does not hide the other plugins
 
 [test: a zip that is not what releases.json says is refused and nothing is left behind : https://github.com/SpecDriven/specdriven-app/blob/main/tests/pluginReleases.test.ts#L371 ]
-[test: a zip with an entry that leaves the folder is refused and nothing is written : https://github.com/SpecDriven/specdriven-app/blob/main/tests/pluginZip.test.ts#L88 ]
-[test: a symlink, an encrypted entry, a zip64 zip and an unknown compression are refused : https://github.com/SpecDriven/specdriven-app/blob/main/tests/pluginZip.test.ts#L101 ]
-[test: an entry whose bytes are not what it declares is refused : https://github.com/SpecDriven/specdriven-app/blob/main/tests/pluginZip.test.ts#L122 ]
-[test: a zip past the limits, a truncated one and a file that is no zip are refused : https://github.com/SpecDriven/specdriven-app/blob/main/tests/pluginZip.test.ts#L137 ]
-[test: a zip with more entries than a release could hold is refused by default : https://github.com/SpecDriven/specdriven-app/blob/main/tests/pluginZip.test.ts#L165 ]
-[test: a path that would leave the folder is not an entry : https://github.com/SpecDriven/specdriven-app/blob/main/tests/pluginZip.test.ts#L79 ]
+[test: a zip with an entry that leaves the folder is refused and nothing is written : https://github.com/SpecDriven/specdriven-app/blob/main/tests/pluginZip.test.ts#L89 ]
+[test: a symlink, an encrypted entry, a zip64 zip and an unknown compression are refused : https://github.com/SpecDriven/specdriven-app/blob/main/tests/pluginZip.test.ts#L102 ]
+[test: an entry whose bytes are not what it declares is refused : https://github.com/SpecDriven/specdriven-app/blob/main/tests/pluginZip.test.ts#L123 ]
+[test: a zip past the limits, a truncated one and a file that is no zip are refused : https://github.com/SpecDriven/specdriven-app/blob/main/tests/pluginZip.test.ts#L138 ]
+[test: a zip with more entries than a release could hold is refused by default : https://github.com/SpecDriven/specdriven-app/blob/main/tests/pluginZip.test.ts#L170 ]
+[test: a path that would leave the folder is not an entry : https://github.com/SpecDriven/specdriven-app/blob/main/tests/pluginZip.test.ts#L80 ]
 
 ## S21: An app too old for the newest release installs the newest one it can run @v1 [proposed]
 
