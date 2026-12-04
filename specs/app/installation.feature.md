@@ -153,23 +153,23 @@ under the current users authority.
   Start menu and started from `release\win-unpacked\SpecDriven.exe`
 - and a Windows shell running `install.sh` is pointed at this command
 
-[test: the latest release is downloaded, verified and unpacked under ~/.specdriven/app : https://github.com/SpecDriven/specdriven-app/blob/main/tests/installPs1.test.ts#L162 ]
-[test: install.ps1 is plain ASCII, which Windows PowerShell 5.1 reads as written : https://github.com/SpecDriven/specdriven-app/blob/main/tests/installPs1.test.ts#L152 ]
-[test: SPECDRIVEN_VERSION picks a release, with or without the v : https://github.com/SpecDriven/specdriven-app/blob/main/tests/installPs1.test.ts#L189 ]
-[test: a version that is not version-shaped is refused before any download : https://github.com/SpecDriven/specdriven-app/blob/main/tests/installPs1.test.ts#L198 ]
-[test: a checksum mismatch aborts without unpacking anything : https://github.com/SpecDriven/specdriven-app/blob/main/tests/installPs1.test.ts#L208 ]
-[test: a release without SHASUMS256.txt, or one not listing the zip, is refused : https://github.com/SpecDriven/specdriven-app/blob/main/tests/installPs1.test.ts#L225 ]
-[test: no releases at all is reported as such : https://github.com/SpecDriven/specdriven-app/blob/main/tests/installPs1.test.ts#L317 ]
-[test: a version already unpacked is left alone, and `current` moves between versions : https://github.com/SpecDriven/specdriven-app/blob/main/tests/installPs1.test.ts#L326 ]
-[test: a `current` that is a real directory is never replaced : https://github.com/SpecDriven/specdriven-app/blob/main/tests/installPs1.test.ts#L371 ]
-[test: SPECDRIVEN_INSTALL_BUN=1 installs Bun as the user, into their home, and builds with it : https://github.com/SpecDriven/specdriven-app/blob/main/tests/installPs1.test.ts#L413 ]
-[test: a yes at the terminal installs Bun; a no leaves it alone : https://github.com/SpecDriven/specdriven-app/blob/main/tests/installPs1.test.ts#L439 ]
-[test: with no one to ask, Bun is left alone and never downloaded : https://github.com/SpecDriven/specdriven-app/blob/main/tests/installPs1.test.ts#L463 ]
-[test: a Bun installer that fails is reported, and the checkout still stands : https://github.com/SpecDriven/specdriven-app/blob/main/tests/installPs1.test.ts#L478 ]
-[test: the run ends with the app built and started from release/win-unpacked : https://github.com/SpecDriven/specdriven-app/blob/main/tests/installPs1.test.ts#L492 ]
-[test: a build that fails stops the run and says where the checkout is : https://github.com/SpecDriven/specdriven-app/blob/main/tests/installPs1.test.ts#L532 ]
+[test: the latest release is downloaded, verified and unpacked under ~/.specdriven/app : https://github.com/SpecDriven/specdriven-app/blob/main/tests/installPs1.test.ts#L163 ]
+[test: install.ps1 is plain ASCII, which Windows PowerShell 5.1 reads as written : https://github.com/SpecDriven/specdriven-app/blob/main/tests/installPs1.test.ts#L153 ]
+[test: SPECDRIVEN_VERSION picks a release, with or without the v : https://github.com/SpecDriven/specdriven-app/blob/main/tests/installPs1.test.ts#L190 ]
+[test: a version that is not version-shaped is refused before any download : https://github.com/SpecDriven/specdriven-app/blob/main/tests/installPs1.test.ts#L199 ]
+[test: a checksum mismatch aborts without unpacking anything : https://github.com/SpecDriven/specdriven-app/blob/main/tests/installPs1.test.ts#L209 ]
+[test: a release without SHASUMS256.txt, or one not listing the zip, is refused : https://github.com/SpecDriven/specdriven-app/blob/main/tests/installPs1.test.ts#L226 ]
+[test: no releases at all is reported as such : https://github.com/SpecDriven/specdriven-app/blob/main/tests/installPs1.test.ts#L318 ]
+[test: a version already unpacked is left alone, and `current` moves between versions : https://github.com/SpecDriven/specdriven-app/blob/main/tests/installPs1.test.ts#L327 ]
+[test: a `current` that is a real directory is never replaced : https://github.com/SpecDriven/specdriven-app/blob/main/tests/installPs1.test.ts#L372 ]
+[test: SPECDRIVEN_INSTALL_BUN=1 installs Bun as the user, into their home, and builds with it : https://github.com/SpecDriven/specdriven-app/blob/main/tests/installPs1.test.ts#L414 ]
+[test: a yes at the terminal installs Bun; a no leaves it alone : https://github.com/SpecDriven/specdriven-app/blob/main/tests/installPs1.test.ts#L440 ]
+[test: with no one to ask, Bun is left alone and never downloaded : https://github.com/SpecDriven/specdriven-app/blob/main/tests/installPs1.test.ts#L464 ]
+[test: a Bun installer that fails is reported, and the checkout still stands : https://github.com/SpecDriven/specdriven-app/blob/main/tests/installPs1.test.ts#L479 ]
+[test: the run ends with the app built and started from release/win-unpacked : https://github.com/SpecDriven/specdriven-app/blob/main/tests/installPs1.test.ts#L493 ]
+[test: a build that fails stops the run and says where the checkout is : https://github.com/SpecDriven/specdriven-app/blob/main/tests/installPs1.test.ts#L533 ]
 [test: Windows shells are sent to install.ps1, or the releases page : https://github.com/SpecDriven/specdriven-app/blob/main/tests/install.test.ts#L581 ]
-[test: with no override, the releases come from SpecDriven/specdriven-app : https://github.com/SpecDriven/specdriven-app/blob/main/tests/installPs1.test.ts#L547 ]
+[test: with no override, the releases come from SpecDriven/specdriven-app : https://github.com/SpecDriven/specdriven-app/blob/main/tests/installPs1.test.ts#L548 ]
 
 ## S4: install via curl @v1 [proposed]
 
@@ -202,7 +202,7 @@ If the user want to scan the code before installing, they will download the zip 
 [test: a release without SHASUMS256.txt is refused rather than installed unverified : https://github.com/SpecDriven/specdriven-app/blob/main/tests/install.test.ts#L277 ]
 [test: a SHASUMS256.txt that does not list the zip is as good as none : https://github.com/SpecDriven/specdriven-app/blob/main/tests/install.test.ts#L292 ]
 [test: without ssh-keygen the download is not installed, however good it may be : https://github.com/SpecDriven/specdriven-app/blob/main/tests/install.test.ts#L404 ]
-[test: an ssh-keygen that cannot verify stops the install, in its own words : https://github.com/SpecDriven/specdriven-app/blob/main/tests/installPs1.test.ts#L303 ]
+[test: an ssh-keygen that cannot verify stops the install, in its own words : https://github.com/SpecDriven/specdriven-app/blob/main/tests/installPs1.test.ts#L304 ]
 
 ## S6: the install ends with the app built and handed over @v1 [proposed]
 
@@ -265,7 +265,7 @@ If the user want to scan the code before installing, they will download the zip 
 [test: going back to an older version keeps the newer one it replaces : https://github.com/SpecDriven/specdriven-app/blob/main/tests/install.test.ts#L553 ]
 [test: a first install, or the same version again, clears nothing out : https://github.com/SpecDriven/specdriven-app/blob/main/tests/install.test.ts#L565 ]
 [test: a `current` that is a real directory is never replaced : https://github.com/SpecDriven/specdriven-app/blob/main/tests/install.test.ts#L498 ]
-[test: an update keeps the version it replaces and clears out the older ones : https://github.com/SpecDriven/specdriven-app/blob/main/tests/installPs1.test.ts#L343 ]
+[test: an update keeps the version it replaces and clears out the older ones : https://github.com/SpecDriven/specdriven-app/blob/main/tests/installPs1.test.ts#L344 ]
 
 ## S10: a release that is not signed by the release key is refused @v1 [proposed]
 
@@ -286,9 +286,9 @@ If the user want to scan the code before installing, they will download the zip 
 [test: a release signed with some other key is refused, and says a newer install.sh may know it : https://github.com/SpecDriven/specdriven-app/blob/main/tests/install.test.ts#L362 ]
 [test: a signature by the right key in some other namespace does not count : https://github.com/SpecDriven/specdriven-app/blob/main/tests/install.test.ts#L378 ]
 [test: SPECDRIVEN_RELEASE_PUBKEY aside, the installers trust the one key the release workflow checks against : https://github.com/SpecDriven/specdriven-app/blob/main/tests/install.test.ts#L413 ]
-[test: a release without SHASUMS256.txt.sig is refused rather than installed unsigned : https://github.com/SpecDriven/specdriven-app/blob/main/tests/installPs1.test.ts#L251 ]
-[test: a release swapped for another, checksum file and all, fails the signature and is refused : https://github.com/SpecDriven/specdriven-app/blob/main/tests/installPs1.test.ts#L265 ]
-[test: a release signed with some other key is refused, and says a newer install.ps1 may know it : https://github.com/SpecDriven/specdriven-app/blob/main/tests/installPs1.test.ts#L290 ]
+[test: a release without SHASUMS256.txt.sig is refused rather than installed unsigned : https://github.com/SpecDriven/specdriven-app/blob/main/tests/installPs1.test.ts#L252 ]
+[test: a release swapped for another, checksum file and all, fails the signature and is refused : https://github.com/SpecDriven/specdriven-app/blob/main/tests/installPs1.test.ts#L266 ]
+[test: a release signed with some other key is refused, and says a newer install.ps1 may know it : https://github.com/SpecDriven/specdriven-app/blob/main/tests/installPs1.test.ts#L291 ]
 
 ## S11: SPECDRIVEN_HANDOVER=0 builds without starting or opening anything @v1 [proposed]
 
@@ -302,4 +302,4 @@ If the user want to scan the code before installing, they will download the zip 
 
 [test: SPECDRIVEN_HANDOVER=0 builds the macOS app and opens nothing : https://github.com/SpecDriven/specdriven-app/blob/main/tests/install.test.ts#L868 ]
 [test: SPECDRIVEN_HANDOVER=0 makes the AppImage runnable but does not start it : https://github.com/SpecDriven/specdriven-app/blob/main/tests/install.test.ts#L894 ]
-[test: SPECDRIVEN_HANDOVER=0 builds the app and adds the shortcut, but does not start it : https://github.com/SpecDriven/specdriven-app/blob/main/tests/installPs1.test.ts#L513 ]
+[test: SPECDRIVEN_HANDOVER=0 builds the app and adds the shortcut, but does not start it : https://github.com/SpecDriven/specdriven-app/blob/main/tests/installPs1.test.ts#L514 ]
