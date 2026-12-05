@@ -597,7 +597,8 @@
   device, until the chip the row then offers adds it back
 - and the message's bubble in the transcript names the files it went with
 - and a "/" command goes to the agent as it is, with no files
-- and the server takes only paths inside the open folder, at most 20
+- and the server takes only paths inside the open folder, or files picked
+  with "@" in the folder the session works in (S33), at most 20
 
 [test: the open file goes with a message unless removed; pinned files stay : https://github.com/SpecDriven/specdriven-app/blob/main/tests/agentComposer.test.tsx#L113 ]
 [test: the open feature goes with a message; it can be kept, removed and added back : https://github.com/SpecDriven/specdriven-app/blob/main/tests/agentComposer.test.tsx#L241 ]
@@ -1248,3 +1249,34 @@ Note: When Code agent pane has minimal width, the footer is difficult to use.
 
 [test: an agent that speaks outside a turn is working until that turn's result : https://github.com/SpecDriven/specdriven-app/blob/main/tests/agentEngine.test.ts#L477 ]
 [test: the message box sends a message mid-turn, and Send now and remove on a waiting one call the server : https://github.com/SpecDriven/specdriven-app/blob/main/tests/agentWaitingPane.test.tsx#L182 ]
+
+## S33: @ picks a file for the context @v1 [proposed]
+
+- Given: the coding agent pane's message box, with a session or on the
+  new-session screen
+- When: the user types "@" at the start of the message or after a space
+- Then: a list over the box offers files from the folder the session
+  works in, then — when that is another folder — from the open folder,
+  marked with its name; with nothing typed after the "@" it lists the files
+  nearest the top of the folder
+- and what is typed after the "@" narrows the list as the Files tab's
+  name search does: the matched letters stand out, and the files the
+  repository ignores are never listed, nor the app's own store under
+  `.specdriven/`
+- and the list holds at most 20 files from the session's folder and 10
+  from the open folder, best matches first
+- and Up and Down move through the list, Enter or Tab or a click picks a
+  file, and Escape closes the list; with no file matching, the list says so
+  and Enter sends the message
+- and a picked file takes the place of the "@" and what was typed after it
+  as `@<path>`, its path in the folder it was listed from, and joins the
+  files that go with the message as a kept chip, so it goes with every
+  message until removed — the line naming those files tells the agent
+  where each one is (S17)
+- and an "@" inside a word, as in an e-mail address, opens nothing
+
+[test: an @ at the caret opens the list, an e-mail address does not : https://github.com/SpecDriven/specdriven-app/blob/main/tests/agentComposer.test.tsx#L331 ]
+[test: a file picked from the list is named in the message and goes with it : https://github.com/SpecDriven/specdriven-app/blob/main/tests/agentComposer.test.tsx#L347 ]
+[test: the session folder's files come first, then the open folder's, each named for where it goes : https://github.com/SpecDriven/specdriven-app/blob/main/tests/agentEngine.test.ts#L1064 ]
+[test: an absolute path is taken only inside the session's folder : https://github.com/SpecDriven/specdriven-app/blob/main/tests/agentEngine.test.ts#L1051 ]
+[test: a file picked in the session's folder goes with a message, told relative to it : https://github.com/SpecDriven/specdriven-app/blob/main/tests/agentEngine.test.ts#L1107 ]
