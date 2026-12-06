@@ -130,6 +130,37 @@ the hosted app or the read-only site.
 [test: a link or an image in a markdown file names a file beside it, or from the repository's top : https://github.com/SpecDriven/specdriven-app/blob/main/tests/filesMarkdownPreview.test.tsx#L31 ]
 [test: the preview shows a file's link as the tab's url and its image from the files routes : https://github.com/SpecDriven/specdriven-app/blob/main/tests/filesMarkdownPreview.test.tsx#L44 ]
 [test: the markdown renderer shows links and images with the caller's urls, and pages' as before : https://github.com/SpecDriven/specdriven-app/blob/main/tests/filesMarkdownPreview.test.tsx#L54 ]
-[test: a markdown file has Write and Preview tabs, Preview rendering it with its links and images naming the repository's files : https://github.com/SpecDriven/specdriven-app/blob/main/tests/filesMarkdownPreview.test.tsx#L168 ]
-[test: the last view picked is the one the next markdown file opens on; any other file has no tabs : https://github.com/SpecDriven/specdriven-app/blob/main/tests/filesMarkdownPreview.test.tsx#L194 ]
+[test: a markdown file has Write and Preview tabs, Preview rendering it with its links and images naming the repository's files : https://github.com/SpecDriven/specdriven-app/blob/main/tests/filesMarkdownPreview.test.tsx#L170 ]
+[test: the last view picked is the one the next markdown file opens on; any other file has no tabs : https://github.com/SpecDriven/specdriven-app/blob/main/tests/filesMarkdownPreview.test.tsx#L199 ]
 [test: a markdown Preview's images are served from the code repository, and nothing else is : https://github.com/SpecDriven/specdriven-app/blob/main/tests/projectPlugin.test.ts#L173 ]
+
+## S8: HTML in a markdown file is rendered @v1 [proposed]
+
+- Given: a markdown file of the code repository that carries HTML, as a
+  README does — `<p align="center">` around its logo, `<details>`, a
+  `<table>`, `<kbd>`, `<br>`
+- When: the user opens its Preview
+- Then: the HTML is rendered as GitHub shows it — centred, folded, laid out
+  — and no tag is left showing as text
+- and markdown between an element's opening and closing tags, after a blank
+  line, is rendered as markdown inside it
+- and a script, a style, an embedded frame, an event handler and a
+  `javascript:` link are left out; a tag the preview does not know is
+  dropped and its text kept
+- and a badge — an image that is a link, `[![alt](image)](link)` — shows
+  as a linked image
+- and a `#heading` link scrolls to that heading of the file
+- and a page's Preview is unchanged: there HTML shows as written, but for an
+  image and coloured text
+
+[test: HTML in a markdown file is rendered, a centred logo and line, keys and a line break : https://github.com/SpecDriven/specdriven-app/blob/main/tests/markdownHtml.test.tsx#L22 ]
+[test: markdown inside an open HTML element is rendered as markdown, a code fence in it left alone : https://github.com/SpecDriven/specdriven-app/blob/main/tests/markdownHtml.test.tsx#L42 ]
+[test: an HTML table, a preformatted block and a tag written over several lines are read as HTML : https://github.com/SpecDriven/specdriven-app/blob/main/tests/markdownHtml.test.tsx#L72 ]
+[test: a script, a style, an event handler and a javascript link are left out of the preview : https://github.com/SpecDriven/specdriven-app/blob/main/tests/markdownHtml.test.tsx#L97 ]
+[test: a tag nobody closed, a tag in prose and a comment do not swallow the text after them : https://github.com/SpecDriven/specdriven-app/blob/main/tests/markdownHtml.test.tsx#L118 ]
+[test: an image that is a link shows as a linked image, in a file and on a page : https://github.com/SpecDriven/specdriven-app/blob/main/tests/markdownHtml.test.tsx#L142 ]
+[test: a page's preview shows HTML as written, but for an image and a coloured span : https://github.com/SpecDriven/specdriven-app/blob/main/tests/markdownHtml.test.tsx#L151 ]
+[test: a line starts an HTML block with a block tag, a comment or a tag alone on it : https://github.com/SpecDriven/specdriven-app/blob/main/tests/markdownHtml.test.tsx#L172 ]
+[test: the HTML tree closes what the next tag ends, and keeps a <pre> open over blank lines : https://github.com/SpecDriven/specdriven-app/blob/main/tests/markdownHtml.test.tsx#L184 ]
+[test: a #heading link names the heading as GitHub does : https://github.com/SpecDriven/specdriven-app/blob/main/tests/markdownHtml.test.tsx#L197 ]
+[test: nothing that runs, embeds or takes input is on the list of tags the preview renders : https://github.com/SpecDriven/specdriven-app/blob/main/tests/markdownHtml.test.tsx#L161 ]
