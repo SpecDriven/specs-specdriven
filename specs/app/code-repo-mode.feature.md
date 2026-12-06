@@ -103,13 +103,13 @@ read-only site.
   or the IDE may have added files
 
 [test: the files routes are registered with their methods : https://github.com/SpecDriven/specdriven-app/blob/main/tests/filesApi.test.ts#L76 ]
-[test: outside code repository mode the files routes have no folder to serve : https://github.com/SpecDriven/specdriven-app/blob/main/tests/filesApi.test.ts#L87 ]
-[test: a path that leaves the repository or names git's folder is refused : https://github.com/SpecDriven/specdriven-app/blob/main/tests/filesApi.test.ts#L102 ]
-[test: the routes refuse a path outside the repository with 400 : https://github.com/SpecDriven/specdriven-app/blob/main/tests/filesApi.test.ts#L111 ]
-[test: a folder lists folders first, in natural order, without .git or what is ignored : https://github.com/SpecDriven/specdriven-app/blob/main/tests/filesApi.test.ts#L120 ]
-[test: a link is listed as what it points to : https://github.com/SpecDriven/specdriven-app/blob/main/tests/filesApi.test.ts#L129 ]
-[test: a folder that is not there is 404, a file is not a folder : https://github.com/SpecDriven/specdriven-app/blob/main/tests/filesApi.test.ts#L135 ]
-[test: git check-ignore decides what a git repository ignores, tracked files excepted : https://github.com/SpecDriven/specdriven-app/blob/main/tests/filesApi.test.ts#L140 ]
+[test: outside code repository mode the files routes have no folder to serve : https://github.com/SpecDriven/specdriven-app/blob/main/tests/filesApi.test.ts#L88 ]
+[test: a path that leaves the repository or names git's folder is refused : https://github.com/SpecDriven/specdriven-app/blob/main/tests/filesApi.test.ts#L103 ]
+[test: the routes refuse a path outside the repository with 400 : https://github.com/SpecDriven/specdriven-app/blob/main/tests/filesApi.test.ts#L112 ]
+[test: a folder lists folders first, in natural order, without .git or what is ignored : https://github.com/SpecDriven/specdriven-app/blob/main/tests/filesApi.test.ts#L121 ]
+[test: a link is listed as what it points to : https://github.com/SpecDriven/specdriven-app/blob/main/tests/filesApi.test.ts#L130 ]
+[test: a folder that is not there is 404, a file is not a folder : https://github.com/SpecDriven/specdriven-app/blob/main/tests/filesApi.test.ts#L136 ]
+[test: git check-ignore decides what a git repository ignores, tracked files excepted : https://github.com/SpecDriven/specdriven-app/blob/main/tests/filesApi.test.ts#L141 ]
 [test: the store lists the top folder, and a folder when it is opened : https://github.com/SpecDriven/specdriven-app/blob/main/tests/filesTab.test.tsx#L89 ]
 [test: the tree is treeitems, folders opening in place, files linking to their url, depth by level : https://github.com/SpecDriven/specdriven-app/blob/main/tests/filesTab.test.tsx#L236 ]
 [test: a folder that cannot be read says why, and an empty repository says so : https://github.com/SpecDriven/specdriven-app/blob/main/tests/filesTab.test.tsx#L249 ]
@@ -131,13 +131,13 @@ read-only site.
 - and the home view opens the repository's README.md when it has one
 
 [test: the tab's urls are home at / and /files, and /files/<path> for a file : https://github.com/SpecDriven/specdriven-app/blob/main/tests/filesTab.test.tsx#L24 ]
-[test: a file opens with its text, time and line endings : https://github.com/SpecDriven/specdriven-app/blob/main/tests/filesApi.test.ts#L158 ]
-[test: a missing, binary, non-UTF-8 or too large file is not opened as text : https://github.com/SpecDriven/specdriven-app/blob/main/tests/filesApi.test.ts#L169 ]
-[test: a save writes the text in place, keeping the file's permissions : https://github.com/SpecDriven/specdriven-app/blob/main/tests/filesApi.test.ts#L182 ]
-[test: a save keeps Windows line endings : https://github.com/SpecDriven/specdriven-app/blob/main/tests/filesApi.test.ts#L198 ]
-[test: a file changed on disk since it was opened is not overwritten : https://github.com/SpecDriven/specdriven-app/blob/main/tests/filesApi.test.ts#L205 ]
-[test: a file deleted on disk since it was opened is not silently made again : https://github.com/SpecDriven/specdriven-app/blob/main/tests/filesApi.test.ts#L221 ]
-[test: a save with no text is refused : https://github.com/SpecDriven/specdriven-app/blob/main/tests/filesApi.test.ts#L228 ]
+[test: a file opens with its text, time and line endings : https://github.com/SpecDriven/specdriven-app/blob/main/tests/filesApi.test.ts#L159 ]
+[test: a missing, binary, non-UTF-8 or too large file is not opened as text : https://github.com/SpecDriven/specdriven-app/blob/main/tests/filesApi.test.ts#L170 ]
+[test: a save writes the text in place, keeping the file's permissions : https://github.com/SpecDriven/specdriven-app/blob/main/tests/filesApi.test.ts#L183 ]
+[test: a save keeps Windows line endings : https://github.com/SpecDriven/specdriven-app/blob/main/tests/filesApi.test.ts#L199 ]
+[test: a file changed on disk since it was opened is not overwritten : https://github.com/SpecDriven/specdriven-app/blob/main/tests/filesApi.test.ts#L206 ]
+[test: a file deleted on disk since it was opened is not silently made again : https://github.com/SpecDriven/specdriven-app/blob/main/tests/filesApi.test.ts#L222 ]
+[test: a save with no text is refused : https://github.com/SpecDriven/specdriven-app/blob/main/tests/filesApi.test.ts#L229 ]
 [test: Markdown files get Markdown's highlighting, a file in no known language is plain text : https://github.com/SpecDriven/specdriven-app/blob/main/tests/filesTab.test.tsx#L36 ]
 [test: a file opens, saves what changed with its time and line endings, and nothing else : https://github.com/SpecDriven/specdriven-app/blob/main/tests/filesTab.test.tsx#L106 ]
 [test: a file changed on disk is not overwritten until the user says so : https://github.com/SpecDriven/specdriven-app/blob/main/tests/filesTab.test.tsx#L128 ]
@@ -159,12 +159,12 @@ read-only site.
   command that makes the symlink
 - and the button works for a file the editor could not show as text
 
-[test: idea gets --line only when a line is given : https://github.com/SpecDriven/specdriven-app/blob/main/tests/filesApi.test.ts#L235 ]
-[test: Open in IntelliJ runs idea on the file, at the cursor's line : https://github.com/SpecDriven/specdriven-app/blob/main/tests/filesApi.test.ts#L240 ]
-[test: Open in IntelliJ works for a file the editor cannot show : https://github.com/SpecDriven/specdriven-app/blob/main/tests/filesApi.test.ts#L248 ]
-[test: without idea on PATH the click is refused with the symlink to make : https://github.com/SpecDriven/specdriven-app/blob/main/tests/filesApi.test.ts#L254 ]
-[test: Open in IntelliJ refuses a bad request before anything runs : https://github.com/SpecDriven/specdriven-app/blob/main/tests/filesApi.test.ts#L264 ]
-[test: a launcher that fails to start is reported : https://github.com/SpecDriven/specdriven-app/blob/main/tests/filesApi.test.ts#L272 ]
+[test: idea gets --line only when a line is given : https://github.com/SpecDriven/specdriven-app/blob/main/tests/filesApi.test.ts#L236 ]
+[test: Open in IntelliJ runs idea on the file, at the cursor's line : https://github.com/SpecDriven/specdriven-app/blob/main/tests/filesApi.test.ts#L265 ]
+[test: Open in IntelliJ works for a file the editor cannot show : https://github.com/SpecDriven/specdriven-app/blob/main/tests/filesApi.test.ts#L273 ]
+[test: without idea on PATH the click is refused with the symlink to make : https://github.com/SpecDriven/specdriven-app/blob/main/tests/filesApi.test.ts#L279 ]
+[test: Open in IntelliJ refuses a bad request before anything runs : https://github.com/SpecDriven/specdriven-app/blob/main/tests/filesApi.test.ts#L289 ]
+[test: a launcher that fails to start is reported : https://github.com/SpecDriven/specdriven-app/blob/main/tests/filesApi.test.ts#L297 ]
 [test: the pane's header names the file's folders and offers Open in IntelliJ : https://github.com/SpecDriven/specdriven-app/blob/main/tests/filesTab.test.tsx#L258 ]
 
 ## S6: The coding agent works in the code repository @v1 [proposed]
@@ -267,3 +267,19 @@ read-only site.
 [test: Git Pull saves the editor first, pulls, then lists the tree and reads the open file again : https://github.com/SpecDriven/specdriven-app/blob/main/tests/filesTab.test.tsx#L179 ]
 [test: the Git Pull toast says how many commits came in, and into which branch : https://github.com/SpecDriven/specdriven-app/blob/main/tests/filesTab.test.tsx#L209 ]
 [test: refreshSource reports a conflict instead of leaving a silent half-merge : https://github.com/SpecDriven/specdriven-app/blob/main/tests/agentSource.test.ts#L237 ]
+
+## S10: A markdown file has a Preview @v1 [proposed]
+
+- Given: a code repository open in the app
+- When: the user opens a `.md` file in the Files tab
+- Then: the editor has Write and Preview tabs, as on the Project tab
+  (app/project-plugin.feature.md "A markdown file has a Preview"); Preview
+  shows the file rendered
+- and a link to another file of the repository opens it on the Files tab
+- and an image stored in the repository shows in the preview; a file that
+  is not an image, or that lies outside the repository — through a symbolic
+  link too — is not shown
+
+[test: a markdown file's images are served from the open code repository, and nothing else is : https://github.com/SpecDriven/specdriven-app/blob/main/tests/filesApi.test.ts#L241 ]
+[test: a markdown file offers a Preview, any other file does not : https://github.com/SpecDriven/specdriven-app/blob/main/tests/filesMarkdownPreview.test.tsx#L26 ]
+[test: a link or an image in a markdown file names a file beside it, or from the repository's top : https://github.com/SpecDriven/specdriven-app/blob/main/tests/filesMarkdownPreview.test.tsx#L31 ]
