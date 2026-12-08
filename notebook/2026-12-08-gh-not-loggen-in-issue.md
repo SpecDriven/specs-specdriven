@@ -6,4 +6,4 @@
 
 **Kind:** Observation
 
-will get a 403
+will get a 403; fatal: unable to access 'https://github...'
