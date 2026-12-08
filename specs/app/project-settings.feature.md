@@ -174,7 +174,9 @@ folder — `../acme-app` — which holds for every teammate with the same layout
 [test: a missing repo is cloned from the suggested url, shows the clone running, then is found : https://github.com/SpecDriven/specdriven-app/blob/main/tests/projectSettingsPage.test.tsx#L269 ]
 [test: a failed clone shows its error with a way to try again; nothing is offered where cloning is off : https://github.com/SpecDriven/specdriven-app/blob/main/tests/projectSettingsPage.test.tsx#L333 ]
 
-## S9: A settings file from before YAML is converted @v1 [proposed]
+## S9: A settings file from before YAML is converted @v1 [published]
+
+**Updated by:** vydra
 
 - Given: a data folder whose project settings are in `project-settings.json`,
   written by an app from before YAML
