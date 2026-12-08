@@ -20,7 +20,7 @@ before: several browser tabs there all show the same one.
   and every preference. The settings file names the folder of the window
   that changed it last, which is the folder the web version opens.
 - The preferences a window keeps for itself in the browser — the theme, the
-  sidebar's width, Vim mode — are the same in every window, and a change in
+  sidebar's width — are the same in every window, and a change in
   one shows in the others: every window loads the app from the same
   address.
 - Because the address is the same, the app marks each window's requests

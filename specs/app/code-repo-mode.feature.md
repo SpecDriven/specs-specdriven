@@ -228,7 +228,7 @@ read-only site.
   language shows as plain text
 - and highlighting is all that changes: the text shows at once and is
   coloured when the language has loaded, and typing, Enter's indentation,
-  saving and Vim's keys work as in any other file
+  and saving work as in any other file
 
 [test: a file's extension picks its language, whatever its case or folder : https://github.com/SpecDriven/specdriven-app/blob/main/tests/codeLanguage.test.tsx#L25 ]
 [test: a file in no known language is plain text : https://github.com/SpecDriven/specdriven-app/blob/main/tests/codeLanguage.test.tsx#L66 ]
@@ -242,7 +242,6 @@ read-only site.
 [test: Enter keeps the line's own indentation, never the grammar's : https://github.com/SpecDriven/specdriven-app/blob/main/tests/codeLanguage.test.tsx#L298 ]
 [test: a source file's keywords and strings are painted once its grammar has loaded : https://github.com/SpecDriven/specdriven-app/blob/main/tests/codeLanguage.test.tsx#L416 ]
 [test: a file in no known language shows as plain text : https://github.com/SpecDriven/specdriven-app/blob/main/tests/codeLanguage.test.tsx#L426 ]
-[test: a source file is painted with Vim's keys on too : https://github.com/SpecDriven/specdriven-app/blob/main/tests/codeLanguage.test.tsx#L432 ]
 
 ## S9: Git Pull from the navigation pane @v1 [proposed]
 

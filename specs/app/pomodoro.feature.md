@@ -11,7 +11,7 @@ feature of the app, not a kind of session: one timer belongs to the person,
 however many AI sessions are running in parallel.
 
 - The timer is **off until asked for**: a switch in Settings, device-local
-  like Vim mode and the theme. Off, there is no bar, no `p` key and no
+  like the theme. Off, there is no bar, no `p` key and no
   entries in the command palette.
 - It is started in **one click** — the **Start a pomodoro** button at the foot
   of the sidebar, the `p` key, the rail's timer chip, or the command palette.
@@ -265,8 +265,8 @@ however many AI sessions are running in parallel.
 - When: the user turns "Pomodoro timer" on in Settings
 - Then: the header's timer icon appears and the bar opens beneath it, so the
   switch shows what it just switched on
-- and the choice is remembered on this device, like Vim mode and the theme,
-  rather than in the settings file — it is a habit of the person at this
+- and the choice is remembered on this device, like the theme, rather
+  than in the settings file — it is a habit of the person at this
   keyboard, not a property of the project
 
 [test: is off until switched on — a timer nobody asked for costs sidebar : https://github.com/SpecDriven/specdriven-app/blob/main/tests/pomodoroPref.test.tsx#L50 ]

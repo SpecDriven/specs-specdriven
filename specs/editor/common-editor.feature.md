@@ -16,12 +16,12 @@ Support Increase and decrease font size. Next to 'H'
 
 ## S2: Spell check @v1 [proposed]
 
-Every field that holds prose has the browser's spell checker on: the Markdown editor's Write and Vim tabs, the merge-conflict draft, the agent's message box, a bug report, an issue title, a test note. A misspelt word gets the browser's wavy underline and, on right-click, its suggestions; the desktop app offers the suggestions too, with "Add to Dictionary" for a word that is right. Fields that hold urls, names and code (test links, test names, attribute definitions, table cells) keep the checker off, where an underline would only be noise.
+Every field that holds prose has the browser's spell checker on: the Markdown editor's Write tab, the merge-conflict draft, the agent's message box, a bug report, an issue title, a test note. A misspelt word gets the browser's wavy underline and, on right-click, its suggestions; the desktop app offers the suggestions too, with "Add to Dictionary" for a word that is right. Fields that hold urls, names and code (test links, test names, attribute definitions, table cells) keep the checker off, where an underline would only be noise.
 
 - **Given** Settings
 - **When** the user turns the Spell check switch off
 - **Then** no editor underlines a misspelt word, editors already open included
-- **And** the choice is remembered on this device, like Vim mode; on is the default
+- **And** the choice is remembered on this device, like the theme; on is the default
 
 [test: keep the checker off whatever the switch says, since a url is never misspelt : https://github.com/SpecDriven/specdriven-app/blob/main/tests/spellCheck.test.tsx#L160 ]
 [test: is on when storage is unavailable, and a flip does not throw : https://github.com/SpecDriven/specdriven-app/blob/main/tests/spellCheck.test.tsx#L61 ]
@@ -30,7 +30,7 @@ Every field that holds prose has the browser's spell checker on: the Markdown ed
 [test: offers Copy over a selection in the text : https://github.com/SpecDriven/specdriven-app/blob/main/tests/contextMenu.test.ts#L82 ]
 [test: is nothing over plain text, or a selection of only whitespace : https://github.com/SpecDriven/specdriven-app/blob/main/tests/contextMenu.test.ts#L86 ]
 [test: is on until switched off, and the choice is remembered on the device : https://github.com/SpecDriven/specdriven-app/blob/main/tests/spellCheck.test.tsx#L49 ]
-[test: tells the browser to check prose in the Vim tab, which CodeMirror turns off : https://github.com/SpecDriven/specdriven-app/blob/main/tests/spellCheck.test.tsx#L75 ]
+[test: tells the browser to check prose in the Write tab, which CodeMirror turns off : https://github.com/SpecDriven/specdriven-app/blob/main/tests/spellCheck.test.tsx#L75 ]
 [test: has the checker on by default : https://github.com/SpecDriven/specdriven-app/blob/main/tests/spellCheck.test.tsx#L149 ]
 [test: follows the switch off : https://github.com/SpecDriven/specdriven-app/blob/main/tests/spellCheck.test.tsx#L153 ]
 [test: leads with the suggestions, which replace the word when picked : https://github.com/SpecDriven/specdriven-app/blob/main/tests/contextMenu.test.ts#L34 ]
@@ -90,7 +90,7 @@ A Highlight button sits next to Font color. It opens a menu of highlights — tr
 
 ## S6: Undo and redo @v1 [proposed]
 
-The Write and Vim tabs keep a history of edits: ⌘Z (Ctrl-Z off the Mac) takes the last one back and ⇧⌘Z (Ctrl-Y, or Ctrl-Shift-Z) brings it back. An edit the toolbar made — a color, a highlight, a link, a table — comes back whole, in one step, as does typing. Undo and Redo buttons lead the toolbar for anyone who does not know the keys. The history is the tab's own: it starts over when the editor is reopened or the tab changed.
+The Write tab keeps a history of edits: ⌘Z (Ctrl-Z off the Mac) takes the last one back and ⇧⌘Z (Ctrl-Y, or Ctrl-Shift-Z) brings it back. An edit the toolbar made — a color, a highlight, a link, a table — comes back whole, in one step, as does typing. Undo and Redo buttons lead the toolbar for anyone who does not know the keys. The history is the tab's own: it starts over when the editor is reopened or the tab changed.
 
 - **Given** the Write tab, after Font color painted a word red
 - **When** the user presses ⌘Z
@@ -103,7 +103,7 @@ The Write and Vim tabs keep a history of edits: ⌘Z (Ctrl-Z off the Mac) takes 
 
 With the caret on a bulleted or numbered list item in the Write tab, or a selection reaching several, Tab nests the item under the item above it, one level deeper, and Shift+Tab brings it back out one level. The item lands where the item above starts its text (two spaces under a bullet, three under `1.`), or beside the items already nested there; the items nested under it move with it. The first item of a list, and an item already one level under the item above, have nowhere further to go: Tab changes nothing, and still stays in the editor rather than moving focus to the next pane. On any other line Tab moves focus as it always did, and after an `@` it still completes a field. The same holds in every editor: a feature, a scenario, a page, a notebook entry, a task, a test note, an issue.
 
-A numbered item that is nested starts its own list at one, an item joining a nested list takes the next number in it, and the list it left closes the gap; lists no item left or joined keep the numbers they were written with. The whole move is one step for undo. In the Vim tab Tab indents while typing; normal mode keeps its own `>>` and `<<`.
+A numbered item that is nested starts its own list at one, an item joining a nested list takes the next number in it, and the list it left closes the gap; lists no item left or joined keep the numbers they were written with. The whole move is one step for undo.
 
 The Preview tab, and a page published to Confluence, show a nested item as a list inside the item above it: an item indented two columns or more further than the one above is under it, as deep as the indentation goes, with bullets inside numbers and numbers inside bullets.
 
@@ -122,7 +122,6 @@ The Preview tab, and a page published to Confluence, show a nested item as a lis
 [test: Tab moves every list item the selection reaches : https://github.com/SpecDriven/specdriven-app/blob/main/tests/commonEditor.test.tsx#L821 ]
 [test: one ⌘Z takes the indent back, renumbering and all : https://github.com/SpecDriven/specdriven-app/blob/main/tests/commonEditor.test.tsx#L831 ]
 [test: a read-only source leaves Tab alone : https://github.com/SpecDriven/specdriven-app/blob/main/tests/commonEditor.test.tsx#L841 ]
-[test: in the Vim tab, Tab indents while typing and is left alone in normal mode : https://github.com/SpecDriven/specdriven-app/blob/main/tests/commonEditor.test.tsx#L851 ]
 [test: an item two columns or more to the right of the one above is under it : https://github.com/SpecDriven/specdriven-app/blob/main/tests/listIndent.test.ts#L63 ]
 [test: a list may start indented, and an item further left is still at its top : https://github.com/SpecDriven/specdriven-app/blob/main/tests/listIndent.test.ts#L70 ]
 [test: nests a bullet under the bullet above, at that item's text : https://github.com/SpecDriven/specdriven-app/blob/main/tests/listIndent.test.ts#L77 ]
