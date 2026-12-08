@@ -93,8 +93,8 @@ was beside it; a file a newer app wrote is read as it is.
   list is the latest data
 - and a folder that is not a git repo, or whose pull fails, is still selected
 
-[test: picking a data folder pulls it before the client reads it : https://github.com/SpecDriven/specdriven-app/blob/main/tests/appStartSync.test.ts#L91 ]
-[test: a data folder that is not a git repo is still selectable : https://github.com/SpecDriven/specdriven-app/blob/main/tests/appStartSync.test.ts#L110 ]
+[test: picking a data folder pulls it before the client reads it : https://github.com/SpecDriven/specdriven-app/blob/main/tests/appStartSync.test.ts#L92 ]
+[test: a data folder that is not a git repo is still selectable : https://github.com/SpecDriven/specdriven-app/blob/main/tests/appStartSync.test.ts#L111 ]
 
 ## S4: a profile folder keeps a dev run's settings apart @v1 [proposed]
 
@@ -264,7 +264,7 @@ was beside it; a file a newer app wrote is read as it is.
   next reload tick rather than an app that never opens
 - and a pull that fails is logged; the app still opens on the data on disk
 
-[test: the data repo is pulled on app start, before the first read : https://github.com/SpecDriven/specdriven-app/blob/main/tests/appStartSync.test.ts#L81 ]
+[test: the data repo is pulled on app start, before the first read : https://github.com/SpecDriven/specdriven-app/blob/main/tests/appStartSync.test.ts#L82 ]
 
 ## S15: the first-run clone lands in the repos folder on Windows too @v1 [proposed]
 
@@ -493,3 +493,19 @@ was beside it; a file a newer app wrote is read as it is.
 [test: the desktop app converts the home settings.json, not one under its app data : https://github.com/SpecDriven/specdriven-app/blob/main/tests/settingsYaml.test.ts#L257 ]
 [test: the settings file view shows a home settings.json that has not been converted : https://github.com/SpecDriven/specdriven-app/blob/main/tests/settingsYaml.test.ts#L270 ]
 [test: a worker's settings.json from before YAML is read, and not seeded over : https://github.com/SpecDriven/specdriven-app/blob/main/tests/gatewayRepos.test.ts#L183 ]
+
+## S24: The first screen does not wait for the push @v1 [proposed]
+
+- Given: a data folder holding saved changes that are not committed and
+  pushed yet
+- When: the app starts, or a window opens the folder
+- Then: the first screen is read as soon as the folder is pulled and what
+  changed on disk is absorbed into its documents
+- and the commit and the push of what was saved go on behind it, as they do
+  on every later sync tick
+- and a sync that fails, or never begins, does not leave the page waiting
+
+[test: the first read does not wait for the commit and push of what was saved : https://github.com/SpecDriven/specdriven-app/blob/main/tests/appStartSync.test.ts#L129 ]
+[test: a tick says the folder can be read before it commits and pushes : https://github.com/SpecDriven/specdriven-app/blob/main/tests/reload.test.ts#L218 ]
+[test: a reader who asks while a tick waits its turn is told by that tick, once : https://github.com/SpecDriven/specdriven-app/blob/main/tests/reload.test.ts#L260 ]
+[test: a tick that fails still lets its reader go : https://github.com/SpecDriven/specdriven-app/blob/main/tests/reload.test.ts#L281 ]

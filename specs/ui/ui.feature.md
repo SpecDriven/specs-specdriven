@@ -283,7 +283,7 @@ The title is worked out from the files themselves, by reading each changed spec 
 [test: nothing but the app's own documents is said so : https://github.com/SpecDriven/specdriven-app/blob/main/tests/saveSummary.test.ts#L277 ]
 [test: no files at all keeps the old title : https://github.com/SpecDriven/specdriven-app/blob/main/tests/saveSummary.test.ts#L282 ]
 [test: reads modified, untracked, renamed and quoted entries : https://github.com/SpecDriven/specdriven-app/blob/main/tests/saveSummary.test.ts#L288 ]
-[test: the auto-save commit names the feature and the scenarios that changed : https://github.com/SpecDriven/specdriven-app/blob/main/tests/reload.test.ts#L180 ]
+[test: the auto-save commit names the feature and the scenarios that changed : https://github.com/SpecDriven/specdriven-app/blob/main/tests/reload.test.ts#L181 ]
 
 ## S4: Feature Text Scroll Pane @v1 [published]
 
@@ -618,9 +618,9 @@ the app, everything on one folder takes turns.
 [test: syncs asked for while one waits are served by one tick : https://github.com/SpecDriven/specdriven-app/blob/main/tests/sync/hungGit.test.ts#L132 ]
 [test: ticks asked for at once on one folder take turns and both go through : https://github.com/SpecDriven/specdriven-app/blob/main/tests/sync/hungGit.test.ts#L166 ]
 [test: ticks on one folder take turns; a save is not held up by a tick : https://github.com/SpecDriven/specdriven-app/blob/main/tests/sync/repoLock.test.ts#L68 ]
-[test: a task slower than the interval is never entered twice : https://github.com/SpecDriven/specdriven-app/blob/main/tests/reload.test.ts#L108 ]
-[test: a new frequency set while the task runs does not start a second one beside it : https://github.com/SpecDriven/specdriven-app/blob/main/tests/reload.test.ts#L119 ]
-[test: a task that throws does not end the schedule : https://github.com/SpecDriven/specdriven-app/blob/main/tests/reload.test.ts#L134 ]
+[test: a task slower than the interval is never entered twice : https://github.com/SpecDriven/specdriven-app/blob/main/tests/reload.test.ts#L109 ]
+[test: a new frequency set while the task runs does not start a second one beside it : https://github.com/SpecDriven/specdriven-app/blob/main/tests/reload.test.ts#L120 ]
+[test: a task that throws does not end the schedule : https://github.com/SpecDriven/specdriven-app/blob/main/tests/reload.test.ts#L135 ]
 
 ## S18: Quitting the app ends its work in order @v1 [proposed]
 

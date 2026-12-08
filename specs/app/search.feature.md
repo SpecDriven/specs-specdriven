@@ -17,7 +17,8 @@ name, or scenario body finds its spec in a couple of keystrokes.
   button shows inside the field on the right.
 - `/` and Cmd/Ctrl+K focus the field from anywhere in the app, except
   while a dialog is open or the user is typing in another field. Cmd/Ctrl+F
-  stays the browser's own Find.
+  opens the find bar of the editor on the page (editor/common-editor.feature.md
+  "Find in the text"), and stays the browser's own Find where there is none.
 
 ## Results
 

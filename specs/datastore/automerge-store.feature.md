@@ -362,3 +362,40 @@ an open, idle app costs nothing, the server does not stay running for it.
   closed on time
 
 [test: the sync server sleeps while its peers stay connected, and passes on the next edit when it wakes : https://github.com/SpecDriven/specdriven-app/blob/main/tests/syncServer.test.ts#L443 ]
+
+## S17: A sync tick loads only the documents that changed @v1 [proposed]
+
+Checking a file against its document means loading the document, and with it
+the whole history of its edits. Histories only grow: a folder of seventy
+features spent more than a second on this at every sync tick and every time
+it was opened, to find nothing to do.
+
+- **Given** a data folder whose files and documents agreed at the last sync
+  tick
+- **When** the next tick runs, and neither a file nor its document changed
+  since
+- **Then** no document is loaded: a file's text, and the names of its
+  document's chunk files (each named after the hash of its bytes), are
+  enough to tell that nothing changed
+- **And** a file edited on disk, or a document that gained a chunk from a
+  pull, is looked at in full again, and only that one
+- **And** a file the tick had to import, absorb, repair or heal is looked at
+  once more on the following tick before it is left alone
+- **And** the pages of the roadmap, the tasks and the notebook are skipped
+  the same way
+- **And** what a tick found is kept under the app's home folder, so the
+  first tick after the app starts skips too; a record that is missing,
+  unreadable or written by another app version is ignored, and
+  `SPECDRIVEN_DRIFT_CACHE=0` turns the skipping off
+- **And** a published spec tampered with on disk is still repaired from its
+  document
+
+[test: a pass over a folder where nothing changed loads no document : https://github.com/SpecDriven/specdriven-app/blob/main/tests/automerge/driftCache.test.ts#L63 ]
+[test: an edit to one file is absorbed, and only its document is loaded : https://github.com/SpecDriven/specdriven-app/blob/main/tests/automerge/driftCache.test.ts#L71 ]
+[test: a document that gained a chunk is loaded again : https://github.com/SpecDriven/specdriven-app/blob/main/tests/automerge/driftCache.test.ts#L91 ]
+[test: after a restart of the app nothing is loaded either : https://github.com/SpecDriven/specdriven-app/blob/main/tests/automerge/driftCache.test.ts#L103 ]
+[test: answers recorded by another app version are not trusted : https://github.com/SpecDriven/specdriven-app/blob/main/tests/automerge/driftCache.test.ts#L110 ]
+[test: a cache file that is not one is read as empty : https://github.com/SpecDriven/specdriven-app/blob/main/tests/automerge/driftCache.test.ts#L120 ]
+[test: SPECDRIVEN_DRIFT_CACHE=0 has every pass look at every file : https://github.com/SpecDriven/specdriven-app/blob/main/tests/automerge/driftCache.test.ts#L129 ]
+[test: a published spec tampered with after it settled is still repaired : https://github.com/SpecDriven/specdriven-app/blob/main/tests/automerge/driftCache.test.ts#L136 ]
+[test: a page pass skips the pages that did not change : https://github.com/SpecDriven/specdriven-app/blob/main/tests/automerge/driftCache.test.ts#L149 ]

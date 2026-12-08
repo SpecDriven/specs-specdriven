@@ -153,3 +153,55 @@ The Preview tab, and a page published to Confluence, show a nested item as a lis
 [test: is nothing for a paragraph, a rule, or a marker with no space after it : https://github.com/SpecDriven/specdriven-app/blob/main/tests/listIndent.test.ts#L28 ]
 [test: nests each item under the item it is indented beneath, and ends at the first other line : https://github.com/SpecDriven/specdriven-app/blob/main/tests/listIndent.test.ts#L45 ]
 [test: keeps bullets and numbers at one level as lists of their own, and starts where it is told : https://github.com/SpecDriven/specdriven-app/blob/main/tests/listIndent.test.ts#L51 ]
+
+## S8: Find in the text @v1 [proposed]
+
+⌘F (Ctrl+F) opens a find bar under the editor's toolbar, with the focus in its field; the toolbar's Find button, first in the row, opens and closes it too. As the user types, every match in the text is marked, whatever its case, and the bar counts them: "2 of 5", or "No results". The search starts on the first match at or after the caret, which is marked apart from the rest, selected in the text and scrolled into view. Enter goes to the next match and Shift+Enter to the one before, going round at either end; ⌘G and ⇧⌘G do the same from the text or the bar, and so do the bar's two arrows. Esc, in the bar or in the text, closes the bar: the marks go, the caret stays on the match and the focus is back in the text. With a word or a phrase selected when the bar opens, the bar opens on it.
+
+The query is taken as typed, punctuation and all; a space in it stands for any white space, so a phrase is found across a line break. The matches follow the text as it is edited under an open bar.
+
+The same holds in every editor: a feature, a scenario, a page, a notebook entry, a task, a test note, an issue, a read-only body, and a file in the Files tab. The key goes to the editor the focus is in, or to the first on the page when the focus is elsewhere, and one bar shows at a time. Behind an open dialog, and on a page with no editor, ⌘F stays the browser's own Find; so does a second press from the bar itself, which reaches what the editor's bar does not: the sidebar, the page's title. Another file opened in the Files tab starts without the bar.
+
+- **Given** a notebook entry open on its Write tab, with "median" in it three times and the caret at its start
+- **When** the user presses ⌘F and types `median`
+- **Then** the three are marked, the first apart from the others, and the bar reads "1 of 3"
+- **And** Enter moves to the second, and from the third back to the first
+- **And** Esc closes the bar with the caret on the match
+
+[test: finds every occurrence whatever its case, none overlapping another : https://github.com/SpecDriven/specdriven-app/blob/main/tests/findInText.test.tsx#L28 ]
+[test: takes the query as written, punctuation and all : https://github.com/SpecDriven/specdriven-app/blob/main/tests/findInText.test.tsx#L40 ]
+[test: reads white space in the query as any white space, so a phrase is found across a line break : https://github.com/SpecDriven/specdriven-app/blob/main/tests/findInText.test.tsx#L48 ]
+[test: finds nothing for an empty query : https://github.com/SpecDriven/specdriven-app/blob/main/tests/findInText.test.tsx#L55 ]
+[test: a search starts on the first match at or after the caret, or the first of all : https://github.com/SpecDriven/specdriven-app/blob/main/tests/findInText.test.tsx#L63 ]
+[test: steps go round at either end : https://github.com/SpecDriven/specdriven-app/blob/main/tests/findInText.test.tsx#L71 ]
+[test: ⌘F opens the bar with the focus in its field, and Ctrl+F opens it too : https://github.com/SpecDriven/specdriven-app/blob/main/tests/findInText.test.tsx#L231 ]
+[test: typing marks every match and counts them, the first after the caret being the current one : https://github.com/SpecDriven/specdriven-app/blob/main/tests/findInText.test.tsx#L249 ]
+[test: Enter goes to the next match and Shift+Enter to the one before, round the ends : https://github.com/SpecDriven/specdriven-app/blob/main/tests/findInText.test.tsx#L264 ]
+[test: ⌘G and ⇧⌘G step from the text while the bar is open, and are the browser's while it is closed : https://github.com/SpecDriven/specdriven-app/blob/main/tests/findInText.test.tsx#L286 ]
+[test: Esc closes the bar, takes the marks away and leaves the caret on the match, the focus back in the text : https://github.com/SpecDriven/specdriven-app/blob/main/tests/findInText.test.tsx#L300 ]
+[test: Esc in the text closes an open bar too, and the toolbar's Find button opens and closes it : https://github.com/SpecDriven/specdriven-app/blob/main/tests/findInText.test.tsx#L314 ]
+[test: a query found nowhere says so and turns the steps off : https://github.com/SpecDriven/specdriven-app/blob/main/tests/findInText.test.tsx#L328 ]
+[test: the matches follow the text as it is typed under an open bar : https://github.com/SpecDriven/specdriven-app/blob/main/tests/findInText.test.tsx#L339 ]
+[test: the selected word is what the bar opens on : https://github.com/SpecDriven/specdriven-app/blob/main/tests/findInText.test.tsx#L350 ]
+[test: the key goes to the editor the focus is in, to the first on the page otherwise, and one bar shows at a time : https://github.com/SpecDriven/specdriven-app/blob/main/tests/findInText.test.tsx#L404 ]
+[test: a second press from the bar itself is left to the browser's own Find : https://github.com/SpecDriven/specdriven-app/blob/main/tests/findInText.test.tsx#L425 ]
+[test: behind a dialog the key is the browser's own, and so is a key an editor already took : https://github.com/SpecDriven/specdriven-app/blob/main/tests/findInText.test.tsx#L432 ]
+[test: with no editor on the page the key is the browser's own : https://github.com/SpecDriven/specdriven-app/blob/main/tests/findInText.test.tsx#L451 ]
+[test: a read-only body is searched too, rendered or as source : https://github.com/SpecDriven/specdriven-app/blob/main/tests/findInText.test.tsx#L456 ]
+[test: the plain editor marks what its find bar asks for and selects the current match : https://github.com/SpecDriven/specdriven-app/blob/main/tests/findInText.test.tsx#L485 ]
+[test: ⌘F over an open file finds in it, another file starts without the bar, and a markdown file's Preview is searched too : https://github.com/SpecDriven/specdriven-app/blob/main/tests/findInText.test.tsx#L503 ]
+[test: the Preview tab and a read-only body offer Find and the font size, and nothing else : https://github.com/SpecDriven/specdriven-app/blob/main/tests/commonEditor.test.tsx#L416 ]
+
+## S9: Find in the Preview tab @v1 [proposed]
+
+On the Preview tab the find bar searches the text as it is rendered: a phrase is found through the bold, the link or the code it runs into, where the source has markup between its words. A match never runs from one block into the next (the end of a heading and the start of the paragraph under it are not a word), and the controls drawn over the text, a table's Edit button among them, are not searched. The matches are painted over the rendered text without changing it, the current one apart, and the pane scrolls to it. The bar stays open across the Write and Preview tabs, with its query; each tab counts its own matches. A markdown file's Preview in the Files tab is searched the same way.
+
+- **Given** an entry whose text has `**Author:** Priya`, open on the Preview tab
+- **When** the user presses ⌘F and types `author: priya`
+- **Then** "Author: Priya" is marked and the bar reads "1 of 1"
+- **And** on the Write tab the same query finds nothing, the asterisks being between the words
+
+[test: a phrase is found through the bold and the link it runs into : https://github.com/SpecDriven/specdriven-app/blob/main/tests/findInText.test.tsx#L157 ]
+[test: a match never runs from one block into the next, nor over a line break : https://github.com/SpecDriven/specdriven-app/blob/main/tests/findInText.test.tsx#L164 ]
+[test: a control drawn over the text is not searched : https://github.com/SpecDriven/specdriven-app/blob/main/tests/findInText.test.tsx#L170 ]
+[test: the Preview tab finds in the rendered text, paints the matches and keeps the bar across tabs : https://github.com/SpecDriven/specdriven-app/blob/main/tests/findInText.test.tsx#L364 ]
