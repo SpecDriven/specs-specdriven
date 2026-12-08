@@ -12,8 +12,9 @@
 The lower left corner of the sidebar shows a user chip: an avatar circle with
 the user's initials and the user name, with the running app's version (e.g.
 "v0.1.209") muted at the right of the name. The name is the GitHub account when
-one is known — the GitHub CLI's account when that is the Git access, else
-the app's own sign-in — and falls back to the OS user otherwise; the server
+one is known — the GitHub CLI's account when that is the Git access, the
+app's own sign-in under the token or the account sign-in, and none under git
+on this computer — and falls back to the OS user otherwise; the server
 reports both via `/api/state`.
 
 - Clicking the chip opens the User Menu just above it, with "User info",
@@ -58,31 +59,57 @@ reports both via `/api/state`.
 ## Git access
 
 - Settings → Git & GitHub asks where git gets its GitHub credentials, as a
-  "Git access" radio group: `GitHub CLI (gh)`, `GitHub Personal Access
-  Token`, or `GitHub account sign-in` — the last only while the "GitHub
-  account" switch is on (below)
-- A note above the radios says the GitHub CLI (gh) is recommended, and its
-  radio carries a "Recommended" badge; without gh installed the radio is
-  disabled and points at cli.github.com
-- With nothing chosen, the GitHub CLI is the access wherever gh is
-  installed, else the personal access token
-- Under the radios is the chosen access's own panel: the GitHub CLI's
-  account (or that gh is signed out — run `gh auth login`, and `gh auth
-  login --hostname <host>` for GitHub Enterprise); the token's paste form,
-  who is signed in and "Sign out"; or the account sign-in's "Connect to
-  GitHub" and device code
-- The access picks the engine (git-operations.md): the GitHub CLI runs the
-  gh engine, with gh's credential helper for every host gh is logged in to,
-  GitHub Enterprise ones too; the token and the account sign-in run system
-  git, or the built-in engine where git is not installed. The engine is no
-  longer a choice of its own in Settings
-- The access is exclusive: with the GitHub CLI chosen, the app's own token
-  is not used — for git, the user chip, commit authorship or the Issues
-  tab — and with either app sign-in chosen, gh's account is not used
+  "Git access" radio group: `Git on this computer`, `GitHub CLI (gh)`,
+  `GitHub Personal Access Token`, or `GitHub account sign-in` — the last
+  only while the "GitHub account" switch is on (below)
+- Git on this computer is git as it is already set up here — its
+  credential helper or SSH key. The app adds no credentials of its own, and
+  nothing else has to be installed or signed in to
+- None of the radios is marked as recommended. Without git installed the
+  git on this computer radio is disabled and says the app's built-in git is
+  used instead, with a personal access token; without gh installed the
+  GitHub CLI's radio is disabled and points at cli.github.com
+- With nothing chosen, git on this computer is the access wherever git is
+  installed, else the personal access token. The GitHub CLI is never picked
+  unasked, installed or not
+- Under the radios is the chosen access's own panel: for git on this
+  computer, a note that git runs as it is set up here, that git's
+  `user.name` authors the commits and that the app holds no GitHub sign-in;
+  the GitHub CLI's account (or that gh is signed out — run `gh auth login`,
+  and `gh auth login --hostname <host>` for GitHub Enterprise); the token's
+  paste form, who is signed in and "Sign out"; or the account sign-in's
+  "Connect to GitHub" and device code
+- The access picks the engine (git-operations.md): git on this computer
+  runs system git and nothing more; the GitHub CLI runs the gh engine, with
+  gh's credential helper for every host gh is logged in to, GitHub
+  Enterprise ones too; the token and the account sign-in run system git, or
+  the built-in engine where git is not installed. The engine is no longer a
+  choice of its own in Settings
+- The access is exclusive: with git on this computer or the GitHub CLI
+  chosen, the app's own token is not used — for git, the user chip, commit
+  authorship or the Issues tab — and with either app sign-in chosen, gh's
+  account is not used. Under git on this computer no GitHub account is
+  known: the chip shows the OS user, git's own identity authors the
+  commits, and the Issues tab asks GitHub without a token, which reads
+  public repositories only. A token the app holds is kept, for when the
+  token is the access again
+- A token pasted while git on this computer is the access — in Settings,
+  or where a clone that failed asks for one — makes the personal access
+  token the access: pasting it says what to sign in with. Under the GitHub
+  CLI a pasted token changes nothing
 - A clone, pull or push that fails for want of a credential names the way
-  in the chosen access offers: `gh auth login` for the GitHub CLI, adding a
-  personal access token in Settings for the token, signing in with GitHub
+  in the chosen access offers: for git on this computer, that git has no
+  credentials for the repository — set them up for git, or add a personal
+  access token in Settings; `gh auth login` for the GitHub CLI; adding a
+  personal access token in Settings for the token; signing in with GitHub
   in Settings for the account sign-in
+- A settings file from before git on this computer was an access keeps the
+  access it ran on, written into it once, when the app first starts on it:
+  the GitHub CLI where the file named no engine and gh is installed and
+  signed in; the personal access token where the app holds one and the
+  file was not on gh. Anything else ran as git on this computer does
+  already. From then on a file that names no access means git on this
+  computer
 - Known limit: the app never edits the machine's git config, so a
   credential helper `gh auth setup-git` wrote there still answers for
   system git under the other accesses
@@ -237,7 +264,7 @@ reports both via `/api/state`.
 ## S9: the GitHub CLI is a Git access of its own @v1 [proposed]
 
 - Given: the GitHub CLI is installed and signed in on this computer
-- When: the GitHub CLI is the Git access, as it is by default
+- When: the GitHub CLI is picked as the Git access
 - Then: gh's account is the one in use — the chip, commit authorship and
   the Issues tab's requests
 - and the app's own token, if one was pasted, is not used
@@ -263,42 +290,49 @@ reports both via `/api/state`.
 - Given: the "GitHub account" switch in Settings is off, as it is by
   default
 - When: the user opens Settings → Git & GitHub
-- Then: the Git access radios offer the GitHub CLI and the personal access
-  token, and no "GitHub account sign-in"
+- Then: the Git access radios offer git on this computer, the GitHub CLI
+  and the personal access token, and no "GitHub account sign-in"
 - and the user menu offers "Log out" (and "Switch account…" once signed
   in with a token)
-- and turning the switch on adds "GitHub account sign-in" as the third
+- and turning the switch on adds "GitHub account sign-in" as the last
   radio; turning it off again while that is chosen falls back to the token
 
 [test: the GitHub account setting is off by default and round-trips through the settings file : https://github.com/SpecDriven/specdriven-app/blob/main/tests/githubAccountSetting.test.ts#L47 ]
 [test: signed out, it asks for a token, not as an alternative : https://github.com/SpecDriven/specdriven-app/blob/main/tests/tokenSignInDialog.test.tsx#L45 ]
-[test: with the GitHub account switch on, the account sign-in is the third radio : https://github.com/SpecDriven/specdriven-app/blob/main/tests/gitAccessChoice.test.tsx#L25 ]
-[test: the GitHub account access needs its switch on, and falls back to the token when it goes off : https://github.com/SpecDriven/specdriven-app/blob/main/tests/gitAccess.test.ts#L87 ]
+[test: with the GitHub account switch on, the account sign-in is the last radio : https://github.com/SpecDriven/specdriven-app/blob/main/tests/gitAccessChoice.test.tsx#L29 ]
+[test: the GitHub account access needs its switch on, and falls back to the token when it goes off : https://github.com/SpecDriven/specdriven-app/blob/main/tests/gitAccess.test.ts#L231 ]
 
 ## S12: pick the Git access @v1 [proposed]
 
 - Given: the user opens Settings → Git & GitHub
-- Then: "Git access" offers radios for the GitHub CLI (gh) and the GitHub
-  Personal Access Token, under a note that the GitHub CLI is recommended
-- and with nothing chosen and gh installed, the GitHub CLI is selected
+- Then: "Git access" offers radios for git on this computer, the GitHub
+  CLI (gh) and the GitHub Personal Access Token, none marked as recommended
+- and with nothing chosen, git on this computer is selected, with gh
+  installed too
 - and without gh installed its radio is disabled and points at
-  cli.github.com, and the token is selected
+  cli.github.com
+- and without git installed the git on this computer radio is disabled and
+  names the built-in git, and the token is selected
 - When: the user picks a radio
-- Then: the app uses that access from the next git operation on — the gh
-  engine for the GitHub CLI, system git (or the built-in engine without
-  git) for the token
+- Then: the app uses that access from the next git operation on — system
+  git with its own credentials for git on this computer, the gh engine for
+  the GitHub CLI, system git (or the built-in engine without git) for the
+  token
 - and a failed sign-in names the way in that access offers
 - and with the GitHub CLI, a github.com repository is cloned from
   github.com even when gh's default host is a GitHub Enterprise one
 
-[test: the GitHub CLI and the token are radios, with a note that the GitHub CLI is recommended : https://github.com/SpecDriven/specdriven-app/blob/main/tests/gitAccessChoice.test.tsx#L12 ]
-[test: without gh installed its radio is disabled and says where to get it : https://github.com/SpecDriven/specdriven-app/blob/main/tests/gitAccessChoice.test.tsx#L35 ]
-[test: the radios show the GitHub CLI by default where it is installed, else the token : https://github.com/SpecDriven/specdriven-app/blob/main/tests/gitAccessChoice.test.tsx#L43 ]
-[test: with gh installed and nothing chosen, the GitHub CLI is the Git access : https://github.com/SpecDriven/specdriven-app/blob/main/tests/gitAccess.test.ts#L65 ]
-[test: picking a Git access sets the engine it runs on : https://github.com/SpecDriven/specdriven-app/blob/main/tests/gitAccess.test.ts#L70 ]
-[test: a failed sign-in names the way in the chosen Git access offers : https://github.com/SpecDriven/specdriven-app/blob/main/tests/gitAccess.test.ts#L106 ]
-[test: gh's credentials answer for every host it is logged in to, GitHub Enterprise too : https://github.com/SpecDriven/specdriven-app/blob/main/tests/gitEngine.test.ts#L99 ]
-[test: the gh engine names github.com in the clone, whatever gh's default host is : https://github.com/SpecDriven/specdriven-app/blob/main/tests/gitEngine.test.ts#L124 ]
+[test: git on this computer, the GitHub CLI and the token are radios, and none is recommended : https://github.com/SpecDriven/specdriven-app/blob/main/tests/gitAccessChoice.test.tsx#L14 ]
+[test: without gh installed its radio is disabled and says where to get it : https://github.com/SpecDriven/specdriven-app/blob/main/tests/gitAccessChoice.test.tsx#L39 ]
+[test: without git installed the git on this computer radio is disabled and names the built-in git : https://github.com/SpecDriven/specdriven-app/blob/main/tests/gitAccessChoice.test.tsx#L49 ]
+[test: the radios show git on this computer by default where git is installed, else the token : https://github.com/SpecDriven/specdriven-app/blob/main/tests/gitAccessChoice.test.tsx#L60 ]
+[test: with gh installed and nothing chosen, git on this computer is the Git access : https://github.com/SpecDriven/specdriven-app/blob/main/tests/gitAccess.test.ts#L85 ]
+[test: picking a Git access sets the engine it runs on : https://github.com/SpecDriven/specdriven-app/blob/main/tests/gitAccess.test.ts#L97 ]
+[test: the default engine is system git, never the GitHub CLI unasked; the setting overrides it : https://github.com/SpecDriven/specdriven-app/blob/main/tests/gitEngine.test.ts#L67 ]
+[test: git on this computer is refused where git is not installed : https://github.com/SpecDriven/specdriven-app/blob/main/tests/gitAccess.test.ts#L119 ]
+[test: a failed sign-in names the way in the chosen Git access offers : https://github.com/SpecDriven/specdriven-app/blob/main/tests/gitAccess.test.ts#L250 ]
+[test: gh's credentials answer for every host it is logged in to, GitHub Enterprise too : https://github.com/SpecDriven/specdriven-app/blob/main/tests/gitEngine.test.ts#L101 ]
+[test: the gh engine names github.com in the clone, whatever gh's default host is : https://github.com/SpecDriven/specdriven-app/blob/main/tests/gitEngine.test.ts#L126 ]
 
 ## S13: view the settings file @v1 [proposed]
 
@@ -319,8 +353,8 @@ reports both via `/api/state`.
 
 [test: shows ~/.specdriven/settings.yaml as labelled sections, not YAML : https://github.com/SpecDriven/specdriven-app/blob/main/tests/settingsFileDialog.test.tsx#L24 ]
 [test: switches read On and Off, intervals in seconds, engines and accesses in words : https://github.com/SpecDriven/specdriven-app/blob/main/tests/settingsFileView.test.ts#L23 ]
-[test: recent folders are a list of paths from ~ with their kind : https://github.com/SpecDriven/specdriven-app/blob/main/tests/settingsFileView.test.ts#L54 ]
-[test: a key the app no longer reads is marked deprecated : https://github.com/SpecDriven/specdriven-app/blob/main/tests/settingsFileView.test.ts#L87 ]
+[test: recent folders are a list of paths from ~ with their kind : https://github.com/SpecDriven/specdriven-app/blob/main/tests/settingsFileView.test.ts#L55 ]
+[test: a key the app no longer reads is marked deprecated : https://github.com/SpecDriven/specdriven-app/blob/main/tests/settingsFileView.test.ts#L88 ]
 [test: shows the home file even when a project settings file is the one in effect : https://github.com/SpecDriven/specdriven-app/blob/main/tests/settingsFileRoute.test.ts#L52 ]
 [test: without the file, it says there is none yet : https://github.com/SpecDriven/specdriven-app/blob/main/tests/settingsFileDialog.test.tsx#L47 ]
 [test: names the file the app reads when a project settings file is in effect : https://github.com/SpecDriven/specdriven-app/blob/main/tests/settingsFileDialog.test.tsx#L55 ]
@@ -332,15 +366,15 @@ reports both via `/api/state`.
 [test: answers with the home file : https://github.com/SpecDriven/specdriven-app/blob/main/tests/settingsFileRoute.test.ts#L84 ]
 [test: the hosted app refuses it : https://github.com/SpecDriven/specdriven-app/blob/main/tests/settingsFileRoute.test.ts#L94 ]
 [test: known keys land in their section under the Settings page's label, sections in the app's order : https://github.com/SpecDriven/specdriven-app/blob/main/tests/settingsFileView.test.ts#L13 ]
-[test: an autosync frequency of 0 reads Off : https://github.com/SpecDriven/specdriven-app/blob/main/tests/settingsFileView.test.ts#L49 ]
-[test: the plugin profile names each folder's enabled plugins on one line : https://github.com/SpecDriven/specdriven-app/blob/main/tests/settingsFileView.test.ts#L70 ]
-[test: an unknown key lands under Other with a readable label, nested objects as rows : https://github.com/SpecDriven/specdriven-app/blob/main/tests/settingsFileView.test.ts#L93 ]
-[test: plugin settings keep each plugin's id as its label : https://github.com/SpecDriven/specdriven-app/blob/main/tests/settingsFileView.test.ts#L108 ]
-[test: an empty file has no sections : https://github.com/SpecDriven/specdriven-app/blob/main/tests/settingsFileView.test.ts#L122 ]
-[test: tildePath writes paths under home from ~ : https://github.com/SpecDriven/specdriven-app/blob/main/tests/settingsFileView.test.ts#L128 ]
-[test: humanizeKey turns camelCase into words : https://github.com/SpecDriven/specdriven-app/blob/main/tests/settingsFileView.test.ts#L134 ]
+[test: an autosync frequency of 0 reads Off : https://github.com/SpecDriven/specdriven-app/blob/main/tests/settingsFileView.test.ts#L50 ]
+[test: the plugin profile names each folder's enabled plugins on one line : https://github.com/SpecDriven/specdriven-app/blob/main/tests/settingsFileView.test.ts#L71 ]
+[test: an unknown key lands under Other with a readable label, nested objects as rows : https://github.com/SpecDriven/specdriven-app/blob/main/tests/settingsFileView.test.ts#L94 ]
+[test: plugin settings keep each plugin's id as its label : https://github.com/SpecDriven/specdriven-app/blob/main/tests/settingsFileView.test.ts#L109 ]
+[test: an empty file has no sections : https://github.com/SpecDriven/specdriven-app/blob/main/tests/settingsFileView.test.ts#L123 ]
+[test: tildePath writes paths under home from ~ : https://github.com/SpecDriven/specdriven-app/blob/main/tests/settingsFileView.test.ts#L129 ]
+[test: humanizeKey turns camelCase into words : https://github.com/SpecDriven/specdriven-app/blob/main/tests/settingsFileView.test.ts#L135 ]
 [test: offers Copy contents beside Close : https://github.com/SpecDriven/specdriven-app/blob/main/tests/settingsFileDialog.test.tsx#L40 ]
-[test: copies the view as plain text, sections as headings and nested rows indented : https://github.com/SpecDriven/specdriven-app/blob/main/tests/settingsFileView.test.ts#L141 ]
+[test: copies the view as plain text, sections as headings and nested rows indented : https://github.com/SpecDriven/specdriven-app/blob/main/tests/settingsFileView.test.ts#L142 ]
 [test: the file view shows the home file as written and says when it is not a settings object : https://github.com/SpecDriven/specdriven-app/blob/main/tests/persistence/settings.test.ts#L113 ]
 
 ## S14: log out from the user menu @v1 [proposed]
@@ -522,3 +556,47 @@ reports both via `/api/state`.
 [test: only commits the remote lacks are signed again, and only while one of them is unsigned : https://github.com/SpecDriven/specdriven-app/blob/main/tests/signedCommits.test.ts#L434 ]
 [test: a refused push is recognized by the host's words about signatures : https://github.com/SpecDriven/specdriven-app/blob/main/tests/signedCommits.test.ts#L378 ]
 [test: a commit object is read for what making it again needs : https://github.com/SpecDriven/specdriven-app/blob/main/tests/signedCommits.test.ts#L394 ]
+
+## S21: git on this computer is a Git access of its own @v1 [proposed]
+
+- Given: git is installed, and the app holds a token pasted earlier
+- When: git on this computer is the Git access
+- Then: git runs as it is set up on this computer — the app adds no
+  credential and no commit author
+- and no GitHub account is known: the chip shows the OS user, commits are
+  authored by git's own identity, and the Issues tab's requests carry no
+  token
+- and the token is kept: picking the personal access token puts it back in
+  use
+
+[test: the app's own token is not used while git on this computer is the Git access : https://github.com/SpecDriven/specdriven-app/blob/main/tests/gitAccess.test.ts#L129 ]
+
+## S22: a token pasted under git on this computer becomes the Git access @v1 [proposed]
+
+- Given: git on this computer is the Git access
+- When: the user pastes a token that GitHub accepts
+- Then: the personal access token is the Git access from then on, and the
+  settings file says so
+- and a token GitHub turns down changes nothing
+- and with the GitHub CLI as the Git access, a pasted token does not
+  change the access
+
+[test: a token pasted while git on this computer is the Git access becomes the access : https://github.com/SpecDriven/specdriven-app/blob/main/tests/gitAccess.test.ts#L145 ]
+
+## S23: an older settings file keeps the Git access it ran on @v1 [proposed]
+
+- Given: a settings file from before git on this computer was a Git access
+- When: the app first starts on it
+- Then: where the file named no engine and gh is installed and signed in,
+  the file says the GitHub CLI from then on
+- and where the app holds a token and the file was not on gh, it says the
+  personal access token
+- and with gh signed out and no token in use, nothing is written: the file
+  gets git on this computer, which is how it ran already
+- and a settings file this app wrote is left as it is — nothing picks gh
+  unasked
+
+[test: an older settings file that ran on the GitHub CLI keeps it : https://github.com/SpecDriven/specdriven-app/blob/main/tests/gitAccess.test.ts#L190 ]
+[test: an older settings file whose app holds a token keeps the token : https://github.com/SpecDriven/specdriven-app/blob/main/tests/gitAccess.test.ts#L200 ]
+[test: an older settings file with gh signed out and no token gets git on this computer : https://github.com/SpecDriven/specdriven-app/blob/main/tests/gitAccess.test.ts#L209 ]
+[test: a settings file this app wrote is not settled again : https://github.com/SpecDriven/specdriven-app/blob/main/tests/gitAccess.test.ts#L224 ]

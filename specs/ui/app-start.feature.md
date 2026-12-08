@@ -276,9 +276,9 @@ was beside it; a file a newer app wrote is read as it is.
 - and a clone that fails still names the url and the reason, with the
   sign-in hint when credentials are the problem
 
-[test: the bundled engine never hands just-git the absolute clone target : https://github.com/SpecDriven/specdriven-app/blob/main/tests/gitEngine.test.ts#L326 ]
-[test: a failed clone on the bundled engine reports the url and git's output : https://github.com/SpecDriven/specdriven-app/blob/main/tests/gitEngine.test.ts#L340 ]
-[test: the bundled engine clones into an absolute target whose parent does not exist : https://github.com/SpecDriven/specdriven-app/blob/main/tests/gitEngine.test.ts#L354 ]
+[test: the bundled engine never hands just-git the absolute clone target : https://github.com/SpecDriven/specdriven-app/blob/main/tests/gitEngine.test.ts#L328 ]
+[test: a failed clone on the bundled engine reports the url and git's output : https://github.com/SpecDriven/specdriven-app/blob/main/tests/gitEngine.test.ts#L342 ]
+[test: the bundled engine clones into an absolute target whose parent does not exist : https://github.com/SpecDriven/specdriven-app/blob/main/tests/gitEngine.test.ts#L356 ]
 
 ## S16: the project settings file wins @v1 [proposed]
 
@@ -480,16 +480,16 @@ was beside it; a file a newer app wrote is read as it is.
   converts it, and never writes a settings file over it
 
 [test: settings are saved as YAML, in settings.yaml : https://github.com/SpecDriven/specdriven-app/blob/main/tests/settingsYaml.test.ts#L77 ]
-[test: every value comes back from settings.yaml as it was saved : https://github.com/SpecDriven/specdriven-app/blob/main/tests/settingsYaml.test.ts#L90 ]
-[test: a settings.json from before YAML is read as it is, until it is converted : https://github.com/SpecDriven/specdriven-app/blob/main/tests/settingsYaml.test.ts#L133 ]
-[test: converting writes the same settings as settings.yaml and keeps settings.json as settings.json.bak : https://github.com/SpecDriven/specdriven-app/blob/main/tests/settingsYaml.test.ts#L144 ]
-[test: an older settings.json is converted, then upgraded to this app's format : https://github.com/SpecDriven/specdriven-app/blob/main/tests/settingsYaml.test.ts#L160 ]
-[test: starting the app converts a settings.json : https://github.com/SpecDriven/specdriven-app/blob/main/tests/settingsYaml.test.ts#L180 ]
-[test: settings.yaml wins over a settings.json beside it, which is left alone : https://github.com/SpecDriven/specdriven-app/blob/main/tests/settingsYaml.test.ts#L188 ]
-[test: a save converts a settings.json the start did not : https://github.com/SpecDriven/specdriven-app/blob/main/tests/settingsYaml.test.ts#L201 ]
-[test: a settings.json that does not parse is not converted; the next save sets it aside : https://github.com/SpecDriven/specdriven-app/blob/main/tests/settingsYaml.test.ts#L210 ]
-[test: the home settings.json is converted where it is, and saves stay in the home folder : https://github.com/SpecDriven/specdriven-app/blob/main/tests/settingsYaml.test.ts#L223 ]
-[test: a project settings.json still wins over the home settings file : https://github.com/SpecDriven/specdriven-app/blob/main/tests/settingsYaml.test.ts#L236 ]
-[test: the desktop app converts the home settings.json, not one under its app data : https://github.com/SpecDriven/specdriven-app/blob/main/tests/settingsYaml.test.ts#L248 ]
-[test: the settings file view shows a home settings.json that has not been converted : https://github.com/SpecDriven/specdriven-app/blob/main/tests/settingsYaml.test.ts#L261 ]
+[test: every value comes back from settings.yaml as it was saved : https://github.com/SpecDriven/specdriven-app/blob/main/tests/settingsYaml.test.ts#L99 ]
+[test: a settings.json from before YAML is read as it is, until it is converted : https://github.com/SpecDriven/specdriven-app/blob/main/tests/settingsYaml.test.ts#L142 ]
+[test: converting writes the same settings as settings.yaml and keeps settings.json as settings.json.bak : https://github.com/SpecDriven/specdriven-app/blob/main/tests/settingsYaml.test.ts#L153 ]
+[test: an older settings.json is converted, then upgraded to this app's format : https://github.com/SpecDriven/specdriven-app/blob/main/tests/settingsYaml.test.ts#L169 ]
+[test: starting the app converts a settings.json : https://github.com/SpecDriven/specdriven-app/blob/main/tests/settingsYaml.test.ts#L189 ]
+[test: settings.yaml wins over a settings.json beside it, which is left alone : https://github.com/SpecDriven/specdriven-app/blob/main/tests/settingsYaml.test.ts#L197 ]
+[test: a save converts a settings.json the start did not : https://github.com/SpecDriven/specdriven-app/blob/main/tests/settingsYaml.test.ts#L210 ]
+[test: a settings.json that does not parse is not converted; the next save sets it aside : https://github.com/SpecDriven/specdriven-app/blob/main/tests/settingsYaml.test.ts#L219 ]
+[test: the home settings.json is converted where it is, and saves stay in the home folder : https://github.com/SpecDriven/specdriven-app/blob/main/tests/settingsYaml.test.ts#L232 ]
+[test: a project settings.json still wins over the home settings file : https://github.com/SpecDriven/specdriven-app/blob/main/tests/settingsYaml.test.ts#L245 ]
+[test: the desktop app converts the home settings.json, not one under its app data : https://github.com/SpecDriven/specdriven-app/blob/main/tests/settingsYaml.test.ts#L257 ]
+[test: the settings file view shows a home settings.json that has not been converted : https://github.com/SpecDriven/specdriven-app/blob/main/tests/settingsYaml.test.ts#L270 ]
 [test: a worker's settings.json from before YAML is read, and not seeded over : https://github.com/SpecDriven/specdriven-app/blob/main/tests/gatewayRepos.test.ts#L183 ]

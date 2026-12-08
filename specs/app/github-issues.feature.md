@@ -182,16 +182,18 @@ Allow to access GitHub issues from the app.
   other host, the rule git follows too
 - and with the GitHub CLI as the Git access (app/user-info-settings.feature.md),
   gh's token goes to each host gh is logged in to, and the app's own token
-  is not used; with an app sign-in as the access, gh's token is not used
+  is not used; with an app sign-in as the access, gh's token is not used;
+  with git on this computer as the access the request carries no token, so
+  only public repositories answer
 - and a GitHub Enterprise code repo gets an Issues tab when the app is signed
   in on its host, with its origin in any spelling git writes
 
-[test: issues of a GitHub Enterprise repository are read from its host's API with its token : https://github.com/SpecDriven/specdriven-app/blob/main/tests/issuesTokenHost.test.ts#L118 ]
-[test: a GitHub Enterprise token never reaches another host : https://github.com/SpecDriven/specdriven-app/blob/main/tests/issuesTokenHost.test.ts#L126 ]
-[test: a github.com sign-in goes to github.com only : https://github.com/SpecDriven/specdriven-app/blob/main/tests/issuesTokenHost.test.ts#L141 ]
-[test: with the GitHub CLI as the Git access, gh's token goes to each host gh is logged in to : https://github.com/SpecDriven/specdriven-app/blob/main/tests/issuesTokenHost.test.ts#L150 ]
-[test: an Enterprise code repo has issues when the app is signed in on its host : https://github.com/SpecDriven/specdriven-app/blob/main/tests/issuesTokenHost.test.ts#L174 ]
-[test: Enterprise remotes in every spelling name the repo on the sign-in's host only : https://github.com/SpecDriven/specdriven-app/blob/main/tests/issuesTokenHost.test.ts#L188 ]
+[test: issues of a GitHub Enterprise repository are read from its host's API with its token : https://github.com/SpecDriven/specdriven-app/blob/main/tests/issuesTokenHost.test.ts#L119 ]
+[test: a GitHub Enterprise token never reaches another host : https://github.com/SpecDriven/specdriven-app/blob/main/tests/issuesTokenHost.test.ts#L127 ]
+[test: a github.com sign-in goes to github.com only : https://github.com/SpecDriven/specdriven-app/blob/main/tests/issuesTokenHost.test.ts#L142 ]
+[test: with the GitHub CLI as the Git access, gh's token goes to each host gh is logged in to : https://github.com/SpecDriven/specdriven-app/blob/main/tests/issuesTokenHost.test.ts#L151 ]
+[test: an Enterprise code repo has issues when the app is signed in on its host : https://github.com/SpecDriven/specdriven-app/blob/main/tests/issuesTokenHost.test.ts#L175 ]
+[test: Enterprise remotes in every spelling name the repo on the sign-in's host only : https://github.com/SpecDriven/specdriven-app/blob/main/tests/issuesTokenHost.test.ts#L189 ]
 
 ## S10: The Issues tab shows the code repo's GitHub issues @v1 [proposed]
 

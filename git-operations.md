@@ -1,14 +1,16 @@
 # git engine and GitHub authentication
 
-- use the GitHub CLI when the machine has one; plain git otherwise; and
-  the app's own git when the machine has neither
+- use plain git when the machine has it, with the credentials it already
+  has; the GitHub CLI or a token when the user picks one; and the app's own
+  git when the machine has no git
 
 Every git operation the app performs — clone, pull, push, commit, mv, rm —
 runs through one of three engines. Settings → Git & GitHub does not offer
 the engine itself: it offers the Git access (app/user-info-settings.feature.md
-"Git access") — the GitHub CLI, a personal access token, or the GitHub
-account sign-in — and the access picks the engine, stored in the settings
-file as `gitEngine` (and `gitAccess: "account"` for the account sign-in):
+"Git access") — git on this computer, the GitHub CLI, a personal access
+token, or the GitHub account sign-in — and the access picks the engine,
+stored in the settings file as `gitEngine` (and, off the gh engine, as
+`gitAccess`: `git`, `token` or `account`):
 
 - `gh` — the GitHub CLI access, on top of the system git binary.
   Credentials come from gh's own credential helper, scoped to each host gh
@@ -16,18 +18,20 @@ file as `gitEngine` (and `gitAccess: "account"` for the account sign-in):
   configured for other hosts are left alone, and a GitHub repo is cloned
   with `gh repo clone`. The app's own token is not used on this engine:
   the access is exclusive. It cannot be chosen when no gh is installed.
-- `cli` — plain system git, the engine of the token and account accesses,
-  authenticating with the app's own GitHub sign-in below, or with whatever
-  credentials the machine already has.
+- `cli` — plain system git. Under git on this computer it runs with
+  whatever credentials the machine already has, and the app adds none;
+  under the token and account accesses it authenticates with the app's own
+  GitHub sign-in below.
 - `js` — the built-in engine: git implemented in JavaScript, running
   inside the app against the ordinary files on disk. It needs nothing
   installed, so the token and account accesses fall back to it where git
   is not installed, and it authenticates with the app's own GitHub sign-in.
 
-With no choice recorded the engine is the best of what the machine has:
-`gh` wherever gh is installed, then `cli` wherever git is, and `js` when
-neither is. An engine named in the settings file but no longer installed
-is an error on the next operation, not a silent switch to another one.
+With no choice recorded the engine is `cli` wherever git is installed —
+as git on this computer — and `js` where it is not. `gh` is never picked
+unasked, installed or not: the GitHub CLI is an access the user chooses.
+An engine named in the settings file but no longer installed is an error
+on the next operation, not a silent switch to another one.
 
 The three are interchangeable, not layered: they read and write the same
 repositories in the same on-disk format, so a repository the built-in
@@ -110,10 +114,11 @@ specs repository and **Contents: Read and write** is enough.
 
 With no credentials at all, public repos still work and a private one
 fails fast with `authentication required — …` instead of hanging on a
-credential prompt, naming the way in the chosen Git access offers: `gh auth
-login` for the GitHub CLI, adding a GitHub personal access token in
-Settings for the token, signing in with GitHub in Settings for the account
-sign-in.
+credential prompt, naming the way in the chosen Git access offers: setting
+git's own credentials up, or adding a personal access token, for git on
+this computer; `gh auth login` for the GitHub CLI; adding a GitHub personal
+access token in Settings for the token; signing in with GitHub in Settings
+for the account sign-in.
 
 A commit that fails is reported as a failure. The app never says a spec
 was committed and pushed when it was not.
@@ -207,9 +212,14 @@ failed push left behind are pushed by the next sync".)
 - and what it writes is an ordinary git repository, which the git binary
   reads normally once there is one
 
-## the GitHub CLI is the default when installed @v1 [proposed]
+## the GitHub CLI is used only when picked @v1 [proposed]
 
 - When: no Git engine is chosen and gh is installed
+- Then: system git is the engine, as git on this computer, and gh is left
+  out
+- When: the GitHub CLI is picked as the Git access
 - Then: clone, pull, push, commit and delete all run with gh's credentials
 - and cloning a GitHub repo goes through `gh repo clone`
 - and the commits are authored by the gh account
+
+[test: the default engine is system git, never the GitHub CLI unasked; the setting overrides it : https://github.com/SpecDriven/specdriven-app/blob/main/tests/gitEngine.test.ts#L67 ]
