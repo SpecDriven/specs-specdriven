@@ -5,3 +5,5 @@
 **Date:** 2026-12-08
 
 **Kind:** Observation
+
+![image](/.images/image-fc3b7356.png)
