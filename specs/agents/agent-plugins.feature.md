@@ -242,31 +242,31 @@ The coding agent pane drives whatever coding agent a plugin supplies. The core d
 [test: a clean branch level with its upstream is online, up to date, not dirty : https://github.com/SpecDriven/specdriven-app/blob/main/tests/agentSource.test.ts#L78 ]
 [test: a branch whose origin advanced is reported behind, after a live fetch : https://github.com/SpecDriven/specdriven-app/blob/main/tests/agentSource.test.ts#L95 ]
 [test: a local commit the upstream lacks is reported ahead : https://github.com/SpecDriven/specdriven-app/blob/main/tests/agentSource.test.ts#L105 ]
-[test: an uncommitted change marks the tree dirty : https://github.com/SpecDriven/specdriven-app/blob/main/tests/agentSource.test.ts#L115 ]
-[test: a branch with no upstream is local only, not an error : https://github.com/SpecDriven/specdriven-app/blob/main/tests/agentSource.test.ts#L122 ]
-[test: a detached HEAD is reported as such, with no branch to refresh : https://github.com/SpecDriven/specdriven-app/blob/main/tests/agentSource.test.ts#L131 ]
-[test: a folder that is not a git repository is reported, not thrown : https://github.com/SpecDriven/specdriven-app/blob/main/tests/agentSource.test.ts#L141 ]
-[test: no git on PATH degrades to a reason, not a crash : https://github.com/SpecDriven/specdriven-app/blob/main/tests/agentSource.test.ts#L150 ]
-[test: an unreachable remote reports offline but still returns the last-known state : https://github.com/SpecDriven/specdriven-app/blob/main/tests/agentSource.test.ts#L160 ]
-[test: refreshSource with merge advances a behind branch to its upstream : https://github.com/SpecDriven/specdriven-app/blob/main/tests/agentSource.test.ts#L179 ]
-[test: refreshSource on a branch already level with its upstream pulls nothing : https://github.com/SpecDriven/specdriven-app/blob/main/tests/agentSource.test.ts#L196 ]
+[test: an uncommitted change marks the tree dirty : https://github.com/SpecDriven/specdriven-app/blob/main/tests/agentSource.test.ts#L130 ]
+[test: a branch with no upstream is local only, not an error : https://github.com/SpecDriven/specdriven-app/blob/main/tests/agentSource.test.ts#L137 ]
+[test: a detached HEAD is reported as such, with no branch to refresh : https://github.com/SpecDriven/specdriven-app/blob/main/tests/agentSource.test.ts#L146 ]
+[test: a folder that is not a git repository is reported, not thrown : https://github.com/SpecDriven/specdriven-app/blob/main/tests/agentSource.test.ts#L156 ]
+[test: no git on PATH degrades to a reason, not a crash : https://github.com/SpecDriven/specdriven-app/blob/main/tests/agentSource.test.ts#L165 ]
+[test: an unreachable remote reports offline but still returns the last-known state : https://github.com/SpecDriven/specdriven-app/blob/main/tests/agentSource.test.ts#L175 ]
+[test: refreshSource with merge advances a behind branch to its upstream : https://github.com/SpecDriven/specdriven-app/blob/main/tests/agentSource.test.ts#L194 ]
+[test: refreshSource on a branch already level with its upstream pulls nothing : https://github.com/SpecDriven/specdriven-app/blob/main/tests/agentSource.test.ts#L211 ]
 [test: in code repository mode a branch behind origin asks to pull before the session, and Update & start pulls then starts : https://github.com/SpecDriven/specdriven-app/blob/main/tests/agentWorktreePane.test.tsx#L406 ]
-[test: refreshSource with rebase replays local work on top of the upstream : https://github.com/SpecDriven/specdriven-app/blob/main/tests/agentSource.test.ts#L204 ]
-[test: refreshSource refuses a dirty working tree rather than half-applying : https://github.com/SpecDriven/specdriven-app/blob/main/tests/agentSource.test.ts#L224 ]
-[test: refreshSource reports a conflict instead of leaving a silent half-merge : https://github.com/SpecDriven/specdriven-app/blob/main/tests/agentSource.test.ts#L237 ]
-[test: GET /api/agent/source returns the branch's status for an absolute path : https://github.com/SpecDriven/specdriven-app/blob/main/tests/agentSource.test.ts#L251 ]
-[test: GET /api/agent/source rejects a relative path and a missing folder : https://github.com/SpecDriven/specdriven-app/blob/main/tests/agentSource.test.ts#L259 ]
-[test: POST /api/agent/source/refresh runs the merge and reports success : https://github.com/SpecDriven/specdriven-app/blob/main/tests/agentSource.test.ts#L264 ]
-[test: POST /api/agent/source/refresh validates the path : https://github.com/SpecDriven/specdriven-app/blob/main/tests/agentSource.test.ts#L274 ]
-[test: names how far behind and ahead the branch is of its upstream : https://github.com/SpecDriven/specdriven-app/blob/main/tests/sourceCheckDialog.test.tsx#L36 ]
-[test: flags an offline (last-known) comparison and uncommitted changes : https://github.com/SpecDriven/specdriven-app/blob/main/tests/sourceCheckDialog.test.tsx#L41 ]
-[test: says local-only and detached in words, with no upstream talk : https://github.com/SpecDriven/specdriven-app/blob/main/tests/sourceCheckDialog.test.tsx#L45 ]
-[test: is on only with a remote, a clean tree, online, and a branch : https://github.com/SpecDriven/specdriven-app/blob/main/tests/sourceCheckDialog.test.tsx#L52 ]
-[test: explains why a refresh is off when there is a remote but it cannot run : https://github.com/SpecDriven/specdriven-app/blob/main/tests/sourceCheckDialog.test.tsx#L62 ]
-[test: a behind branch offers Rebase, Update, Start anyway, and Cancel : https://github.com/SpecDriven/specdriven-app/blob/main/tests/sourceCheckDialog.test.tsx#L71 ]
-[test: offline and local-only drop the refresh buttons and keep confirm-or-cancel : https://github.com/SpecDriven/specdriven-app/blob/main/tests/sourceCheckDialog.test.tsx#L81 ]
-[test: the why-off hint shows when a refresh is blocked, not when it is available : https://github.com/SpecDriven/specdriven-app/blob/main/tests/sourceCheckDialog.test.tsx#L88 ]
-[test: busy disables every action so a refresh cannot be double-run : https://github.com/SpecDriven/specdriven-app/blob/main/tests/sourceCheckDialog.test.tsx#L97 ]
+[test: refreshSource with rebase replays local work on top of the upstream : https://github.com/SpecDriven/specdriven-app/blob/main/tests/agentSource.test.ts#L219 ]
+[test: refreshSource refuses a dirty working tree rather than half-applying : https://github.com/SpecDriven/specdriven-app/blob/main/tests/agentSource.test.ts#L239 ]
+[test: refreshSource reports a conflict instead of leaving a silent half-merge : https://github.com/SpecDriven/specdriven-app/blob/main/tests/agentSource.test.ts#L252 ]
+[test: GET /api/agent/source returns the branch's status for an absolute path : https://github.com/SpecDriven/specdriven-app/blob/main/tests/agentSource.test.ts#L266 ]
+[test: GET /api/agent/source rejects a relative path and a missing folder : https://github.com/SpecDriven/specdriven-app/blob/main/tests/agentSource.test.ts#L274 ]
+[test: POST /api/agent/source/refresh runs the merge and reports success : https://github.com/SpecDriven/specdriven-app/blob/main/tests/agentSource.test.ts#L279 ]
+[test: POST /api/agent/source/refresh validates the path : https://github.com/SpecDriven/specdriven-app/blob/main/tests/agentSource.test.ts#L289 ]
+[test: names how far behind and ahead the branch is of its upstream : https://github.com/SpecDriven/specdriven-app/blob/main/tests/sourceCheckDialog.test.tsx#L46 ]
+[test: flags an offline (last-known) comparison and uncommitted changes : https://github.com/SpecDriven/specdriven-app/blob/main/tests/sourceCheckDialog.test.tsx#L51 ]
+[test: says local-only and detached in words, with no upstream talk : https://github.com/SpecDriven/specdriven-app/blob/main/tests/sourceCheckDialog.test.tsx#L55 ]
+[test: is on only with a remote, a clean tree, online, and a branch : https://github.com/SpecDriven/specdriven-app/blob/main/tests/sourceCheckDialog.test.tsx#L62 ]
+[test: explains why a refresh is off when there is a remote but it cannot run : https://github.com/SpecDriven/specdriven-app/blob/main/tests/sourceCheckDialog.test.tsx#L72 ]
+[test: a behind branch offers Rebase, Update, Start anyway, and Cancel : https://github.com/SpecDriven/specdriven-app/blob/main/tests/sourceCheckDialog.test.tsx#L81 ]
+[test: offline and local-only drop the refresh buttons and keep confirm-or-cancel : https://github.com/SpecDriven/specdriven-app/blob/main/tests/sourceCheckDialog.test.tsx#L91 ]
+[test: the why-off hint shows when a refresh is blocked, not when it is available : https://github.com/SpecDriven/specdriven-app/blob/main/tests/sourceCheckDialog.test.tsx#L98 ]
+[test: busy disables every action so a refresh cannot be double-run : https://github.com/SpecDriven/specdriven-app/blob/main/tests/sourceCheckDialog.test.tsx#L107 ]
 
 ## S10: start session with branch that is ahead its origin @v1 [proposed]
 
@@ -276,6 +276,34 @@ The coding agent pane drives whatever coding agent a plugin supplies. The core d
 
 If a branch is ahead of origin because there is an outstanding PR that is not merged,
 Warn the user, and give her the option to start the session anyway.
+
+- Given: a coding session is about to start on a branch with commits its
+  origin lacks — the checked-out branch, or, for a session in its own
+  worktree, the main branch the worktree branches off (S9)
+- When: the user starts the session
+- Then: the session is held and a warning says how far the branch is ahead
+  (and behind, if origin moved on too) and where its commits are: on another
+  branch of the remote — a pull request's branch that is not merged yet,
+  named — or on no branch of the remote yet; and that a session started now
+  builds on them
+- and the warning offers only Start anyway and Cancel — a branch merely
+  ahead has nothing to pull; Cancel starts nothing
+- and Start anyway starts the session on the branch as it is: a worktree
+  session branches off the local main with its commits, a main that has also
+  fallen behind is not fast-forwarded first, and the folder is not said to be
+  level with origin
+
+[test: a main ahead of origin is refused with what the pane warns about, naming the pull request's branch that holds its commits : https://github.com/SpecDriven/specdriven-app/blob/main/tests/agentWorktree.test.ts#L377 ]
+[test: started anyway, a worktree session branches off a main ahead of origin with its commits, and a diverged main is not moved : https://github.com/SpecDriven/specdriven-app/blob/main/tests/agentWorktree.test.ts#L403 ]
+[test: commits ahead that a pull request's branch holds are named by that branch, and unpushed ones by none : https://github.com/SpecDriven/specdriven-app/blob/main/tests/agentSource.test.ts#L115 ]
+[test: a worktree session off a main ahead of origin is held behind a warning naming the pull request's branch, and Start anyway starts it : https://github.com/SpecDriven/specdriven-app/blob/main/tests/agentWorktreePane.test.tsx#L468 ]
+[test: in code repository mode a branch only ahead of origin is warned about with no pull offered, and Start anyway starts : https://github.com/SpecDriven/specdriven-app/blob/main/tests/agentWorktreePane.test.tsx#L523 ]
+[test: the warning names the remote branch holding the commits as a likely unmerged pull request, or says they are pushed nowhere : https://github.com/SpecDriven/specdriven-app/blob/main/tests/sourceCheckDialog.test.tsx#L121 ]
+[test: a branch only ahead offers no pull, only Start anyway or Cancel, under its own heading : https://github.com/SpecDriven/specdriven-app/blob/main/tests/sourceCheckDialog.test.tsx#L128 ]
+[test: a branch both ahead and behind still offers the pull, and warns about its own commits : https://github.com/SpecDriven/specdriven-app/blob/main/tests/sourceCheckDialog.test.tsx#L138 ]
+[test: the worktree warning says what main has that origin lacks, and that a diverged main is not brought level : https://github.com/SpecDriven/specdriven-app/blob/main/tests/sourceCheckDialog.test.tsx#L147 ]
+[test: only a 409 that carries the ahead details is read as the worktree warning : https://github.com/SpecDriven/specdriven-app/blob/main/tests/sourceCheckDialog.test.tsx#L158 ]
+[test: a folder switched to a main started on anyway is not said to be level with origin : https://github.com/SpecDriven/specdriven-app/blob/main/tests/sourceCheckDialog.test.tsx#L172 ]
 
 ## S11: A provider reports the agent's thinking @v1 [proposed]
 

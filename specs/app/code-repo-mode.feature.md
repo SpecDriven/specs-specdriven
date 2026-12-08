@@ -266,7 +266,7 @@ read-only site.
 [test: Git Pull refuses a dirty working tree and leaves the branch where it was : https://github.com/SpecDriven/specdriven-app/blob/main/tests/codeRepoPull.test.ts#L87 ]
 [test: Git Pull saves the editor first, pulls, then lists the tree and reads the open file again : https://github.com/SpecDriven/specdriven-app/blob/main/tests/filesTab.test.tsx#L179 ]
 [test: the Git Pull toast says how many commits came in, and into which branch : https://github.com/SpecDriven/specdriven-app/blob/main/tests/filesTab.test.tsx#L209 ]
-[test: refreshSource reports a conflict instead of leaving a silent half-merge : https://github.com/SpecDriven/specdriven-app/blob/main/tests/agentSource.test.ts#L237 ]
+[test: refreshSource reports a conflict instead of leaving a silent half-merge : https://github.com/SpecDriven/specdriven-app/blob/main/tests/agentSource.test.ts#L252 ]
 
 ## S10: A markdown file has a Preview @v1 [proposed]
 
