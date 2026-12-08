@@ -300,7 +300,7 @@ reports both via `/api/state`.
 [test: the GitHub account setting is off by default and round-trips through the settings file : https://github.com/SpecDriven/specdriven-app/blob/main/tests/githubAccountSetting.test.ts#L47 ]
 [test: signed out, it asks for a token, not as an alternative : https://github.com/SpecDriven/specdriven-app/blob/main/tests/tokenSignInDialog.test.tsx#L45 ]
 [test: with the GitHub account switch on, the account sign-in is the last radio : https://github.com/SpecDriven/specdriven-app/blob/main/tests/gitAccessChoice.test.tsx#L29 ]
-[test: the GitHub account access needs its switch on, and falls back to the token when it goes off : https://github.com/SpecDriven/specdriven-app/blob/main/tests/gitAccess.test.ts#L231 ]
+[test: the GitHub account access needs its switch on, and falls back to the token when it goes off : https://github.com/SpecDriven/specdriven-app/blob/main/tests/gitAccess.test.ts#L240 ]
 
 ## S12: pick the Git access @v1 [proposed]
 
@@ -330,7 +330,7 @@ reports both via `/api/state`.
 [test: picking a Git access sets the engine it runs on : https://github.com/SpecDriven/specdriven-app/blob/main/tests/gitAccess.test.ts#L97 ]
 [test: the default engine is system git, never the GitHub CLI unasked; the setting overrides it : https://github.com/SpecDriven/specdriven-app/blob/main/tests/gitEngine.test.ts#L67 ]
 [test: git on this computer is refused where git is not installed : https://github.com/SpecDriven/specdriven-app/blob/main/tests/gitAccess.test.ts#L119 ]
-[test: a failed sign-in names the way in the chosen Git access offers : https://github.com/SpecDriven/specdriven-app/blob/main/tests/gitAccess.test.ts#L250 ]
+[test: a failed sign-in names the way in the chosen Git access offers : https://github.com/SpecDriven/specdriven-app/blob/main/tests/gitAccess.test.ts#L259 ]
 [test: gh's credentials answer for every host it is logged in to, GitHub Enterprise too : https://github.com/SpecDriven/specdriven-app/blob/main/tests/gitEngine.test.ts#L101 ]
 [test: the gh engine names github.com in the clone, whatever gh's default host is : https://github.com/SpecDriven/specdriven-app/blob/main/tests/gitEngine.test.ts#L126 ]
 
@@ -581,7 +581,7 @@ reports both via `/api/state`.
 - and with the GitHub CLI as the Git access, a pasted token does not
   change the access
 
-[test: a token pasted while git on this computer is the Git access becomes the access : https://github.com/SpecDriven/specdriven-app/blob/main/tests/gitAccess.test.ts#L145 ]
+[test: a token pasted while git on this computer is the Git access becomes the access : https://github.com/SpecDriven/specdriven-app/blob/main/tests/gitAccess.test.ts#L149 ]
 
 ## S23: an older settings file keeps the Git access it ran on @v1 [proposed]
 
@@ -596,7 +596,7 @@ reports both via `/api/state`.
 - and a settings file this app wrote is left as it is — nothing picks gh
   unasked
 
-[test: an older settings file that ran on the GitHub CLI keeps it : https://github.com/SpecDriven/specdriven-app/blob/main/tests/gitAccess.test.ts#L190 ]
-[test: an older settings file whose app holds a token keeps the token : https://github.com/SpecDriven/specdriven-app/blob/main/tests/gitAccess.test.ts#L200 ]
-[test: an older settings file with gh signed out and no token gets git on this computer : https://github.com/SpecDriven/specdriven-app/blob/main/tests/gitAccess.test.ts#L209 ]
-[test: a settings file this app wrote is not settled again : https://github.com/SpecDriven/specdriven-app/blob/main/tests/gitAccess.test.ts#L224 ]
+[test: an older settings file that ran on the GitHub CLI keeps it : https://github.com/SpecDriven/specdriven-app/blob/main/tests/gitAccess.test.ts#L198 ]
+[test: an older settings file whose app holds a token keeps the token : https://github.com/SpecDriven/specdriven-app/blob/main/tests/gitAccess.test.ts#L209 ]
+[test: an older settings file with gh signed out and no token gets git on this computer : https://github.com/SpecDriven/specdriven-app/blob/main/tests/gitAccess.test.ts#L218 ]
+[test: a settings file this app wrote is not settled again : https://github.com/SpecDriven/specdriven-app/blob/main/tests/gitAccess.test.ts#L233 ]
