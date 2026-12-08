@@ -268,7 +268,16 @@ The coding agent pane drives whatever coding agent a plugin supplies. The core d
 [test: the why-off hint shows when a refresh is blocked, not when it is available : https://github.com/SpecDriven/specdriven-app/blob/main/tests/sourceCheckDialog.test.tsx#L88 ]
 [test: busy disables every action so a refresh cannot be double-run : https://github.com/SpecDriven/specdriven-app/blob/main/tests/sourceCheckDialog.test.tsx#L97 ]
 
-## S10: A provider reports the agent's thinking @v1 [proposed]
+## S10: start session with branch that is ahead its origin @v1 [proposed]
+
+**Created by:** David Vydra
+
+**Updated by:** David Vydra
+
+If a branch is ahead of origin because there is an outstanding PR that is not merged,
+Warn the user, and give her the option to start the session anyway.
+
+## S11: A provider reports the agent's thinking @v1 [proposed]
 
 - Given: an agent plugin whose agent says what it reasoned before it answers
 - When: the agent thinks during a turn
