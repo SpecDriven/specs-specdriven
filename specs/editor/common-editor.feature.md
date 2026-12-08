@@ -56,19 +56,19 @@ The Write tab shows colored text in its color too, not as the span that carries 
 - **And** the Write tab shows the text in red, hiding the span's tags while the caret is in the text
 - **And** the Preview tab shows it in red
 
-[test: the button sits next to the Bold button : https://github.com/SpecDriven/specdriven-app/blob/main/tests/commonEditor.test.tsx#L603 ]
-[test: picking a color colors the selection; Default color takes it off : https://github.com/SpecDriven/specdriven-app/blob/main/tests/commonEditor.test.tsx#L610 ]
-[test: ESC closes the menu and leaves the text alone : https://github.com/SpecDriven/specdriven-app/blob/main/tests/commonEditor.test.tsx#L715 ]
-[test: the Write tab shows the text in its color, with the tags hidden until the caret is on it : https://github.com/SpecDriven/specdriven-app/blob/main/tests/commonEditor.test.tsx#L654 ]
-[test: the caret steps over a hidden tag, to the span's edge, where the tags then show : https://github.com/SpecDriven/specdriven-app/blob/main/tests/commonEditor.test.tsx#L683 ]
-[test: wraps the selection in a colored span, leaving the text selected : https://github.com/SpecDriven/specdriven-app/blob/main/tests/commonEditor.test.tsx#L427 ]
-[test: with nothing selected, leaves the caret inside an empty colored span : https://github.com/SpecDriven/specdriven-app/blob/main/tests/commonEditor.test.tsx#L435 ]
-[test: recolors a span the selection is in, rather than nesting another : https://github.com/SpecDriven/specdriven-app/blob/main/tests/commonEditor.test.tsx#L443 ]
-[test: recolors a span selected whole, tags and all : https://github.com/SpecDriven/specdriven-app/blob/main/tests/commonEditor.test.tsx#L451 ]
-[test: Default color takes the span off, and leaves plain text alone : https://github.com/SpecDriven/specdriven-app/blob/main/tests/commonEditor.test.tsx#L458 ]
-[test: offers colors every one of which is a color the preview accepts : https://github.com/SpecDriven/specdriven-app/blob/main/tests/commonEditor.test.tsx#L467 ]
-[test: shows a colored span in its color, with the markdown inside it read : https://github.com/SpecDriven/specdriven-app/blob/main/tests/commonEditor.test.tsx#L513 ]
-[test: reads no other style, and no color that could break out of one : https://github.com/SpecDriven/specdriven-app/blob/main/tests/commonEditor.test.tsx#L531 ]
+[test: the button sits next to the Bold button : https://github.com/SpecDriven/specdriven-app/blob/main/tests/commonEditor.test.tsx#L609 ]
+[test: picking a color colors the selection; Default color takes it off : https://github.com/SpecDriven/specdriven-app/blob/main/tests/commonEditor.test.tsx#L616 ]
+[test: ESC closes the menu and leaves the text alone : https://github.com/SpecDriven/specdriven-app/blob/main/tests/commonEditor.test.tsx#L721 ]
+[test: the Write tab shows the text in its color, with the tags hidden until the caret is on it : https://github.com/SpecDriven/specdriven-app/blob/main/tests/commonEditor.test.tsx#L660 ]
+[test: the caret steps over a hidden tag, to the span's edge, where the tags then show : https://github.com/SpecDriven/specdriven-app/blob/main/tests/commonEditor.test.tsx#L689 ]
+[test: wraps the selection in a colored span, leaving the text selected : https://github.com/SpecDriven/specdriven-app/blob/main/tests/commonEditor.test.tsx#L433 ]
+[test: with nothing selected, leaves the caret inside an empty colored span : https://github.com/SpecDriven/specdriven-app/blob/main/tests/commonEditor.test.tsx#L441 ]
+[test: recolors a span the selection is in, rather than nesting another : https://github.com/SpecDriven/specdriven-app/blob/main/tests/commonEditor.test.tsx#L449 ]
+[test: recolors a span selected whole, tags and all : https://github.com/SpecDriven/specdriven-app/blob/main/tests/commonEditor.test.tsx#L457 ]
+[test: Default color takes the span off, and leaves plain text alone : https://github.com/SpecDriven/specdriven-app/blob/main/tests/commonEditor.test.tsx#L464 ]
+[test: offers colors every one of which is a color the preview accepts : https://github.com/SpecDriven/specdriven-app/blob/main/tests/commonEditor.test.tsx#L473 ]
+[test: shows a colored span in its color, with the markdown inside it read : https://github.com/SpecDriven/specdriven-app/blob/main/tests/commonEditor.test.tsx#L519 ]
+[test: reads no other style, and no color that could break out of one : https://github.com/SpecDriven/specdriven-app/blob/main/tests/commonEditor.test.tsx#L537 ]
 [test: colored text keeps its color, the way Confluence stores one : https://github.com/SpecDriven/specdriven-app/blob/main/tests/confluenceStorage.test.ts#L52 ]
 
 ## S5: Highlight @v1 [proposed]
@@ -80,12 +80,12 @@ A Highlight button sits next to Font color. It opens a menu of highlights — tr
 - **Then** the selection is highlighted in yellow and stays selected
 - **And** the Write and Preview tabs show the text on yellow
 
-[test: the Highlight button sits next to Font color, and its menu highlights the selection : https://github.com/SpecDriven/specdriven-app/blob/main/tests/commonEditor.test.tsx#L631 ]
-[test: wraps the selection in a highlighted span, leaving the text selected : https://github.com/SpecDriven/specdriven-app/blob/main/tests/commonEditor.test.tsx#L477 ]
-[test: joins a highlight to a colored span, and a color to a highlighted one : https://github.com/SpecDriven/specdriven-app/blob/main/tests/commonEditor.test.tsx#L485 ]
-[test: No highlight takes the highlight off, and the span with it once nothing is left : https://github.com/SpecDriven/specdriven-app/blob/main/tests/commonEditor.test.tsx#L496 ]
-[test: offers highlights every one of which is a color the preview accepts : https://github.com/SpecDriven/specdriven-app/blob/main/tests/commonEditor.test.tsx#L506 ]
-[test: shows a highlighted span with its color behind the text, and both together : https://github.com/SpecDriven/specdriven-app/blob/main/tests/commonEditor.test.tsx#L522 ]
+[test: the Highlight button sits next to Font color, and its menu highlights the selection : https://github.com/SpecDriven/specdriven-app/blob/main/tests/commonEditor.test.tsx#L637 ]
+[test: wraps the selection in a highlighted span, leaving the text selected : https://github.com/SpecDriven/specdriven-app/blob/main/tests/commonEditor.test.tsx#L483 ]
+[test: joins a highlight to a colored span, and a color to a highlighted one : https://github.com/SpecDriven/specdriven-app/blob/main/tests/commonEditor.test.tsx#L491 ]
+[test: No highlight takes the highlight off, and the span with it once nothing is left : https://github.com/SpecDriven/specdriven-app/blob/main/tests/commonEditor.test.tsx#L502 ]
+[test: offers highlights every one of which is a color the preview accepts : https://github.com/SpecDriven/specdriven-app/blob/main/tests/commonEditor.test.tsx#L512 ]
+[test: shows a highlighted span with its color behind the text, and both together : https://github.com/SpecDriven/specdriven-app/blob/main/tests/commonEditor.test.tsx#L528 ]
 [test: highlighted text keeps its highlight, beside its color : https://github.com/SpecDriven/specdriven-app/blob/main/tests/confluenceStorage.test.ts#L59 ]
 
 ## S6: Undo and redo @v1 [proposed]
@@ -97,4 +97,60 @@ The Write and Vim tabs keep a history of edits: ⌘Z (Ctrl-Z off the Mac) takes 
 - **Then** the word is plain again, in one step
 - **And** ⇧⌘Z paints it red again
 
-[test: ⌘Z takes a toolbar edit back whole, ⇧⌘Z brings it back, and the toolbar has both : https://github.com/SpecDriven/specdriven-app/blob/main/tests/commonEditor.test.tsx#L698 ]
+[test: ⌘Z takes a toolbar edit back whole, ⇧⌘Z brings it back, and the toolbar has both : https://github.com/SpecDriven/specdriven-app/blob/main/tests/commonEditor.test.tsx#L704 ]
+
+## S7: Tab indents a list item @v1 [proposed]
+
+With the caret on a bulleted or numbered list item in the Write tab, or a selection reaching several, Tab nests the item under the item above it, one level deeper, and Shift+Tab brings it back out one level. The item lands where the item above starts its text (two spaces under a bullet, three under `1.`), or beside the items already nested there; the items nested under it move with it. The first item of a list, and an item already one level under the item above, have nowhere further to go: Tab changes nothing, and still stays in the editor rather than moving focus to the next pane. On any other line Tab moves focus as it always did, and after an `@` it still completes a field. The same holds in every editor: a feature, a scenario, a page, a notebook entry, a task, a test note, an issue.
+
+A numbered item that is nested starts its own list at one, an item joining a nested list takes the next number in it, and the list it left closes the gap; lists no item left or joined keep the numbers they were written with. The whole move is one step for undo. In the Vim tab Tab indents while typing; normal mode keeps its own `>>` and `<<`.
+
+The Preview tab, and a page published to Confluence, show a nested item as a list inside the item above it: an item indented two columns or more further than the one above is under it, as deep as the indentation goes, with bullets inside numbers and numbers inside bullets.
+
+- **Given** the Write tab with a bulleted list of three items, the caret on the second
+- **When** the user presses Tab
+- **Then** the second item is indented under the first, and the caret stays on it
+- **And** focus is still in the editor
+- **And** the Preview tab shows it as a list inside the first item
+- **And** Shift+Tab puts it back
+
+[test: Tab on a bulleted item nests it under the item above, and stays in the editor : https://github.com/SpecDriven/specdriven-app/blob/main/tests/commonEditor.test.tsx#L780 ]
+[test: Tab on a numbered item starts its own list under the item above : https://github.com/SpecDriven/specdriven-app/blob/main/tests/commonEditor.test.tsx#L789 ]
+[test: Shift+Tab brings a nested item back out : https://github.com/SpecDriven/specdriven-app/blob/main/tests/commonEditor.test.tsx#L796 ]
+[test: an item with nowhere to go keeps the key, so focus stays in the list : https://github.com/SpecDriven/specdriven-app/blob/main/tests/commonEditor.test.tsx#L803 ]
+[test: Tab on a line that is no list item is left to move focus : https://github.com/SpecDriven/specdriven-app/blob/main/tests/commonEditor.test.tsx#L812 ]
+[test: Tab moves every list item the selection reaches : https://github.com/SpecDriven/specdriven-app/blob/main/tests/commonEditor.test.tsx#L821 ]
+[test: one ⌘Z takes the indent back, renumbering and all : https://github.com/SpecDriven/specdriven-app/blob/main/tests/commonEditor.test.tsx#L831 ]
+[test: a read-only source leaves Tab alone : https://github.com/SpecDriven/specdriven-app/blob/main/tests/commonEditor.test.tsx#L841 ]
+[test: in the Vim tab, Tab indents while typing and is left alone in normal mode : https://github.com/SpecDriven/specdriven-app/blob/main/tests/commonEditor.test.tsx#L851 ]
+[test: an item two columns or more to the right of the one above is under it : https://github.com/SpecDriven/specdriven-app/blob/main/tests/listIndent.test.ts#L63 ]
+[test: a list may start indented, and an item further left is still at its top : https://github.com/SpecDriven/specdriven-app/blob/main/tests/listIndent.test.ts#L70 ]
+[test: nests a bullet under the bullet above, at that item's text : https://github.com/SpecDriven/specdriven-app/blob/main/tests/listIndent.test.ts#L77 ]
+[test: nests under a numbered item at its text, three columns in : https://github.com/SpecDriven/specdriven-app/blob/main/tests/listIndent.test.ts#L82 ]
+[test: joins the items already nested under the item above, at their indent : https://github.com/SpecDriven/specdriven-app/blob/main/tests/listIndent.test.ts#L87 ]
+[test: goes one level deeper each time, never deeper than under the item above : https://github.com/SpecDriven/specdriven-app/blob/main/tests/listIndent.test.ts#L91 ]
+[test: leaves the first item of a list where it is, and still takes the key : https://github.com/SpecDriven/specdriven-app/blob/main/tests/listIndent.test.ts#L98 ]
+[test: is not taken on a line that is no list item : https://github.com/SpecDriven/specdriven-app/blob/main/tests/listIndent.test.ts#L103 ]
+[test: takes the items nested under the item along : https://github.com/SpecDriven/specdriven-app/blob/main/tests/listIndent.test.ts#L109 ]
+[test: moves every list item the selection reaches under the item above them : https://github.com/SpecDriven/specdriven-app/blob/main/tests/listIndent.test.ts#L113 ]
+[test: moves the list items in a selection that also holds other lines : https://github.com/SpecDriven/specdriven-app/blob/main/tests/listIndent.test.ts#L120 ]
+[test: an item and one nested under it, both selected, move once together : https://github.com/SpecDriven/specdriven-app/blob/main/tests/listIndent.test.ts#L125 ]
+[test: reads a tab as four columns, and writes spaces : https://github.com/SpecDriven/specdriven-app/blob/main/tests/listIndent.test.ts#L130 ]
+[test: brings a nested item back out to the level of the item it was under : https://github.com/SpecDriven/specdriven-app/blob/main/tests/listIndent.test.ts#L136 ]
+[test: leaves an item at the top level where it is, and still takes the key : https://github.com/SpecDriven/specdriven-app/blob/main/tests/listIndent.test.ts#L141 ]
+[test: takes the items nested under the item back out with it : https://github.com/SpecDriven/specdriven-app/blob/main/tests/listIndent.test.ts#L145 ]
+[test: undoes a Tab : https://github.com/SpecDriven/specdriven-app/blob/main/tests/listIndent.test.ts#L149 ]
+[test: a nested item starts its own list at one, and the list it left closes the gap : https://github.com/SpecDriven/specdriven-app/blob/main/tests/listIndent.test.ts#L156 ]
+[test: an item joining a nested list takes the next number in it : https://github.com/SpecDriven/specdriven-app/blob/main/tests/listIndent.test.ts#L161 ]
+[test: an item brought back out takes the next number after the item it was under : https://github.com/SpecDriven/specdriven-app/blob/main/tests/listIndent.test.ts#L165 ]
+[test: a list that starts later keeps its start : https://github.com/SpecDriven/specdriven-app/blob/main/tests/listIndent.test.ts#L169 ]
+[test: a list no item left or joined keeps the numbers it was written with : https://github.com/SpecDriven/specdriven-app/blob/main/tests/listIndent.test.ts#L173 ]
+[test: a list item indented under another renders as a list inside it : https://github.com/SpecDriven/specdriven-app/blob/main/tests/markdown.test.tsx#L70 ]
+[test: nested lists go as deep as they are indented, and back out to the level they line up with : https://github.com/SpecDriven/specdriven-app/blob/main/tests/markdown.test.tsx#L77 ]
+[test: a numbered list nests in a bulleted one, and a bulleted one in a numbered : https://github.com/SpecDriven/specdriven-app/blob/main/tests/markdown.test.tsx#L84 ]
+[test: a list indented as a whole, or by one stray space, stays one level : https://github.com/SpecDriven/specdriven-app/blob/main/tests/markdown.test.tsx#L91 ]
+[test: a nested task item keeps its checkbox : https://github.com/SpecDriven/specdriven-app/blob/main/tests/markdown.test.tsx#L96 ]
+[test: reads a bulleted and a numbered item, with its indent and its marker : https://github.com/SpecDriven/specdriven-app/blob/main/tests/listIndent.test.ts#L21 ]
+[test: is nothing for a paragraph, a rule, or a marker with no space after it : https://github.com/SpecDriven/specdriven-app/blob/main/tests/listIndent.test.ts#L28 ]
+[test: nests each item under the item it is indented beneath, and ends at the first other line : https://github.com/SpecDriven/specdriven-app/blob/main/tests/listIndent.test.ts#L45 ]
+[test: keeps bullets and numbers at one level as lists of their own, and starts where it is told : https://github.com/SpecDriven/specdriven-app/blob/main/tests/listIndent.test.ts#L51 ]

@@ -75,8 +75,8 @@ twice as big as it looked on screen — so an image can be sized in place.
 
 [test: stores under .images/ with slug + content hash name : https://github.com/SpecDriven/specdriven-app/blob/main/tests/images.test.ts#L24 ]
 [test: a name with no usable stem falls back to 'image' : https://github.com/SpecDriven/specdriven-app/blob/main/tests/images.test.ts#L46 ]
-[test: inserts at the caret and leaves the caret after it : https://github.com/SpecDriven/specdriven-app/blob/main/tests/markdown.test.tsx#L324 ]
-[test: a selection becomes the alt text : https://github.com/SpecDriven/specdriven-app/blob/main/tests/markdown.test.tsx#L331 ]
+[test: inserts at the caret and leaves the caret after it : https://github.com/SpecDriven/specdriven-app/blob/main/tests/markdown.test.tsx#L355 ]
+[test: a selection becomes the alt text : https://github.com/SpecDriven/specdriven-app/blob/main/tests/markdown.test.tsx#L362 ]
 [test: image routes match by method : https://github.com/SpecDriven/specdriven-app/blob/main/tests/api.test.ts#L51 ]
 
 ## S3: repeated upload of the same image @v1 [proposed]
@@ -105,9 +105,9 @@ twice as big as it looked on screen — so an image can be sized in place.
   unchanged
 
 [test: Backspace and Delete ask for the natural size : https://github.com/SpecDriven/specdriven-app/blob/main/tests/imageSizing.test.tsx#L77 ]
-[test: the natural size is the markdown form again : https://github.com/SpecDriven/specdriven-app/blob/main/tests/markdown.test.tsx#L207 ]
-[test: an alt or url the markdown form cannot carry keeps the tag : https://github.com/SpecDriven/specdriven-app/blob/main/tests/markdown.test.tsx#L212 ]
-[test: leaves the text alone when there is no such image, or no such width : https://github.com/SpecDriven/specdriven-app/blob/main/tests/markdown.test.tsx#L229 ]
+[test: the natural size is the markdown form again : https://github.com/SpecDriven/specdriven-app/blob/main/tests/markdown.test.tsx#L238 ]
+[test: an alt or url the markdown form cannot carry keeps the tag : https://github.com/SpecDriven/specdriven-app/blob/main/tests/markdown.test.tsx#L243 ]
+[test: leaves the text alone when there is no such image, or no such width : https://github.com/SpecDriven/specdriven-app/blob/main/tests/markdown.test.tsx#L260 ]
 
 ## S5: size an image by dragging its handle @v1 [proposed]
 
@@ -122,16 +122,16 @@ twice as big as it looked on screen — so an image can be sized in place.
 
 [test: is on every image of an editable preview : https://github.com/SpecDriven/specdriven-app/blob/main/tests/imageSizing.test.tsx#L23 ]
 [test: keeps a width between the floor and the room, in whole pixels : https://github.com/SpecDriven/specdriven-app/blob/main/tests/imageSizing.test.tsx#L90 ]
-[test: turns the markdown form into a sized tag : https://github.com/SpecDriven/specdriven-app/blob/main/tests/markdown.test.tsx#L191 ]
-[test: targets the nth image only : https://github.com/SpecDriven/specdriven-app/blob/main/tests/markdown.test.tsx#L195 ]
-[test: re-sizes a tag, dropping a height so the proportions hold : https://github.com/SpecDriven/specdriven-app/blob/main/tests/markdown.test.tsx#L201 ]
-[test: quotes in the alt survive the round trip : https://github.com/SpecDriven/specdriven-app/blob/main/tests/markdown.test.tsx#L217 ]
-[test: a width is whole pixels, at least one : https://github.com/SpecDriven/specdriven-app/blob/main/tests/markdown.test.tsx#L224 ]
-[test: reads CRLF as the preview does : https://github.com/SpecDriven/specdriven-app/blob/main/tests/markdown.test.tsx#L236 ]
-[test: places each image in the source : https://github.com/SpecDriven/specdriven-app/blob/main/tests/markdown.test.tsx#L145 ]
-[test: follows the preview's order and skips code : https://github.com/SpecDriven/specdriven-app/blob/main/tests/markdown.test.tsx#L154 ]
-[test: reads the tag's attributes back, entities decoded : https://github.com/SpecDriven/specdriven-app/blob/main/tests/markdown.test.tsx#L178 ]
-[test: an image whose url is refused is not one : https://github.com/SpecDriven/specdriven-app/blob/main/tests/markdown.test.tsx#L183 ]
+[test: turns the markdown form into a sized tag : https://github.com/SpecDriven/specdriven-app/blob/main/tests/markdown.test.tsx#L222 ]
+[test: targets the nth image only : https://github.com/SpecDriven/specdriven-app/blob/main/tests/markdown.test.tsx#L226 ]
+[test: re-sizes a tag, dropping a height so the proportions hold : https://github.com/SpecDriven/specdriven-app/blob/main/tests/markdown.test.tsx#L232 ]
+[test: quotes in the alt survive the round trip : https://github.com/SpecDriven/specdriven-app/blob/main/tests/markdown.test.tsx#L248 ]
+[test: a width is whole pixels, at least one : https://github.com/SpecDriven/specdriven-app/blob/main/tests/markdown.test.tsx#L255 ]
+[test: reads CRLF as the preview does : https://github.com/SpecDriven/specdriven-app/blob/main/tests/markdown.test.tsx#L267 ]
+[test: places each image in the source : https://github.com/SpecDriven/specdriven-app/blob/main/tests/markdown.test.tsx#L176 ]
+[test: follows the preview's order and skips code : https://github.com/SpecDriven/specdriven-app/blob/main/tests/markdown.test.tsx#L185 ]
+[test: reads the tag's attributes back, entities decoded : https://github.com/SpecDriven/specdriven-app/blob/main/tests/markdown.test.tsx#L209 ]
+[test: an image whose url is refused is not one : https://github.com/SpecDriven/specdriven-app/blob/main/tests/markdown.test.tsx#L214 ]
 
 ## S6: size an image from the keyboard @v1 [proposed]
 
@@ -172,8 +172,8 @@ twice as big as it looked on screen — so an image can be sized in place.
 - Then: each file is uploaded and inserted like a pasted image
 
 [test: stores under .images/ with slug + content hash name : https://github.com/SpecDriven/specdriven-app/blob/main/tests/images.test.ts#L24 ]
-[test: inserts at the caret and leaves the caret after it : https://github.com/SpecDriven/specdriven-app/blob/main/tests/markdown.test.tsx#L324 ]
-[test: a selection becomes the alt text : https://github.com/SpecDriven/specdriven-app/blob/main/tests/markdown.test.tsx#L331 ]
+[test: inserts at the caret and leaves the caret after it : https://github.com/SpecDriven/specdriven-app/blob/main/tests/markdown.test.tsx#L355 ]
+[test: a selection becomes the alt text : https://github.com/SpecDriven/specdriven-app/blob/main/tests/markdown.test.tsx#L362 ]
 
 ## S9: show an image in a rendered body @v1 [proposed]
 
@@ -187,11 +187,11 @@ twice as big as it looked on screen — so an image can be sized in place.
   other attributes on the tag and any other html are not rendered; a name
   the app would never generate, or one with no file, is not served
 
-[test: markdown image : https://github.com/SpecDriven/specdriven-app/blob/main/tests/markdown.test.tsx#L98 ]
-[test: an <img> tag renders with its src, alt, width and height : https://github.com/SpecDriven/specdriven-app/blob/main/tests/markdown.test.tsx#L104 ]
-[test: anything else on the tag is dropped; a bad size is no size : https://github.com/SpecDriven/specdriven-app/blob/main/tests/markdown.test.tsx#L114 ]
-[test: an unsafe or missing src leaves the tag as text : https://github.com/SpecDriven/specdriven-app/blob/main/tests/markdown.test.tsx#L122 ]
-[test: other html stays escaped : https://github.com/SpecDriven/specdriven-app/blob/main/tests/markdown.test.tsx#L132 ]
+[test: markdown image : https://github.com/SpecDriven/specdriven-app/blob/main/tests/markdown.test.tsx#L129 ]
+[test: an <img> tag renders with its src, alt, width and height : https://github.com/SpecDriven/specdriven-app/blob/main/tests/markdown.test.tsx#L135 ]
+[test: anything else on the tag is dropped; a bad size is no size : https://github.com/SpecDriven/specdriven-app/blob/main/tests/markdown.test.tsx#L145 ]
+[test: an unsafe or missing src leaves the tag as text : https://github.com/SpecDriven/specdriven-app/blob/main/tests/markdown.test.tsx#L153 ]
+[test: other html stays escaped : https://github.com/SpecDriven/specdriven-app/blob/main/tests/markdown.test.tsx#L163 ]
 [test: null for missing images : https://github.com/SpecDriven/specdriven-app/blob/main/tests/images.test.ts#L77 ]
 [test: refuses names storeImage would never generate : https://github.com/SpecDriven/specdriven-app/blob/main/tests/images.test.ts#L83 ]
 [test: maps stored extensions : https://github.com/SpecDriven/specdriven-app/blob/main/tests/images.test.ts#L100 ]
