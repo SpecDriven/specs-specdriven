@@ -1,4 +1,6 @@
-# project-settings
+# Project Settings
+
+**Updated by:** vydra
 
 - every data folder's project-settings.yaml, edited from the user menu
 
