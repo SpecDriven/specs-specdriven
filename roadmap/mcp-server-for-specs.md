@@ -18,6 +18,7 @@ The tools are specified in [MCP server for Specs](/features/agents/mcp-server-fo
 - The scenarios added or given a new version since a commit or a date.
 - A check of a code branch for behaviour no scenario describes, for agents that run no hooks.
 - Images a scenario shows, handed over as images.
+- Pull requests as nodes of the graph: the app keeps a scenario's pull requests in its own document, not in the feature file the server reads.
 - Roadmap and task pages, test cases and their latest results, event models, and the code's entities as nodes of the graph.
 - Concept nodes an agent names for each scenario, to connect paraphrases.
 
