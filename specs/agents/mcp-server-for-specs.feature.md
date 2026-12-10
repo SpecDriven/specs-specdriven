@@ -101,6 +101,7 @@ a language model and rephrases; the server never guesses.
 [test: a spec folder holds a specs folder of its own, not a link to one : https://github.com/SpecDriven/specdriven-app/blob/main/tests/mcpSpecs.test.ts#L174 ]
 [test: a folder that is no spec folder is said on the first call, not at start : https://github.com/SpecDriven/specdriven-app/blob/main/tests/mcpSpecs.test.ts#L183 ]
 [test: over stdio the server serves the folder its command names : https://github.com/SpecDriven/specdriven-app/blob/main/tests/mcpSpecs.test.ts#L195 ]
+[test: the server runs over whichever transport it is given : https://github.com/SpecDriven/specdriven-app/blob/main/tests/mcpSpecs.test.ts#L1288 ]
 
 ## S3: The answers follow the files @v1 [proposed]
 
@@ -132,6 +133,7 @@ a language model and rephrases; the server never guesses.
 [test: a scenario is named by its heading, its link, its file and its line : https://github.com/SpecDriven/specdriven-app/blob/main/tests/mcpSpecs.test.ts#L271 ]
 [test: a long answer is cut and says how much of it is shown : https://github.com/SpecDriven/specdriven-app/blob/main/tests/mcpSpecs.test.ts#L285 ]
 [test: a call that cannot be answered is a refusal that says what to pass : https://github.com/SpecDriven/specdriven-app/blob/main/tests/mcpSpecs.test.ts#L294 ]
+[test: a feature's route, its links and its node are read off its file's path : https://github.com/SpecDriven/specdriven-app/blob/main/tests/mcpSpecs.test.ts#L1129 ]
 
 ## S5: The server tells the agent the rules of the folder @v1 [proposed]
 
@@ -175,6 +177,7 @@ a language model and rephrases; the server never guesses.
 [test: a reference to a feature reads the same as a link, a url or a path : https://github.com/SpecDriven/specdriven-app/blob/main/tests/mcpSpecs.test.ts#L397 ]
 [test: each scenario heading is found with its line, a fenced one left as text : https://github.com/SpecDriven/specdriven-app/blob/main/tests/mcpSpecs.test.ts#L417 ]
 [test: the model is built from the text alone : https://github.com/SpecDriven/specdriven-app/blob/main/tests/mcpSpecs.test.ts#L425 ]
+[test: a test's file is its url without the line, and an edge has two ends : https://github.com/SpecDriven/specdriven-app/blob/main/tests/mcpSpecs.test.ts#L1161 ]
 
 ## S7: Search finds specs by their words and by what they share @v1 [proposed]
 
@@ -196,6 +199,7 @@ a language model and rephrases; the server never guesses.
 [test: search lists the word matches first, then what shares a test file with them, with the reason : https://github.com/SpecDriven/specdriven-app/blob/main/tests/mcpSpecs.test.ts#L439 ]
 [test: status, folder and limit narrow the search : https://github.com/SpecDriven/specdriven-app/blob/main/tests/mcpSpecs.test.ts#L456 ]
 [test: a query with no word match says so and guesses nothing : https://github.com/SpecDriven/specdriven-app/blob/main/tests/mcpSpecs.test.ts#L469 ]
+[test: the search rules are the app's own, and a code fence is read as the parser reads it : https://github.com/SpecDriven/specdriven-app/blob/main/tests/mcpSpecs.test.ts#L1273 ]
 
 ## S8: Everything connected to a test, a ticket or a scenario @v1 [proposed]
 
@@ -229,6 +233,7 @@ a language model and rephrases; the server never guesses.
 
 [test: list_features is the folder tree in the app's order with scenario counts : https://github.com/SpecDriven/specdriven-app/blob/main/tests/mcpSpecs.test.ts#L545 ]
 [test: one folder's part of the tree, and an empty folder listed as empty : https://github.com/SpecDriven/specdriven-app/blob/main/tests/mcpSpecs.test.ts#L556 ]
+[test: a folder's features come in the order its file gives, the rest by name : https://github.com/SpecDriven/specdriven-app/blob/main/tests/mcpSpecs.test.ts#L1179 ]
 
 ## S10: Read a feature @v1 [proposed]
 
@@ -249,6 +254,8 @@ a language model and rephrases; the server never guesses.
 [test: get_feature takes a path, a link, the app's url or the feature's name : https://github.com/SpecDriven/specdriven-app/blob/main/tests/mcpSpecs.test.ts#L589 ]
 [test: versions all and status change which scenarios get_feature shows : https://github.com/SpecDriven/specdriven-app/blob/main/tests/mcpSpecs.test.ts#L602 ]
 [test: a path that names no feature lists the features whose names are nearest : https://github.com/SpecDriven/specdriven-app/blob/main/tests/mcpSpecs.test.ts#L614 ]
+[test: a feature is named by its path, its link or its one name, and a name two features share is refused : https://github.com/SpecDriven/specdriven-app/blob/main/tests/mcpSpecs.test.ts#L1188 ]
+[test: the read tools answer from the model alone : https://github.com/SpecDriven/specdriven-app/blob/main/tests/mcpSpecs.test.ts#L1198 ]
 
 ## S11: Read one scenario and its versions @v1 [proposed]
 
@@ -328,6 +335,7 @@ a language model and rephrases; the server never guesses.
 [test: a new scenario can follow another and carry a ticket, flags, attributes and the negative mark : https://github.com/SpecDriven/specdriven-app/blob/main/tests/mcpSpecs.test.ts#L755 ]
 [test: a name already proposed is reworded in place and keeps its test links : https://github.com/SpecDriven/specdriven-app/blob/main/tests/mcpSpecs.test.ts#L790 ]
 [test: a name or a body that would break the file is refused and nothing is written : https://github.com/SpecDriven/specdriven-app/blob/main/tests/mcpSpecs.test.ts#L805 ]
+[test: the write tools return the new text and touch no file : https://github.com/SpecDriven/specdriven-app/blob/main/tests/mcpSpecs.test.ts#L1222 ]
 
 ## S16: A published scenario gets a new version @v1 [proposed]
 
@@ -386,6 +394,7 @@ a language model and rephrases; the server never guesses.
 [test: validate_spec lists each problem with its line and writes nothing : https://github.com/SpecDriven/specdriven-app/blob/main/tests/mcpSpecs.test.ts#L969 ]
 [test: a published body that differs from the committed one is a problem : https://github.com/SpecDriven/specdriven-app/blob/main/tests/mcpSpecs.test.ts#L988 ]
 [test: a clean file answers with the number of scenarios it read, and notes what will not stay : https://github.com/SpecDriven/specdriven-app/blob/main/tests/mcpSpecs.test.ts#L1021 ]
+[test: a text is checked against the one before it, and the answer is the same list as text : https://github.com/SpecDriven/specdriven-app/blob/main/tests/mcpSpecs.test.ts#L1255 ]
 
 ## S20: No tool publishes or deletes @v1 [proposed]
 
