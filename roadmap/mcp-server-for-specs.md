@@ -6,4 +6,5 @@ What tools should it have?
 
 - semantic search
 - test search
-- Fea
+- Feature from a spec vector
+- List of specs for a feature
