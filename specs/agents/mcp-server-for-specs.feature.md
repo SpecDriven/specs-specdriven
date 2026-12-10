@@ -77,11 +77,11 @@ a language model and rephrases; the server never guesses.
   other: in a mode that asks, the first call raises the pane's permission
   card
 
-[test: a session started in a spec folder is handed the specs server, on that folder : https://github.com/SpecDriven/specdriven-app/blob/main/tests/agentMcp.test.ts#L146 ]
-[test: the specs server stands beside the Confluence server : https://github.com/SpecDriven/specdriven-app/blob/main/tests/agentMcp.test.ts#L162 ]
-[test: a session with no spec folder gets no specs server : https://github.com/SpecDriven/specdriven-app/blob/main/tests/agentMcp.test.ts#L168 ]
-[test: the demo and the hosted app hand out no specs server : https://github.com/SpecDriven/specdriven-app/blob/main/tests/agentMcp.test.ts#L183 ]
-[test: the desktop app says how to run the specs server from its bundle : https://github.com/SpecDriven/specdriven-app/blob/main/tests/agentMcp.test.ts#L192 ]
+[test: a session started in a spec folder is handed the specs server, on that folder : https://github.com/SpecDriven/specdriven-app/blob/main/tests/agentMcp.test.ts#L147 ]
+[test: the specs server stands beside the Confluence server : https://github.com/SpecDriven/specdriven-app/blob/main/tests/agentMcp.test.ts#L163 ]
+[test: a session with no spec folder gets no specs server : https://github.com/SpecDriven/specdriven-app/blob/main/tests/agentMcp.test.ts#L169 ]
+[test: the demo and the hosted app hand out no specs server : https://github.com/SpecDriven/specdriven-app/blob/main/tests/agentMcp.test.ts#L184 ]
+[test: the desktop app says how to run the specs server from its bundle : https://github.com/SpecDriven/specdriven-app/blob/main/tests/agentMcp.test.ts#L193 ]
 [test: a session started in a spec folder is handed the specs MCP server over that folder : https://github.com/SpecDriven/specdriven-app/blob/main/tests/agentEngine.test.ts#L1139 ]
 [test: the pane's permission card answers the provider, and a withdrawn or ended question is denied : https://github.com/SpecDriven/specdriven-app/blob/main/tests/agentEngine.test.ts#L158 ]
 [test: the specs MCP server reaches neither Effect nor the storage core : https://github.com/SpecDriven/specdriven-app/blob/main/tests/persistence/frontendBoundary.test.ts#L64 ]
@@ -421,8 +421,8 @@ a language model and rephrases; the server never guesses.
 
 [test: a read-only folder refuses the three write tools and changes no file : https://github.com/SpecDriven/specdriven-app/blob/main/tests/mcpSpecs.test.ts#L1064 ]
 [test: a read-only folder answers the other tools as any folder does : https://github.com/SpecDriven/specdriven-app/blob/main/tests/mcpSpecs.test.ts#L1076 ]
-[test: a spec folder the user cannot push to is said read-only to its specs server : https://github.com/SpecDriven/specdriven-app/blob/main/tests/agentMcp.test.ts#L205 ]
-[test: the read-only app says every spec folder read-only to its specs server : https://github.com/SpecDriven/specdriven-app/blob/main/tests/agentMcp.test.ts#L213 ]
+[test: a spec folder the user cannot push to is said read-only to its specs server : https://github.com/SpecDriven/specdriven-app/blob/main/tests/agentMcp.test.ts#L206 ]
+[test: the read-only app says every spec folder read-only to its specs server : https://github.com/SpecDriven/specdriven-app/blob/main/tests/agentMcp.test.ts#L214 ]
 
 ## S22: The specs server is switched on in Settings @v1 [proposed]
 
@@ -438,7 +438,7 @@ a language model and rephrases; the server never guesses.
 - and the switch is off when absent from the settings file
 - and the demo and the hosted app show no switch and refuse to turn it on
 
-[test: the specs server is off until it is switched on in Settings : https://github.com/SpecDriven/specdriven-app/blob/main/tests/agentMcp.test.ts#L220 ]
+[test: the specs server is off until it is switched on in Settings : https://github.com/SpecDriven/specdriven-app/blob/main/tests/agentMcp.test.ts#L221 ]
 [test: the specs MCP server is switched on and off in Settings, for the sessions started after : https://github.com/SpecDriven/specdriven-app/blob/main/tests/agentEngine.test.ts#L1168 ]
 [test: the demo and the hosted app cannot switch the specs MCP server on : https://github.com/SpecDriven/specdriven-app/blob/main/tests/agentEngine.test.ts#L1200 ]
 [test: the specs server setting is off unless explicitly true : https://github.com/SpecDriven/specdriven-app/blob/main/tests/agentMcp.test.ts#L236 ]
