@@ -7,8 +7,8 @@
 An AI agent that works through MCP tools should reach the specifications
 without opening files: find the behaviour a task touches, read a feature,
 see which test pins a scenario, and write a new scenario the app reads as
-intended. The app hands every coding session an MCP server over the spec
-folder the session was started in.
+intended. Once it is switched on in Settings, the app hands each coding
+session an MCP server over the spec folder the session was started in.
 
 ## The graph
 
@@ -62,7 +62,8 @@ a language model and rephrases; the server never guesses.
 
 ## S1: An agent session gets the specs server @v1 [proposed]
 
-- Given: a spec folder is open in the app
+- Given: a spec folder is open in the app, and the specs server is
+  switched on in Settings (S22)
 - When: a coding agent session starts in the agent pane
 - Then: the app hands the session an MCP server of its own,
   `specdriven-specs`, beside any other server it hands out
@@ -422,3 +423,22 @@ a language model and rephrases; the server never guesses.
 [test: a read-only folder answers the other tools as any folder does : https://github.com/SpecDriven/specdriven-app/blob/main/tests/mcpSpecs.test.ts#L1076 ]
 [test: a spec folder the user cannot push to is said read-only to its specs server : https://github.com/SpecDriven/specdriven-app/blob/main/tests/agentMcp.test.ts#L205 ]
 [test: the read-only app says every spec folder read-only to its specs server : https://github.com/SpecDriven/specdriven-app/blob/main/tests/agentMcp.test.ts#L213 ]
+
+## S22: The specs server is switched on in Settings @v1 [proposed]
+
+- Given: a fresh install, where the specs server is off
+- When: the user opens Settings → Workflow
+- Then: a switch "Specs MCP server for agent sessions" says the server is
+  off, and agent sessions get no `specdriven-specs` server
+- When: the user turns the switch on
+- Then: each coding agent session started after that in a spec folder gets
+  the server (S1), and the setting is kept in the app's settings file
+- and a session already running keeps the servers it started with: turning
+  the switch on or off changes only the sessions started after
+- and the switch is off when absent from the settings file
+- and the demo and the hosted app show no switch and refuse to turn it on
+
+[test: the specs server is off until it is switched on in Settings : https://github.com/SpecDriven/specdriven-app/blob/main/tests/agentMcp.test.ts#L220 ]
+[test: the specs MCP server is switched on and off in Settings, for the sessions started after : https://github.com/SpecDriven/specdriven-app/blob/main/tests/agentEngine.test.ts#L1168 ]
+[test: the demo and the hosted app cannot switch the specs MCP server on : https://github.com/SpecDriven/specdriven-app/blob/main/tests/agentEngine.test.ts#L1200 ]
+[test: the specs server setting is off unless explicitly true : https://github.com/SpecDriven/specdriven-app/blob/main/tests/agentMcp.test.ts#L236 ]
