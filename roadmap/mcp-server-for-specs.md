@@ -11,7 +11,7 @@ What tools should it have?
 
 ## Where it is specified
 
-The tools are specified in [MCP server for Specs](specdriven://specs-specdriven/features/agents/mcp-server-for-specs): twelve tools over a knowledge graph of the spec folder. The four above are there as `search_specs`, `find_tests`, `suggest_feature` and `get_feature`.
+The tools are specified in [MCP server for Specs](/features/agents/mcp-server-for-specs): twelve tools over a knowledge graph of the spec folder. The four above are there as `search_specs`, `find_tests`, `suggest_feature` and `get_feature`.
 
 ## Not yet
 
