@@ -48,6 +48,9 @@ streaming and no WebSockets.
 
 [test: an open session forwards on its port; a closed one does not : https://github.com/SpecDriven/plugins/blob/main/plugins/tokenless-proxy/test/sessions.test.ts#L30 ]
 [test: a session is made, opened, called through, closed and deleted over the routes : https://github.com/SpecDriven/plugins/blob/main/plugins/tokenless-proxy/test/routes.test.ts#L46 ]
+[test: the installed Chrome is started on the session's profile, with a window and its sign-ins kept : https://github.com/SpecDriven/plugins/blob/main/plugins/tokenless-proxy/test/browser.test.ts#L107 ]
+[test: the browser opens on the start page, unless it brought pages back from last time : https://github.com/SpecDriven/plugins/blob/main/plugins/tokenless-proxy/test/browser.test.ts#L145 ]
+[test: with no Chrome, Edge is started; with neither, the session is told what to install : https://github.com/SpecDriven/plugins/blob/main/plugins/tokenless-proxy/test/browser.test.ts#L125 ]
 
 ## S3: Call a site through a session's port @v1 [proposed]
 
@@ -73,6 +76,7 @@ streaming and no WebSockets.
 [test: a request that names no url is told how to call the port : https://github.com/SpecDriven/plugins/blob/main/plugins/tokenless-proxy/test/proxy.test.ts#L80 ]
 [test: a call the browser cannot make is the proxy's error, not the site's : https://github.com/SpecDriven/plugins/blob/main/plugins/tokenless-proxy/test/proxy.test.ts#L237 ]
 [test: the port answers on this computer, as curl calls it : https://github.com/SpecDriven/plugins/blob/main/plugins/tokenless-proxy/test/proxy.test.ts#L258 ]
+[test: a call is made with the browser's cookies, without following redirects : https://github.com/SpecDriven/plugins/blob/main/plugins/tokenless-proxy/test/browser.test.ts#L161 ]
 
 ## S4: Sessions are isolated from each other @v1 [proposed]
 
@@ -136,6 +140,7 @@ streaming and no WebSockets.
   keeps the sessions
 
 [test: closing the browser window closes the port : https://github.com/SpecDriven/plugins/blob/main/plugins/tokenless-proxy/test/sessions.test.ts#L60 ]
+[test: the last window closing is the browser closing, though Chrome may keep running : https://github.com/SpecDriven/plugins/blob/main/plugins/tokenless-proxy/test/browser.test.ts#L186 ]
 [test: closing a session while its browser starts leaves nothing running : https://github.com/SpecDriven/plugins/blob/main/plugins/tokenless-proxy/test/sessions.test.ts#L160 ]
 [test: the plugin going closes every browser and every port, and keeps the sessions : https://github.com/SpecDriven/plugins/blob/main/plugins/tokenless-proxy/test/sessions.test.ts#L189 ]
 [test: switching the plugin off closes every browser and port, and its routes are gone : https://github.com/SpecDriven/plugins/blob/main/plugins/tokenless-proxy/test/routes.test.ts#L93 ]
@@ -199,6 +204,7 @@ streaming and no WebSockets.
 
 [test: a browser that will not start is said on the session, and its port let go : https://github.com/SpecDriven/plugins/blob/main/plugins/tokenless-proxy/test/sessions.test.ts#L113 ]
 [test: a port another program holds fails the open before any browser starts : https://github.com/SpecDriven/plugins/blob/main/plugins/tokenless-proxy/test/sessions.test.ts#L127 ]
+[test: a browser that fails for another reason says so in one line, and Edge is not tried : https://github.com/SpecDriven/plugins/blob/main/plugins/tokenless-proxy/test/browser.test.ts#L137 ]
 
 ## S13: The Tokenless proxy tab @v1 [proposed]
 
