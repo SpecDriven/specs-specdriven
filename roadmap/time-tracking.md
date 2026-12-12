@@ -30,3 +30,7 @@ The developer might be prompted to confirm "x time on y activity".
 ### Periodic Screencaps with Reminder
 
 Similarly to Microsoft Recall, capturing workstation activity may help the developer reflect on what they have worked on during a day. The capture might end up being a literal screen shot for review by the developer, or might be a summary of what the screencap sees or what it sees changing.
+
+## References
+
+https://help.laurel.ai/en/articles/11675409-all-about-collecting-your-work-activity#h_f245ef0155
