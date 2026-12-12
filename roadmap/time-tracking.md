@@ -24,3 +24,5 @@ Based on a particular situation, there may be different preferred sources for wh
 ### Periodic Prompting
 
 ### Periodic Screencaps with Reminder
+
+Similarly to Microsoft Recall, capturing workstation activity may help the developer reflect on what they have worked on during a day. The capture might end up being a literal screen shot for review by the developer, or might 
