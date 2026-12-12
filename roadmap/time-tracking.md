@@ -8,4 +8,9 @@ When working with SpecDriven, the sessions with the tool can be used to collect 
 
 Both sessions and specs are relevant for time tracking.
 
-The application may suggest
+The application may suggest an amount of work to log, but the developer may confirm or adjust the time.
+
+## Task Flow
+In order to know about activities for tracking, should SpecDriven originate activities, or should 
+
+## Mechanisms
