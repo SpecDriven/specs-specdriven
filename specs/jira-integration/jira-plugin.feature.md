@@ -4,7 +4,10 @@
 
 **Updated by:** David Vydra
 
-Jira integration will be hosted as a plugin in https://github.com/SpecDriven/plugins
+Jira integration will be hosted as a plugin in https://github.com/SpecDriven/plugins.
+One plugin can serve both Data Center and Jira Cloud, since the API calls match and only sign-in, token checking, and issue-link parsing differ.
+
+Must support throttling similar to the way its done for Confluence.
 
 ## S1: A Jira token is kept per site on this device @v1 [proposed]
 
