@@ -37,4 +37,4 @@ ActivityWatch doesn't capture the screen. It logs window titles, URLs, and idle 
 - **On Windows or Linux:** screenpipe, Windrecorder or OpenRecall plus your own LLM step. ActivityWatch + LLM is the most battery-friendly option on any OS.
 
 ## For Experimentation
-- Dayflow looks like a good prospect given the corporate s
+- Dayflow looks like a good prospect given the corporate setting for an early evaluation of time tracking based on workstation activity.
