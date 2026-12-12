@@ -21,7 +21,11 @@ Based on a particular situation, there may be different preferred sources for wh
 
 ### SpecDriven Task Plugin
 
-The Task Plugin may be used for logging work against a SpecDriven task, which may be rolled up 
+The Task Plugin may be used for logging work against a SpecDriven task, which may be rolled up at the appropriate level for the corporate system of record, or may be tracked for local review and reporting.
+
+A developer may choose to log work against a SpecDriven Task.
+
+SpecDriven may be a
 
 ### Integration with SpecDriven Pomodoro
 
