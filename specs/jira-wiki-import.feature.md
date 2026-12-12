@@ -1,5 +1,7 @@
 # Import from Jira/Wiki
 
+**Updated by:** David Vydra
+
 A feature can be proposed from what a team already wrote: up to five Jira
 issues and up to five Confluence pages, named by their urls. The app reads
 them with the personal access tokens this device holds, hands the text to an
@@ -26,39 +28,7 @@ descriptions in Atlassian Document Format), linking the feature or its
 scenarios back to the issues as ticket links, and importing the same sources
 again into the feature they made.
 
-## S1: A Jira token is kept per site on this device @v1 [proposed]
-
-- Given: Settings → Jira
-- When: the user enters the Jira site's url (or any issue url of it) and a
-  personal access token — made in Jira under the profile → Personal Access
-  Tokens — and presses "Save token"
-- Then: the token is checked against the site before it is kept: Jira says
-  who it signs in as, and a token Jira refuses, or that names nobody, is not
-  kept and the form says why
-- and the site is listed with the user the token signs in as, never the
-  token itself, with a Remove button
-- and saving a token for a site that already has one replaces it
-- and tokens for two sites saved at the same moment are both kept
-- and the token is kept on this device only: an owner-only file, or the OS
-  key store in the desktop app — never settings.yaml or the data repo
-
-[test: a token Jira accepts is kept, owner-only, and listed without the token : https://github.com/SpecDriven/specdriven-app/blob/main/tests/jiraImport.test.ts#L188 ]
-[test: a token Jira refuses, or that names nobody, is not kept : https://github.com/SpecDriven/specdriven-app/blob/main/tests/jiraImport.test.ts#L201 ]
-[test: a blank token or a url that is no site is refused before Jira is asked : https://github.com/SpecDriven/specdriven-app/blob/main/tests/jiraImport.test.ts#L211 ]
-[test: a saved token replaces the site's last one, and can be removed : https://github.com/SpecDriven/specdriven-app/blob/main/tests/jiraImport.test.ts#L217 ]
-[test: lists each site with who its token signs in as, never the token, each with Remove : https://github.com/SpecDriven/specdriven-app/blob/main/tests/jiraWikiDialog.test.tsx#L263 ]
-[test: offers the url and token fields, the token as a password : https://github.com/SpecDriven/specdriven-app/blob/main/tests/jiraWikiDialog.test.tsx#L272 ]
-[test: a bare site url, or any issue url of it, normalized : https://github.com/SpecDriven/specdriven-app/blob/main/tests/jiraUrl.test.ts#L47 ]
-[test: two urls are the same site by origin and context path, whatever the case : https://github.com/SpecDriven/specdriven-app/blob/main/tests/jiraUrl.test.ts#L54 ]
-[test: a token lands in the kind's owner-only file under the app home and is found by its site : https://github.com/SpecDriven/specdriven-app/blob/main/tests/persistence/siteTokens.test.ts#L69 ]
-[test: a second token for a site replaces the first and leaves the other sites alone : https://github.com/SpecDriven/specdriven-app/blob/main/tests/persistence/siteTokens.test.ts#L85 ]
-[test: forgetting a site keeps the rest, and forgetting the last one removes the file : https://github.com/SpecDriven/specdriven-app/blob/main/tests/persistence/siteTokens.test.ts#L99 ]
-[test: two tokens saved at the same moment are both kept : https://github.com/SpecDriven/specdriven-app/blob/main/tests/persistence/siteTokens.test.ts#L173 ]
-[test: a read that started before a save does not bring the old list back : https://github.com/SpecDriven/specdriven-app/blob/main/tests/persistence/siteTokens.test.ts#L188 ]
-[test: the list of sites names who each token signs in as and never carries a token : https://github.com/SpecDriven/specdriven-app/blob/main/tests/siteTokens.test.ts#L42 ]
-[test: tokens for several sites saved at once are all kept : https://github.com/SpecDriven/specdriven-app/blob/main/tests/siteTokens.test.ts#L58 ]
-
-## S2: The sources: up to five issues and five pages @v1 [proposed]
+## S1: The sources: up to five issues and five pages @v1 [proposed]
 
 - Given: a folder's ⋯ menu, with "Import from Jira/Wiki here…"
 - When: the user pastes a Jira issue url — `https://jira.acme.com/browse/ABC-123`,
@@ -86,7 +56,7 @@ again into the feature they made.
 [test: refuses more than five of a kind, an unknown url, and a site without a token : https://github.com/SpecDriven/specdriven-app/blob/main/tests/jiraImport.test.ts#L228 ]
 [test: reads the issues and the page as markdown into one turn, and answers the proposal : https://github.com/SpecDriven/specdriven-app/blob/main/tests/jiraImport.test.ts#L253 ]
 
-## S3: The agent that reads them @v1 [proposed]
+## S2: The agent that reads them @v1 [proposed]
 
 - Given: the import dialog
 - When: an agent plugin that answers one-shot turns is installed and its CLI
@@ -111,7 +81,7 @@ again into the feature they made.
 [test: a non-zero exit is an error carrying the stderr tail : https://github.com/SpecDriven/plugins/blob/main/plugins/agent-codex/test/oneShot.test.ts#L164 ]
 [test: a child that never answers is killed when the time is up : https://github.com/SpecDriven/plugins/blob/main/plugins/agent-codex/test/oneShot.test.ts#L198 ]
 
-## S4: A proposed title and scenarios, reviewed before the feature is written @v1 [proposed]
+## S3: A proposed title and scenarios, reviewed before the feature is written @v1 [proposed]
 
 - Given: the sources are listed and an agent can read them
 - When: the user presses Analyze
@@ -145,7 +115,7 @@ again into the feature they made.
 [test: Create waits for a title and a kept scenario : https://github.com/SpecDriven/specdriven-app/blob/main/tests/jiraWikiDialog.test.tsx#L255 ]
 [test: writes the kept scenarios as proposed into the folder, naming the sources : https://github.com/SpecDriven/specdriven-app/blob/main/tests/jiraImport.test.ts#L469 ]
 
-## S5: More than fifteen is asked about before continuing @v1 [proposed]
+## S4: More than fifteen is asked about before continuing @v1 [proposed]
 
 - Given: the sources describe more scenarios than one answer holds
 - When: the agent answers with fifteen and names the rest
@@ -159,7 +129,7 @@ again into the feature they made.
 [test: more than fifteen scenarios in one answer are cut to fifteen : https://github.com/SpecDriven/specdriven-app/blob/main/tests/jiraWikiImportPlan.test.ts#L108 ]
 [test: asks the chosen agent, and passes the names already shown : https://github.com/SpecDriven/specdriven-app/blob/main/tests/jiraImport.test.ts#L290 ]
 
-## S6: What cannot be imported says why @v1 [proposed]
+## S5: What cannot be imported says why @v1 [proposed]
 
 - Given: the import dialog
 - When: a site has no token, Jira or Confluence refuses the token, an issue
@@ -174,7 +144,7 @@ again into the feature they made.
 [test: a text-only JSON answer parses too; a failed turn or an odd answer says who could not : https://github.com/SpecDriven/specdriven-app/blob/main/tests/jiraImport.test.ts#L319 ]
 [test: a feature already there is reported, not replaced; a title or scenarios are needed : https://github.com/SpecDriven/specdriven-app/blob/main/tests/jiraImport.test.ts#L479 ]
 
-## S7: Off in the demo and the hosted app @v1 [proposed]
+## S6: Off in the demo and the hosted app @v1 [proposed]
 
 - Given: the demo, or the hosted app
 - When: the user opens a folder's ⋯ menu or Settings
@@ -185,7 +155,7 @@ again into the feature they made.
 [test: the hosted app refuses Jira and the import altogether : https://github.com/SpecDriven/specdriven-app/blob/main/tests/jiraImport.test.ts#L493 ]
 [test: demo mode refuses the import : https://github.com/SpecDriven/specdriven-app/blob/main/tests/jiraImport.test.ts#L508 ]
 
-## S8: The model the agent answers with @v1 [proposed]
+## S7: The model the agent answers with @v1 [proposed]
 
 - Given: the import dialog, with an agent that can read the sources
 - When: the user looks under the agent
@@ -210,7 +180,7 @@ again into the feature they made.
 [test: no model asked for and none in Settings is the first the data repo lists for Claude : https://github.com/SpecDriven/plugins/blob/main/plugins/agent-claude/test/oneShot.test.ts#L85 ]
 [test: a model asked for goes to codex exec as -m; none asked for leaves Codex's own default : https://github.com/SpecDriven/plugins/blob/main/plugins/agent-codex/test/oneShot.test.ts#L144 ]
 
-## S9: Jira and Confluence imports are switched on in Settings @v1 [proposed]
+## S8: Jira and Confluence imports are switched on in Settings @v1 [proposed]
 
 - Given: Settings → Jira and Settings → Confluence, each with an on/off
   switch that is off on a fresh device
