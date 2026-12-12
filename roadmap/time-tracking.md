@@ -21,7 +21,11 @@ Based on a particular situation, there may be different preferred sources for wh
 
 ### Integration with SpecDriven Pomodoro
 
+A session or a 
+
 ### Periodic Prompting
+
+The developer might be prompted to confirm "x time on y activity".
 
 ### Periodic Screencaps with Reminder
 
