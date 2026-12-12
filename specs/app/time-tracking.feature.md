@@ -1,8 +1,8 @@
-# Pomodoro
+# Time Tracking
 
 **Created by:** vydra
 
-**Updated by:** vydra
+**Updated by:** David Vydra
 
 Not all code should be written by AI agents.
 
