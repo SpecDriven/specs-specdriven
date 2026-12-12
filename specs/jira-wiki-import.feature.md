@@ -178,11 +178,9 @@ again into the feature they made.
 
 ## S8: Jira and Confluence imports are switched on in Settings @v1 [proposed]
 
-- Given: Settings → Jira and Settings → Confluence, each with an on/off
-  switch that is off on a fresh device
+- Given: the Jira plugin's switch under Settings → Plugins (jira-integration/jira-plugin.feature.md "Jira is on while the plugin is on") and the switch under Settings → Confluence, each off on a fresh device
 - When: the user turns a switch on or off
-- Then: off is kept as an absent setting (the opt-in default), on as the
-  setting set; a non-boolean value is refused
+- Then: Confluence's off is kept as an absent setting (the opt-in default), on as the setting set; a non-boolean value is refused; the Jira plugin's switch is kept the way every plugin's is
 - and the folder's ⋯ menu shows one import item only while a switch is on:
   "Import from Jira/Wiki here…" with both, "Import from Jira here…" with
   only Jira, "Import from Confluence here…" with only Confluence, and none
