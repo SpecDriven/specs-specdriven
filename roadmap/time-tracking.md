@@ -25,7 +25,7 @@ The Task Plugin may be used for logging work against a SpecDriven task, which ma
 
 A developer may choose to log work against a SpecDriven Task.
 
-SpecDriven may be a
+Work logging may be available as a report for review before being published to the corporate time tracking system.
 
 ### Integration with SpecDriven Pomodoro
 
