@@ -10,7 +10,7 @@ hosted-app.feature.md
 installation.feature.md
 open-source-license.feature.md
 plugins.feature.md
-pomodoro.feature.md
+time-tracking.feature.md
 public-demo.feature.md
 roadmap.feature.md
 self-healing.feature.md
