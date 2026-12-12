@@ -12,7 +12,10 @@ The application may suggest an amount of work to log, but the developer may conf
 
 ## Broader Relevant Work Types
 - Calendaring
-- 
+- Priorities (urgent, non-urgent; important, non-important)
+- What time of day to do types of work, what are user's preference.
+
+See: Joel Spolsky's "Evidence
 ## What Tracking Categories Do We Use?
 
 ### Category Flow
