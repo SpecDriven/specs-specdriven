@@ -10,9 +10,11 @@ Both sessions and specs are relevant for time tracking.
 
 The application may suggest an amount of work to log, but the developer may confirm or adjust the time.
 
-## Task Flow
+## What Tracking Categories Do We Use?
+
+### Category Flow
 In order to know about activities for tracking, should SpecDriven originate activities, or should SpecDriven query activities by way of the Jira API or Jira MCP server?
 
 Based on a particular situation, there may be different preferred sources for what corporate tracking system categories are relevant. In some cases, the MCP server under agentic control may be preferred. In some cases, the Jira API may be relevant.
 
-## Mechanisms
+## Mechanisms for Tracking
