@@ -84,7 +84,7 @@ a language model and rephrases; the server never guesses.
 [test: the desktop app says how to run the specs server from its bundle : https://github.com/SpecDriven/specdriven-app/blob/main/tests/agentMcp.test.ts#L193 ]
 [test: a session started in a spec folder is handed the specs MCP server over that folder : https://github.com/SpecDriven/specdriven-app/blob/main/tests/agentEngine.test.ts#L1139 ]
 [test: the pane's permission card answers the provider, and a withdrawn or ended question is denied : https://github.com/SpecDriven/specdriven-app/blob/main/tests/agentEngine.test.ts#L158 ]
-[test: the specs MCP server reaches neither Effect nor the storage core : https://github.com/SpecDriven/specdriven-app/blob/main/tests/persistence/frontendBoundary.test.ts#L64 ]
+[test: the specs MCP server reaches neither Effect nor the storage core : https://github.com/SpecDriven/specdriven-app/blob/main/tests/persistence/frontendBoundary.test.ts#L63 ]
 
 ## S2: A terminal session uses the same server @v1 [proposed]
 

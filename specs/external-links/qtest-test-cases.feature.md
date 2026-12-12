@@ -164,7 +164,7 @@ qTest never sees it.
 [test: offers only the url and token fields, the token as a password, and Save : https://github.com/SpecDriven/plugins/blob/main/plugins/qtest/test/qtestDialogs.test.tsx#L83 ]
 [test: is the site itself, or any portal url of it, normalized : https://github.com/SpecDriven/specdriven-app/blob/main/tests/qtestUrl.test.ts#L63 ]
 [test: two urls are the same site by origin and context path, whatever the case : https://github.com/SpecDriven/specdriven-app/blob/main/tests/qtestUrl.test.ts#L70 ]
-[test: each kind keeps its own file, and a kind gives the same store every time : https://github.com/SpecDriven/specdriven-app/blob/main/tests/persistence/siteTokens.test.ts#L115 ]
+[test: each kind keeps its own file, and a kind gives the same store every time : https://github.com/SpecDriven/specdriven-app/blob/main/tests/persistence/siteTokens.test.ts#L118 ]
 [test: shows the saved site and what its token reaches : https://github.com/SpecDriven/plugins/blob/main/plugins/qtest/test/qtestOverlay.test.tsx#L196 ]
 
 ## S9: Create qTest test cases from a feature @v1 [proposed]

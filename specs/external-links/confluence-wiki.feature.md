@@ -50,8 +50,8 @@ who publishes from the repo.
 [test: offers the url and token fields, the token as a password : https://github.com/SpecDriven/specdriven-app/blob/main/tests/confluenceDialogs.test.tsx#L288 ]
 [test: a bare wiki url, or any page of it, normalized : https://github.com/SpecDriven/specdriven-app/blob/main/tests/confluenceUrl.test.ts#L66 ]
 [test: two urls are the same wiki by origin and context path, whatever the case : https://github.com/SpecDriven/specdriven-app/blob/main/tests/confluenceUrl.test.ts#L73 ]
-[test: each kind keeps its own file, and a kind gives the same store every time : https://github.com/SpecDriven/specdriven-app/blob/main/tests/persistence/siteTokens.test.ts#L115 ]
-[test: two tokens saved at the same moment are both kept : https://github.com/SpecDriven/specdriven-app/blob/main/tests/persistence/siteTokens.test.ts#L173 ]
+[test: each kind keeps its own file, and a kind gives the same store every time : https://github.com/SpecDriven/specdriven-app/blob/main/tests/persistence/siteTokens.test.ts#L118 ]
+[test: two tokens saved at the same moment are both kept : https://github.com/SpecDriven/specdriven-app/blob/main/tests/persistence/siteTokens.test.ts#L176 ]
 
 ## S2: Confluence is reserved for the page link @v1 [proposed]
 
@@ -74,7 +74,7 @@ who publishes from the repo.
   shows, so S3 is the same scenario in the app and in the wiki
 - and a draft, which has no number in the app, has none on the page
 
-[test: each scenario leads with its number, an anchor linking to itself, as in the app : https://github.com/SpecDriven/specdriven-app/blob/main/tests/confluenceStorage.test.ts#L163 ]
+[test: each scenario leads with its number, an anchor linking to itself, as in the app : https://github.com/SpecDriven/specdriven-app/blob/main/tests/confluenceStorage.test.ts#L182 ]
 
 ## S4: Publish a feature to Confluence @v1 [proposed]
 
@@ -180,9 +180,12 @@ who publishes from the repo.
 
 - Given: a feature being published
 - When: the page is written
-- Then: it holds the feature's description, then each scenario in scope under
-  its number and name, with its steps and links to its tests, named after
-  the test
+- Then: it holds the feature's Jira number first, before anything else —
+  "Jira:" and each of the feature's Jira tickets as a link named by its
+  number, ABC-123; no line when it has none, and a ticket in another tool is
+  not shown — then the feature's description, then each scenario in scope
+  under its number and name, with its steps and links to its tests, named
+  after the test
 - and a scenario's status and version are not shown on the page
 - and "Published scenarios only" leaves the proposed and draft ones out
 - and markdown reads as it does in the app: emphasis, lists and task items,
@@ -202,21 +205,22 @@ who publishes from the repo.
   template, edited in Settings")
 
 [test: description, then each scenario with its steps and tests, no status or version : https://github.com/SpecDriven/specdriven-app/blob/main/tests/confluenceStorage.test.ts#L142 ]
-[test: published only leaves the rest out : https://github.com/SpecDriven/specdriven-app/blob/main/tests/confluenceStorage.test.ts#L154 ]
-[test: a draft shows no status or version, and a scenario name is escaped : https://github.com/SpecDriven/specdriven-app/blob/main/tests/confluenceStorage.test.ts#L176 ]
-[test: says so when no scenario is in scope : https://github.com/SpecDriven/specdriven-app/blob/main/tests/confluenceStorage.test.ts#L184 ]
+[test: the feature's Jira number comes first, linked; other tickets and none leave no line : https://github.com/SpecDriven/specdriven-app/blob/main/tests/confluenceStorage.test.ts#L154 ]
+[test: published only leaves the rest out : https://github.com/SpecDriven/specdriven-app/blob/main/tests/confluenceStorage.test.ts#L173 ]
+[test: a draft shows no status or version, and a scenario name is escaped : https://github.com/SpecDriven/specdriven-app/blob/main/tests/confluenceStorage.test.ts#L195 ]
+[test: says so when no scenario is in scope : https://github.com/SpecDriven/specdriven-app/blob/main/tests/confluenceStorage.test.ts#L203 ]
 [test: escapes text, attributes included : https://github.com/SpecDriven/specdriven-app/blob/main/tests/confluenceStorage.test.ts#L42 ]
 [test: bold, italic, strike and code : https://github.com/SpecDriven/specdriven-app/blob/main/tests/confluenceStorage.test.ts#L47 ]
 [test: links only to safe destinations; a javascript url stays text : https://github.com/SpecDriven/specdriven-app/blob/main/tests/confluenceStorage.test.ts#L69 ]
 [test: a bare url is a link, its trailing punctuation left outside : https://github.com/SpecDriven/specdriven-app/blob/main/tests/confluenceStorage.test.ts#L76 ]
 [test: a test reference is a link named after the test : https://github.com/SpecDriven/specdriven-app/blob/main/tests/confluenceStorage.test.ts#L81 ]
 [test: an image on the web is embedded by url; one the app stores as the page's attachment : https://github.com/SpecDriven/specdriven-app/blob/main/tests/confluenceStorage.test.ts#L87 ]
-[test: names each stored image a page shows once, in order; escaped text is not one : https://github.com/SpecDriven/specdriven-app/blob/main/tests/confluenceStorage.test.ts#L303 ]
+[test: names each stored image a page shows once, in order; escaped text is not one : https://github.com/SpecDriven/specdriven-app/blob/main/tests/confluenceStorage.test.ts#L322 ]
 [test: the images a page shows are uploaded as its attachments, once : https://github.com/SpecDriven/specdriven-app/blob/main/tests/confluencePublish.test.ts#L655 ]
 [test: a page whose images cannot be attached is still published, with a warning : https://github.com/SpecDriven/specdriven-app/blob/main/tests/confluencePublish.test.ts#L723 ]
 [test: several images go up in one upload : https://github.com/SpecDriven/specdriven-app/blob/main/tests/confluencePublish.test.ts#L678 ]
 [test: an image edited in place since it was stored is attached again under the name its bytes earn : https://github.com/SpecDriven/specdriven-app/blob/main/tests/confluencePublish.test.ts#L694 ]
-[test: renames the attachments it is told to, every use of each, and leaves the rest : https://github.com/SpecDriven/specdriven-app/blob/main/tests/confluenceStorage.test.ts#L312 ]
+[test: renames the attachments it is told to, every use of each, and leaves the rest : https://github.com/SpecDriven/specdriven-app/blob/main/tests/confluenceStorage.test.ts#L331 ]
 [test: a stored name while the bytes are the ones it was given for; its stem with their hash once they differ : https://github.com/SpecDriven/specdriven-app/blob/main/tests/images.test.ts#L63 ]
 [test: paragraphs keep their soft breaks : https://github.com/SpecDriven/specdriven-app/blob/main/tests/confluenceStorage.test.ts#L99 ]
 [test: headings are shifted under the heading they sit in, at most h6 : https://github.com/SpecDriven/specdriven-app/blob/main/tests/confluenceStorage.test.ts#L103 ]
@@ -438,7 +442,7 @@ who publishes from the repo.
 [test: switched off refuses both routes, even with a saved token : https://github.com/SpecDriven/specdriven-app/blob/main/tests/confluencePublish.test.ts#L760 ]
 [test: Confluence switched off in Settings hands out none, even with a saved token : https://github.com/SpecDriven/specdriven-app/blob/main/tests/agentMcp.test.ts#L83 ]
 [test: Confluence absent from Settings (the default) hands out none, even with a saved token : https://github.com/SpecDriven/specdriven-app/blob/main/tests/agentMcp.test.ts#L89 ]
-[test: each is off until switched on, and off is stored as an absent key : https://github.com/SpecDriven/specdriven-app/blob/main/tests/jiraImport.test.ts#L400 ]
+[test: Confluence is off until switched on, and off is stored as an absent key : https://github.com/SpecDriven/specdriven-app/blob/main/tests/jiraImport.test.ts#L389 ]
 
 ## S18: Publish a feature to a file @v1 [proposed]
 
@@ -567,7 +571,7 @@ who publishes from the repo.
   repeats for each item of a list or shows once when a value is not empty,
   and `{{^name}} … {{/name}}` shows when it is empty; a name is looked up
   innermost first — a scenario's, then its group's, then the page's
-- and the page offers `feature`, `description`, `scenarios`,
+- and the page offers `jira`, `feature`, `description`, `scenarios`,
   `noScenarios` and `groups`; a group offers `polarity`,
   `polarityColour` and its own `scenarios`; a scenario offers `number`,
   `name`, `body`, `status`, `version`, `hasTests` and `tests`,
@@ -599,9 +603,9 @@ who publishes from the repo.
 - and in a data repo the user cannot write the template is shown without
   "Save template" or "Reset to default"
 
-[test: the page follows the template, which may show a status and leave the tests out : https://github.com/SpecDriven/specdriven-app/blob/main/tests/confluenceStorage.test.ts#L238 ]
-[test: the scenarios come grouped by polarity only where the template asks for the groups : https://github.com/SpecDriven/specdriven-app/blob/main/tests/confluenceStorage.test.ts#L272 ]
-[test: whatever the template, what comes from the feature is escaped, in text and in an attribute : https://github.com/SpecDriven/specdriven-app/blob/main/tests/confluenceStorage.test.ts#L288 ]
+[test: the page follows the template, which may show a status and leave the tests out : https://github.com/SpecDriven/specdriven-app/blob/main/tests/confluenceStorage.test.ts#L257 ]
+[test: the scenarios come grouped by polarity only where the template asks for the groups : https://github.com/SpecDriven/specdriven-app/blob/main/tests/confluenceStorage.test.ts#L291 ]
+[test: whatever the template, what comes from the feature is escaped, in text and in an attribute : https://github.com/SpecDriven/specdriven-app/blob/main/tests/confluenceStorage.test.ts#L307 ]
 [test: a value is filled in as given, and one the view has nothing for is left out : https://github.com/SpecDriven/specdriven-app/blob/main/tests/confluenceTemplate.test.ts#L18 ]
 [test: a section repeats for each item of a list, and looks a name up innermost first : https://github.com/SpecDriven/specdriven-app/blob/main/tests/confluenceTemplate.test.ts#L23 ]
 [test: a section on a value shows once when it is not empty, and an inverted one when it is : https://github.com/SpecDriven/specdriven-app/blob/main/tests/confluenceTemplate.test.ts#L34 ]
@@ -641,7 +645,7 @@ who publishes from the repo.
 [test: a folder the user cannot write shows the template without Save or Reset : https://github.com/SpecDriven/specdriven-app/blob/main/tests/confluenceDialogs.test.tsx#L349 ]
 [test: every placeholder is listed with what it holds and where it goes : https://github.com/SpecDriven/specdriven-app/blob/main/tests/confluenceDialogs.test.tsx#L356 ]
 [test: Save has something to save only for a changed template with no problem, and Reset only away from the built-in : https://github.com/SpecDriven/specdriven-app/blob/main/tests/confluenceDialogs.test.tsx#L364 ]
-[test: a page offers its template every placeholder Settings lists, each where it says, and no other : https://github.com/SpecDriven/specdriven-app/blob/main/tests/confluenceStorage.test.ts#L256 ]
+[test: a page offers its template every placeholder Settings lists, each where it says, and no other : https://github.com/SpecDriven/specdriven-app/blob/main/tests/confluenceStorage.test.ts#L275 ]
 [test: the row reads the data folder's template, with what is wrong with it when something is : https://github.com/SpecDriven/specdriven-app/blob/main/tests/confluenceTemplateSetting.test.tsx#L29 ]
 [test: there is no template to show with no data folder open, Confluence off, or no server : https://github.com/SpecDriven/specdriven-app/blob/main/tests/confluenceTemplateSetting.test.tsx#L42 ]
 [test: saving sends what was typed and answers the template the folder now publishes with : https://github.com/SpecDriven/specdriven-app/blob/main/tests/confluenceTemplateSetting.test.tsx#L55 ]

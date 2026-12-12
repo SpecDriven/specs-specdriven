@@ -24,10 +24,10 @@ Nothing is written to Jira.
 - and a blank token, or a url that is not a site, is refused before Jira is asked
 - and the form says where to make a token: in Jira, under the profile → Personal Access Tokens
 
-[test: a token Jira accepts is kept, owner-only, and listed without the token : https://github.com/SpecDriven/specdriven-app/blob/main/tests/jiraImport.test.ts#L188 ]
-[test: a token Jira refuses, or that names nobody, is not kept : https://github.com/SpecDriven/specdriven-app/blob/main/tests/jiraImport.test.ts#L201 ]
-[test: a blank token or a url that is no site is refused before Jira is asked : https://github.com/SpecDriven/specdriven-app/blob/main/tests/jiraImport.test.ts#L211 ]
-[test: offers the url and token fields, the token as a password : https://github.com/SpecDriven/specdriven-app/blob/main/tests/jiraWikiDialog.test.tsx#L272 ]
+[test: a token Jira accepts is kept, owner-only, and listed without the token : https://github.com/SpecDriven/specdriven-app/blob/main/tests/jiraPlugin.test.ts#L155 ]
+[test: a token Jira refuses, or that names nobody, is not kept : https://github.com/SpecDriven/specdriven-app/blob/main/tests/jiraPlugin.test.ts#L168 ]
+[test: a blank token or a url that is no site is refused before Jira is asked : https://github.com/SpecDriven/specdriven-app/blob/main/tests/jiraPlugin.test.ts#L178 ]
+[test: offers the url and token fields, the token as a password, and says where to make a token : https://github.com/SpecDriven/specdriven-app/blob/main/tests/jiraPluginSettings.test.tsx#L72 ]
 
 ## S2: A site can be named by any of its issue urls @v1 [proposed]
 
@@ -39,6 +39,7 @@ Nothing is written to Jira.
 
 [test: a bare site url, or any issue url of it, normalized : https://github.com/SpecDriven/specdriven-app/blob/main/tests/jiraUrl.test.ts#L47 ]
 [test: two urls are the same site by origin and context path, whatever the case : https://github.com/SpecDriven/specdriven-app/blob/main/tests/jiraUrl.test.ts#L54 ]
+[test: a site named by one of its issue urls is kept as the site : https://github.com/SpecDriven/specdriven-app/blob/main/tests/jiraPlugin.test.ts#L184 ]
 
 ## S3: Saved sites are listed, never their tokens @v1 [proposed]
 
@@ -49,11 +50,12 @@ Nothing is written to Jira.
 - and Remove forgets that site's token and leaves the others
 - and saving a token for a site already in the list replaces the one it had
 
-[test: lists each site with who its token signs in as, never the token, each with Remove : https://github.com/SpecDriven/specdriven-app/blob/main/tests/jiraWikiDialog.test.tsx#L263 ]
-[test: a saved token replaces the site's last one, and can be removed : https://github.com/SpecDriven/specdriven-app/blob/main/tests/jiraImport.test.ts#L217 ]
-[test: the list of sites names who each token signs in as and never carries a token : https://github.com/SpecDriven/specdriven-app/blob/main/tests/siteTokens.test.ts#L42 ]
-[test: a second token for a site replaces the first and leaves the other sites alone : https://github.com/SpecDriven/specdriven-app/blob/main/tests/persistence/siteTokens.test.ts#L85 ]
-[test: forgetting a site keeps the rest, and forgetting the last one removes the file : https://github.com/SpecDriven/specdriven-app/blob/main/tests/persistence/siteTokens.test.ts#L99 ]
+[test: the section holds the token form and says what a token is for : https://github.com/SpecDriven/specdriven-app/blob/main/tests/jiraPluginSettings.test.tsx#L56 ]
+[test: lists each site with who its token signs in as, never the token, each with Remove : https://github.com/SpecDriven/specdriven-app/blob/main/tests/jiraPluginSettings.test.tsx#L63 ]
+[test: a saved token replaces the site's last one, and can be removed : https://github.com/SpecDriven/specdriven-app/blob/main/tests/jiraPlugin.test.ts#L190 ]
+[test: the list of sites names who each token signs in as and never carries a token : https://github.com/SpecDriven/specdriven-app/blob/main/tests/siteTokens.test.ts#L45 ]
+[test: a second token for a site replaces the first and leaves the other sites alone : https://github.com/SpecDriven/specdriven-app/blob/main/tests/persistence/siteTokens.test.ts#L88 ]
+[test: forgetting a site keeps the rest, and forgetting the last one removes the file : https://github.com/SpecDriven/specdriven-app/blob/main/tests/persistence/siteTokens.test.ts#L102 ]
 
 ## S4: Tokens stay on this device @v1 [proposed]
 
@@ -63,10 +65,10 @@ Nothing is written to Jira.
 - and it is never written to settings.yaml or the data repo
 - and tokens for two sites saved at the same moment are both kept
 
-[test: a token lands in the kind's owner-only file under the app home and is found by its site : https://github.com/SpecDriven/specdriven-app/blob/main/tests/persistence/siteTokens.test.ts#L69 ]
-[test: two tokens saved at the same moment are both kept : https://github.com/SpecDriven/specdriven-app/blob/main/tests/persistence/siteTokens.test.ts#L173 ]
-[test: a read that started before a save does not bring the old list back : https://github.com/SpecDriven/specdriven-app/blob/main/tests/persistence/siteTokens.test.ts#L188 ]
-[test: tokens for several sites saved at once are all kept : https://github.com/SpecDriven/specdriven-app/blob/main/tests/siteTokens.test.ts#L58 ]
+[test: a token lands in the kind's owner-only file under the app home and is found by its site : https://github.com/SpecDriven/specdriven-app/blob/main/tests/persistence/siteTokens.test.ts#L72 ]
+[test: two tokens saved at the same moment are both kept : https://github.com/SpecDriven/specdriven-app/blob/main/tests/persistence/siteTokens.test.ts#L176 ]
+[test: a read that started before a save does not bring the old list back : https://github.com/SpecDriven/specdriven-app/blob/main/tests/persistence/siteTokens.test.ts#L191 ]
+[test: tokens for several sites saved at once are all kept : https://github.com/SpecDriven/specdriven-app/blob/main/tests/siteTokens.test.ts#L61 ]
 
 ## S5: Jira is on while the plugin is on @v1 [proposed]
 
@@ -77,13 +79,25 @@ Nothing is written to Jira.
 - and a device that had Jira switched on before the move has the plugin on after it, without being asked
 - and the tokens a site already has are kept while the plugin is off
 
+[test: its routes and its reader are there while it is on, and gone while it is off : https://github.com/SpecDriven/specdriven-app/blob/main/tests/jiraPlugin.test.ts#L300 ]
+[test: the tokens a site has are kept while it is off : https://github.com/SpecDriven/specdriven-app/blob/main/tests/jiraPlugin.test.ts#L315 ]
+[test: the switch Settings → Jira had is the plugin's, on or off, and never a key in the settings file : https://github.com/SpecDriven/specdriven-app/blob/main/tests/jiraPlugin.test.ts#L323 ]
+[test: a settings file from before the plugin, with Jira on, has the plugin on : https://github.com/SpecDriven/specdriven-app/blob/main/tests/jiraPlugin.test.ts#L346 ]
+[test: the browser half the app loads is the plugin's, under the manifest's id : https://github.com/SpecDriven/specdriven-app/blob/main/tests/jiraPluginSettings.test.tsx#L28 ]
+[test: there while the plugin is on, after qTest and before Confluence, and gone with it : https://github.com/SpecDriven/specdriven-app/blob/main/tests/jiraPluginSettings.test.tsx#L35 ]
+
 ## S6: The plugin reads issues for the app's import @v1 [proposed]
 
 - Given: the plugin is on and a site has a token
 - When: Import from Jira/Wiki is given an issue's url on that site
 - Then: the app asks the plugin for the issue, and the plugin reads it with that site's token
 - and the plugin answers with the issue's key, url and text: its description, its other text fields by name, its sub-tasks and comments
-- and with the plugin off the import takes Confluence pages only, and says a Jira url is not one it can read
+- and with the plugin off the import takes Confluence pages only, and answers a Jira url with "Jira is off; turn on the Jira plugin in Settings → Plugins."
+
+[test: an issue with only a summary is one line, and each part it has is named in turn : https://github.com/SpecDriven/specdriven-app/blob/main/tests/jiraPlugin.test.ts#L214 ]
+[test: names the sites with a token, and reads an issue as markdown : https://github.com/SpecDriven/specdriven-app/blob/main/tests/jiraPlugin.test.ts#L239 ]
+[test: a site without a token, and an issue Jira does not have, say so with the status to answer : https://github.com/SpecDriven/specdriven-app/blob/main/tests/jiraPlugin.test.ts#L259 ]
+[test: an import reads its Jira issues through the plugin : https://github.com/SpecDriven/specdriven-app/blob/main/tests/jiraPlugin.test.ts#L270 ]
 
 ## S7: The plugin pauses between its calls to Jira @v1 [proposed]
 
@@ -108,8 +122,14 @@ Nothing is written to Jira.
 - When: the app is updated and the plugin is on
 - Then: Settings → Jira lists the same sites, and the import reads their issues without a new token
 
+[test: a token saved while Jira was built in is still listed : https://github.com/SpecDriven/specdriven-app/blob/main/tests/jiraPlugin.test.ts#L199 ]
+
 ## S10: Not in the demo or the hosted app @v1 [proposed]
 
 - Given: the demo, or the hosted app
 - When: the user opens Settings or a folder's ⋯ menu
 - Then: there is no Jira section and no Jira import, and the plugin's routes refuse
+
+[test: the hosted app refuses the token routes and reads no Jira : https://github.com/SpecDriven/specdriven-app/blob/main/tests/jiraPlugin.test.ts#L357 ]
+[test: the demo reads no Jira : https://github.com/SpecDriven/specdriven-app/blob/main/tests/jiraPlugin.test.ts#L368 ]
+[test: not in the demo or the hosted app : https://github.com/SpecDriven/specdriven-app/blob/main/tests/jiraPluginSettings.test.tsx#L45 ]
