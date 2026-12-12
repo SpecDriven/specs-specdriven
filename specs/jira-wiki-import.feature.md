@@ -12,19 +12,15 @@ scenarios into a new `.feature.md` in the chosen folder and opens it. When
 the sources describe more than fifteen scenarios the dialog says so and asks
 before fetching the rest.
 
-Jira and Confluence are each switched on in Settings, off until then. With
+Jira and Confluence are each switched on in Settings, off until then: Jira by turning on the Jira plugin under Settings → Plugins (jira-integration/jira-plugin.feature.md "Jira is on while the plugin is on"), Confluence by its switch under Settings → Confluence. With
 both on the importer reads either kind in one dialog; with only one on it
 reads only that kind, and the ⋯ menu item names it ("Import from Jira
 here…" / "Import from Confluence here…"); with neither on there is no import
 item at all.
 
-Jira is Server / Data Center (REST API 2), reached with a personal access
-token kept per site on this device like the Confluence token
-(external-links/confluence-wiki.feature.md) — never in settings.yaml or the
-data repo. Nothing is written to Jira or Confluence.
+Jira issues are read by the Jira plugin (jira-integration/jira-plugin.feature.md), which also keeps the Jira tokens. Jira is Server / Data Center (REST API 2), reached with a personal access token kept per site on this device like the Confluence token (external-links/confluence-wiki.feature.md) — never in settings.yaml or the data repo. Nothing is written to Jira or Confluence.
 
-Not in this version: Jira Cloud (an API token with the user's email, and
-descriptions in Atlassian Document Format), linking the feature or its
+Not in this version: Jira Cloud (it signs in with the user's email and an API token; planned for the Jira plugin), linking the feature or its
 scenarios back to the issues as ticket links, and importing the same sources
 again into the feature they made.
 
