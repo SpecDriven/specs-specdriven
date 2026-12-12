@@ -21,7 +21,7 @@ Based on a particular situation, there may be different preferred sources for wh
 
 ### Integration with SpecDriven Pomodoro
 
-A session or a 
+A session of agentic development or a pomodoro interval may conclude with a summary capture of "x time on y activity" matching how the session or pom
 
 ### Periodic Prompting
 
