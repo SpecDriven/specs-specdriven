@@ -35,3 +35,6 @@ ActivityWatch doesn't capture the screen. It logs window titles, URLs, and idle 
 - **On a Mac and want something that works out of the box:** Dayflow with Qwen3-VL through Ollama or LM Studio.
 - **Want to customize or script it:** Chronometry on Mac. On any OS, screenpipe's API plus your own categorizer works too, if the license fits how you'll use it.
 - **On Windows or Linux:** screenpipe, Windrecorder or OpenRecall plus your own LLM step. ActivityWatch + LLM is the most battery-friendly option on any OS.
+
+## For Experimentation
+- Dayflow looks like a g
