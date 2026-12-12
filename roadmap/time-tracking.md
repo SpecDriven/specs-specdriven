@@ -17,4 +17,8 @@ In order to know about activities for tracking, should SpecDriven originate acti
 
 Based on a particular situation, there may be different preferred sources for what corporate tracking system categories are relevant. In some cases, the MCP server under agentic control may be preferred. In some cases, the Jira API may be relevant.
 
-## Mechanisms for Tracking
+## Mechanisms for Tracking Within SpecDriven
+
+### Integration with SpecDriven Pomodoro
+
+### Prompting
