@@ -29,7 +29,7 @@ The developer might be prompted to confirm "x time on y activity".
 
 ### Periodic Screencaps with Reminder
 
-Similarly to Microsoft Recall, Time by Ping, or Laurel.ai, capturing workstation activity may help the developer reflect on what they have worked on during a day. The capture might end up being a literal screen shot for review by the developer, or might be a summary of what the screencap sees or what it sees changing.
+Similarly to Microsoft Recall, Time by Ping, or Laurel.ai, capturing workstation activity may help the developer reflect on what they have worked on during a day. The capture might end up being a literal screen shot for review by the developer, a blurred sample at low resolution, or might be a verbal or symbolic of what the screencap sees or what it sees changing.
 
 ## References
 
