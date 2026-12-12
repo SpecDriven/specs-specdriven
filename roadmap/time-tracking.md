@@ -19,6 +19,10 @@ Based on a particular situation, there may be different preferred sources for wh
 
 ## Mechanisms for Tracking Within SpecDriven
 
+### SpecDriven Task Plugin
+
+The Task Plugin may be used for logging work against a SpecDriven task, which may be rolled up 
+
 ### Integration with SpecDriven Pomodoro
 
 A session of agentic development or a pomodoro interval may conclude with a summary capture of "x time on y activity" matching how the session or pomodoro interval was started.
