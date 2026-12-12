@@ -4,4 +4,4 @@
 
 **Updated by:** David Vydra
 
-Jira will be hosted as a plugin in
+Jira integration will be hosted as a plugin in https://github.com/SpecDriven/plugins
