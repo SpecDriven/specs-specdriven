@@ -10,6 +10,9 @@ Both sessions and specs are relevant for time tracking.
 
 The application may suggest an amount of work to log, but the developer may confirm or adjust the time.
 
+## Broader Relevant Work Types
+- Calendaring
+- 
 ## What Tracking Categories Do We Use?
 
 ### Category Flow
