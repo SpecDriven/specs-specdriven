@@ -21,4 +21,6 @@ Based on a particular situation, there may be different preferred sources for wh
 
 ### Integration with SpecDriven Pomodoro
 
-### Prompting
+### Periodic Prompting
+
+### Periodic Screencaps with Reminder
