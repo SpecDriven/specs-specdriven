@@ -4,6 +4,7 @@
 
 **Updated by:** David Vydra
 
+Help developer organize their day and be able to report on time spent.
 Not all code should be written by AI agents.
 
 The Pomodoro technique times the work of the person at the keyboard. It is a
