@@ -46,8 +46,9 @@ The only thing the plugin writes to Jira is a worklog: one added, or one of the 
 - and the worklog goes on the issue it was typed on, never on a sub-task of it
 - and what the server refuses is said under the form, with what it answered, and nothing is shown as logged
 
-[test: a time, a day and a comment become a worklog on that issue, and the issue is read again : https://github.com/SpecDriven/plugins/blob/main/plugins/jira/test/jiraPane.test.ts#L144 ]
 [test: Hours are logged from an issue's form: a time, a day — today — and a comment, and a button naming the issue : https://github.com/SpecDriven/plugins/blob/main/plugins/jira/test/jiraPaneUi.test.tsx#L149 ]
+
+[test: a time, a day and a comment become a worklog on that issue, and the issue is read again : https://github.com/SpecDriven/plugins/blob/main/plugins/jira/test/jiraPane.test.ts#L144 ]
 [test: a day with no time starts at nine on this device, written as Jira takes it and read back as that day : https://github.com/SpecDriven/plugins/blob/main/plugins/jira/test/jiraHours.test.ts#L67 ]
 
 ## S4: Time is typed as hours and minutes @v1 [proposed]
@@ -67,12 +68,13 @@ The only thing the plugin writes to Jira is a worklog: one added, or one of the 
 | 2      | 2 hours            |
 | 45m    | 45 minutes         |
 
+[test: Time is typed as hours and minutes: days, weeks and nothing are refused, and Jira is not written to : https://github.com/SpecDriven/plugins/blob/main/plugins/jira/test/jiraPane.test.ts#L157 ]
+[test: Time is typed as hours and minutes: the form says what is wrong before the plugin is asked : https://github.com/SpecDriven/plugins/blob/main/plugins/jira/test/jiraPaneUi.test.tsx#L162 ]
+
 [test: hours, minutes, both, a decimal, and a bare number as hours : https://github.com/SpecDriven/plugins/blob/main/plugins/jira/test/jiraHours.test.ts#L34 ]
 [test: days and weeks are refused — each Jira sets their length — and so is nothing, zero and more than a day : https://github.com/SpecDriven/plugins/blob/main/plugins/jira/test/jiraHours.test.ts#L44 ]
 [test: a time is said as Jira says one : https://github.com/SpecDriven/plugins/blob/main/plugins/jira/test/jiraHours.test.ts#L49 ]
 [test: a day is yyyy-mm-dd, today or yesterday; a day that is none is refused : https://github.com/SpecDriven/plugins/blob/main/plugins/jira/test/jiraHours.test.ts#L57 ]
-[test: Time is typed as hours and minutes: days, weeks and nothing are refused, and Jira is not written to : https://github.com/SpecDriven/plugins/blob/main/plugins/jira/test/jiraPane.test.ts#L157 ]
-[test: Time is typed as hours and minutes: the form says what is wrong before the plugin is asked : https://github.com/SpecDriven/plugins/blob/main/plugins/jira/test/jiraPaneUi.test.tsx#L162 ]
 
 ## S5: Only my own worklogs are edited or deleted @v1 [proposed]
 
@@ -82,9 +84,10 @@ The only thing the plugin writes to Jira is a worklog: one added, or one of the 
 - and Edit changes its time, day or comment, and Delete asks once before removing it
 - and the plugin refuses to change or delete another person's worklog before Jira is asked to write
 
+[test: Only my own worklogs are edited or deleted: another person's carries neither button : https://github.com/SpecDriven/plugins/blob/main/plugins/jira/test/jiraPaneUi.test.tsx#L138 ]
+
 [test: my worklog is changed, and deleted : https://github.com/SpecDriven/plugins/blob/main/plugins/jira/test/jiraPane.test.ts#L169 ]
 [test: another person's worklog is refused by the plugin, and Jira is never asked to write : https://github.com/SpecDriven/plugins/blob/main/plugins/jira/test/jiraPane.test.ts#L180 ]
-[test: Only my own worklogs are edited or deleted: another person's carries neither button : https://github.com/SpecDriven/plugins/blob/main/plugins/jira/test/jiraPaneUi.test.tsx#L138 ]
 [test: a worklog is mine when its author is who the server says is signed in : https://github.com/SpecDriven/plugins/blob/main/plugins/jira/test/jiraHours.test.ts#L166 ]
 
 ## S6: Hours through a site's MCP server @v1 [proposed]
@@ -97,13 +100,14 @@ The only thing the plugin writes to Jira is a worklog: one added, or one of the 
 - and with no tool that says who is signed in, no worklog is offered for editing or deleting
 - and a number the server's answer does not carry is shown as not given, never as zero
 
+[test: what the pane can do follows the tools: edit and delete need the worklog list and who is signed in : https://github.com/SpecDriven/plugins/blob/main/plugins/jira/test/jiraHours.test.ts#L106 ]
+[test: a worklog is handed over as the tool takes it: the time as text or as seconds, the day as its start : https://github.com/SpecDriven/plugins/blob/main/plugins/jira/test/jiraHours.test.ts#L122 ]
+[test: hours are read where Jira or the server keeps them: seconds, or a time as text : https://github.com/SpecDriven/plugins/blob/main/plugins/jira/test/jiraHours.test.ts#L138 ]
+
 [test: a server with no tool for an action leaves that action unavailable, and the pane says so : https://github.com/SpecDriven/plugins/blob/main/plugins/jira/test/jiraPane.test.ts#L191 ]
 [test: without a tool that says who is signed in, a worklog is logged but none is edited or deleted : https://github.com/SpecDriven/plugins/blob/main/plugins/jira/test/jiraPane.test.ts#L204 ]
 [test: each action's tool is found by its name, whatever the product's prefix : https://github.com/SpecDriven/plugins/blob/main/plugins/jira/test/jiraHours.test.ts#L78 ]
-[test: what the pane can do follows the tools: edit and delete need the worklog list and who is signed in : https://github.com/SpecDriven/plugins/blob/main/plugins/jira/test/jiraHours.test.ts#L106 ]
 [test: a search is asked with the query, the fields the hours are in and a limit, under the names the tool's schema gives : https://github.com/SpecDriven/plugins/blob/main/plugins/jira/test/jiraHours.test.ts#L115 ]
-[test: a worklog is handed over as the tool takes it: the time as text or as seconds, the day as its start : https://github.com/SpecDriven/plugins/blob/main/plugins/jira/test/jiraHours.test.ts#L122 ]
-[test: hours are read where Jira or the server keeps them: seconds, or a time as text : https://github.com/SpecDriven/plugins/blob/main/plugins/jira/test/jiraHours.test.ts#L138 ]
 
 ## S7: The tools for hours can be chosen @v1 [proposed]
 
@@ -114,6 +118,7 @@ The only thing the plugin writes to Jira is a worklog: one added, or one of the 
 
 [test: The tools for hours can be chosen: a tool named otherwise works once it is picked in Settings : https://github.com/SpecDriven/plugins/blob/main/plugins/jira/test/jiraPane.test.ts#L213 ]
 [test: The tools for hours can be chosen: a chosen tool is used, and one the server no longer has is none : https://github.com/SpecDriven/plugins/blob/main/plugins/jira/test/jiraHours.test.ts#L99 ]
+
 [test: Settings lists each action with the tool found by its name, the one chosen, or that none was found : https://github.com/SpecDriven/plugins/blob/main/plugins/jira/test/jiraPaneUi.test.tsx#L335 ]
 [test: a choice is sent with its action; the tool that reads an issue is sent without one : https://github.com/SpecDriven/plugins/blob/main/plugins/jira/test/jiraPaneUi.test.tsx#L346 ]
 
@@ -150,8 +155,9 @@ The only thing the plugin writes to Jira is a worklog: one added, or one of the 
 - and the saved model is listed as not on this device, and the chat field says where a message goes while it is picked
 - and what signs in to an MCP server is never sent to a model
 
-[test: A model outside this device is said to be one : https://github.com/SpecDriven/plugins/blob/main/plugins/jira/test/jiraPane.test.ts#L320 ]
 [test: A model outside this device is said to be one: only this machine's own addresses are on it : https://github.com/SpecDriven/plugins/blob/main/plugins/jira/test/jiraPaneUi.test.tsx#L318 ]
+
+[test: A model outside this device is said to be one : https://github.com/SpecDriven/plugins/blob/main/plugins/jira/test/jiraPane.test.ts#L320 ]
 [test: with models it offers them, the picked one chosen, and Stop while it answers : https://github.com/SpecDriven/plugins/blob/main/plugins/jira/test/jiraPaneUi.test.tsx#L217 ]
 
 ## S11: The chat shows views, never writes @v1 [proposed]
