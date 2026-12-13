@@ -661,14 +661,13 @@ the next start: commits that were not pushed go up with its first sync.
 
 ## S19: A spec folder that cannot be pushed to opens read only @v1 [proposed]
 
-- Given: a spec folder whose git repository has no remote, or whose remote
-  does not let this account push — write access not granted, or no
-  sign-in
+- Given: a spec folder whose remote does not let this account push —
+  write access not granted, or no sign-in
 - When: the folder is opened
 - Then: the app asks the remote with a dry-run push, which sends nothing
 - and a dialog says the folder is read only, why — in the remote's own
-  words, without the ssh host key drawing — and what to do: add a remote,
-  ask for write access or sign in, then Check again
+  words, without the ssh host key drawing — and what to do: ask for write
+  access or sign in, then Check again
 - and a "Read only" line under the folder name opens the dialog again
 - and the specs lock as on the public specs site: no create, edit, move or
   delete, scenarios and the README shown as pages, the plugin tabs' pages
@@ -677,37 +676,44 @@ the next start: commits that were not pushed go up with its first sync.
 - and the failing push is not also shown as a toast or a struck-through
   Sync icon
 - and a remote that does not answer — offline, too slow — leaves the
-  folder editable; a folder that is not a git repository of its own stays
-  editable too
-- and Check again, or a later sync, unlocks the folder once a remote is
-  added or write access granted
+  folder editable; a folder that is not a git repository of its own, or
+  whose repository has no remote, stays editable too, kept on this
+  computer only
+- and Check again, or a later sync, unlocks the folder once write access
+  is granted
+- and a remote added later to a folder kept on this computer only — `git
+  remote add origin <url>` — gets everything saved meanwhile on the next
+  sync, and the branch tracks it from then on
 
 Issue #467: a spec repo without write access used to open as if it could be
 edited; every edit was saved on this computer only, and the push's error —
 ssh host key art included — came up as a toast.
 
-[test: a git repository with no remote opens read only : https://github.com/SpecDriven/specdriven-app/blob/main/tests/repoReadOnly.test.ts#L105 ]
-[test: a remote that takes pushes leaves the folder editable and is sent nothing : https://github.com/SpecDriven/specdriven-app/blob/main/tests/repoReadOnly.test.ts#L123 ]
-[test: a folder that is no git repository of its own stays editable : https://github.com/SpecDriven/specdriven-app/blob/main/tests/repoReadOnly.test.ts#L134 ]
-[test: a remote that does not answer leaves the folder editable : https://github.com/SpecDriven/specdriven-app/blob/main/tests/repoReadOnly.test.ts#L141 ]
-[test: a remote that refuses this account's pushes opens the folder read only, in the remote's words : https://github.com/SpecDriven/specdriven-app/blob/main/tests/repoReadOnly.test.ts#L162 ]
-[test: GitHub's refusals over ssh and https are a no, in git's words : https://github.com/SpecDriven/specdriven-app/blob/main/tests/repoReadOnly.test.ts#L216 ]
-[test: a credential problem is a no with the sign-in hint : https://github.com/SpecDriven/specdriven-app/blob/main/tests/repoReadOnly.test.ts#L228 ]
-[test: a network that is down says nothing about access : https://github.com/SpecDriven/specdriven-app/blob/main/tests/repoReadOnly.test.ts#L234 ]
-[test: ssh's host key art is taken out of what git said and nothing else is : https://github.com/SpecDriven/specdriven-app/blob/main/tests/repoReadOnly.test.ts#L243 ]
-[test: 200 takes pushes, asked at the receive-pack refs : https://github.com/SpecDriven/specdriven-app/blob/main/tests/repoReadOnly.test.ts#L267 ]
-[test: 401 is a no with the sign-in hint, 403 a no in the host's words : https://github.com/SpecDriven/specdriven-app/blob/main/tests/repoReadOnly.test.ts#L277 ]
-[test: a host that cannot be reached, or a credential in the url, says nothing : https://github.com/SpecDriven/specdriven-app/blob/main/tests/repoReadOnly.test.ts#L293 ]
+Issue #505: a spec folder with no remote is kept on this computer only, and
+stays editable; it used to open read only.
+
+[test: a git repository with no remote stays editable, kept on this computer only : https://github.com/SpecDriven/specdriven-app/blob/main/tests/repoReadOnly.test.ts#L107 ]
+[test: a remote added later gets what was saved while the folder was local, and is tracked from then on : https://github.com/SpecDriven/specdriven-app/blob/main/tests/repoReadOnly.test.ts#L119 ]
+[test: a remote that takes pushes leaves the folder editable and is sent nothing : https://github.com/SpecDriven/specdriven-app/blob/main/tests/repoReadOnly.test.ts#L151 ]
+[test: a folder that is no git repository of its own stays editable : https://github.com/SpecDriven/specdriven-app/blob/main/tests/repoReadOnly.test.ts#L162 ]
+[test: a remote that does not answer leaves the folder editable : https://github.com/SpecDriven/specdriven-app/blob/main/tests/repoReadOnly.test.ts#L169 ]
+[test: a remote that refuses this account's pushes opens the folder read only, in the remote's words : https://github.com/SpecDriven/specdriven-app/blob/main/tests/repoReadOnly.test.ts#L190 ]
+[test: GitHub's refusals over ssh and https are a no, in git's words : https://github.com/SpecDriven/specdriven-app/blob/main/tests/repoReadOnly.test.ts#L244 ]
+[test: a credential problem is a no with the sign-in hint : https://github.com/SpecDriven/specdriven-app/blob/main/tests/repoReadOnly.test.ts#L256 ]
+[test: a network that is down says nothing about access : https://github.com/SpecDriven/specdriven-app/blob/main/tests/repoReadOnly.test.ts#L262 ]
+[test: ssh's host key art is taken out of what git said and nothing else is : https://github.com/SpecDriven/specdriven-app/blob/main/tests/repoReadOnly.test.ts#L271 ]
+[test: 200 takes pushes, asked at the receive-pack refs : https://github.com/SpecDriven/specdriven-app/blob/main/tests/repoReadOnly.test.ts#L295 ]
+[test: 401 is a no with the sign-in hint, 403 a no in the host's words : https://github.com/SpecDriven/specdriven-app/blob/main/tests/repoReadOnly.test.ts#L305 ]
+[test: a host that cannot be reached, or a credential in the url, says nothing : https://github.com/SpecDriven/specdriven-app/blob/main/tests/repoReadOnly.test.ts#L321 ]
 [test: a folder this account cannot push to opens read only with a dialog, and Check again unlocks it once access is granted : https://github.com/SpecDriven/specdriven-app/blob/main/tests/repoReadOnlyPage.test.tsx#L142 ]
 [test: the listing carries why the folder is read only, and null when it is not : https://github.com/SpecDriven/specdriven-app/blob/main/tests/repoReadOnlyPage.test.tsx#L214 ]
-[test: an answer stands until Check again asks the remote afresh : https://github.com/SpecDriven/specdriven-app/blob/main/tests/repoReadOnly.test.ts#L191 ]
-[test: a credential written into the remote url never reaches the page : https://github.com/SpecDriven/specdriven-app/blob/main/tests/repoReadOnly.test.ts#L202 ]
-[test: a folder with no remote is told to add one and check again, with no way into Settings : https://github.com/SpecDriven/specdriven-app/blob/main/tests/readOnlyRepoDialog.test.tsx#L93 ]
-[test: a refused push names the remote as people read it and shows what it said : https://github.com/SpecDriven/specdriven-app/blob/main/tests/readOnlyRepoDialog.test.tsx#L105 ]
-[test: Check again says when the folder is still read only, and closes once it unlocks : https://github.com/SpecDriven/specdriven-app/blob/main/tests/readOnlyRepoDialog.test.tsx#L125 ]
-[test: the remote is shown without its scheme, a credential or .git : https://github.com/SpecDriven/specdriven-app/blob/main/tests/readOnlyRepoDialog.test.tsx#L141 ]
-[test: the Read only line says why in one sentence, and a sign-in problem points to Settings : https://github.com/SpecDriven/specdriven-app/blob/main/tests/readOnlyRepoDialog.test.tsx#L148 ]
-[test: only no remote and a refusal lock the folder; anything else the server says leaves it editable : https://github.com/SpecDriven/specdriven-app/blob/main/tests/readOnlyRepoDialog.test.tsx#L156 ]
+[test: an answer stands until Check again asks the remote afresh : https://github.com/SpecDriven/specdriven-app/blob/main/tests/repoReadOnly.test.ts#L219 ]
+[test: a credential written into the remote url never reaches the page : https://github.com/SpecDriven/specdriven-app/blob/main/tests/repoReadOnly.test.ts#L230 ]
+[test: a refused push names the remote as people read it and shows what it said : https://github.com/SpecDriven/specdriven-app/blob/main/tests/readOnlyRepoDialog.test.tsx#L93 ]
+[test: Check again says when the folder is still read only, and closes once it unlocks : https://github.com/SpecDriven/specdriven-app/blob/main/tests/readOnlyRepoDialog.test.tsx#L113 ]
+[test: the remote is shown without its scheme, a credential or .git : https://github.com/SpecDriven/specdriven-app/blob/main/tests/readOnlyRepoDialog.test.tsx#L129 ]
+[test: the Read only line says why in one sentence, and a sign-in problem points to Settings : https://github.com/SpecDriven/specdriven-app/blob/main/tests/readOnlyRepoDialog.test.tsx#L136 ]
+[test: only a refusal locks the folder; no remote or anything else the server says leaves it editable : https://github.com/SpecDriven/specdriven-app/blob/main/tests/readOnlyRepoDialog.test.tsx#L142 ]
 
 ## S20: New version below @v1 [proposed]
 
