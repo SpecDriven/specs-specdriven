@@ -291,7 +291,10 @@ demo, the hosted app or the read-only site.
   README.md; those files alone are committed ("Set up specifications") —
   nothing else in the folder changes or is committed
 - and the folder opens as a specification folder, with the Specs tab, and
-  leaves the folder list as a code repository
+  leaves the folder list as a code repository; from then on it is synced
+  like any specification folder
+- and a git repository with uncommitted changes is refused until they are
+  committed or stashed, since that sync would commit them too
 - and a plugin marketplace (a `marketplace.json` or
   `.claude-plugin/marketplace.json` at its root) and a folder with a `src`
   folder are refused, saying why, with nothing written
@@ -300,10 +303,11 @@ demo, the hosted app or the read-only site.
 - and the demo, the hosted app and the read-only site refuse it
 
 [test: a plugin marketplace, a folder with src and a specs folder are not set up; any other folder is : https://github.com/SpecDriven/specdriven-app/blob/main/tests/folderKind.test.ts#L181 ]
-[test: POST /api/folder/init-specs sets up the open code folder and commits only what it wrote : https://github.com/SpecDriven/specdriven-app/blob/main/tests/folderKind.test.ts#L265 ]
+[test: POST /api/folder/init-specs sets up the open code folder and commits only what it wrote : https://github.com/SpecDriven/specdriven-app/blob/main/tests/folderKind.test.ts#L264 ]
 [test: a folder with no README gets one, and a folder that is no git repository is set up all the same : https://github.com/SpecDriven/specdriven-app/blob/main/tests/folderKind.test.ts#L290 ]
 [test: a plugin marketplace and a folder of source code are refused, and nothing is written : https://github.com/SpecDriven/specdriven-app/blob/main/tests/folderKind.test.ts#L302 ]
-[test: only a folder opened as code is initialized, and never in the demo or the hosted app : https://github.com/SpecDriven/specdriven-app/blob/main/tests/folderKind.test.ts#L317 ]
+[test: a repository with uncommitted changes is refused, since a specs folder's sync would commit them : https://github.com/SpecDriven/specdriven-app/blob/main/tests/folderKind.test.ts#L317 ]
+[test: only a folder opened as code is initialized, and never in the demo or the hosted app : https://github.com/SpecDriven/specdriven-app/blob/main/tests/folderKind.test.ts#L334 ]
 [test: forgetting a code repository takes only that kind's entry off the list : https://github.com/SpecDriven/specdriven-app/blob/main/tests/codeRepoMode.test.ts#L229 ]
 [test: File offers Initialize as Specs Folder… above Extract Specs, where the shell can start it : https://github.com/SpecDriven/specdriven-app/blob/main/tests/appMenu.test.ts#L81 ]
 [test: the web version's ▾ menu opens a folder by path and initializes a code folder; Manage folders is gone : https://github.com/SpecDriven/specdriven-app/blob/main/tests/folderMenu.test.tsx#L155 ]
