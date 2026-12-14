@@ -742,3 +742,22 @@ stays editable; it used to open read only.
 [test: adds a copy of the scenario as its next version, right after it : https://github.com/SpecDriven/specdriven-app/blob/main/tests/scenarioEditorDraft.test.tsx#L192 ]
 [test: editorVersion leaves the pane's own entry out while its first save is away : https://github.com/SpecDriven/specdriven-app/blob/main/tests/scenarioOrderClient.test.tsx#L101 ]
 [test: the pane shows v2, not v3, until the save comes back : https://github.com/SpecDriven/specdriven-app/blob/main/tests/scenarioEditorDraft.test.tsx#L226 ]
+
+## S21: Edits not committed yet do not keep a teammate's changes out @v1 [proposed]
+
+- Given: an edit saved to a page or a feature since the last sync, so it is in the file and not committed yet
+- and a teammate has pushed an edit to the same file
+- When: a sync runs, or the feature is published
+- Then: the saved edit is committed first and the teammate's edit is merged with it, in that same sync
+- and the push that follows goes through, with no "Saved changes are not being pushed" warning
+- and edits to the same lines are a merge conflict like any other: resolved from the documents where they can be, else shown in the merge conflict dialog
+- and a saved edit is left for the sync to commit as before when the teammate changed other files, or nothing
+- and a folder the app only reads, such as the plugin marketplace's, is never committed to
+
+Git refuses a merge that has to update a file holding an uncommitted change. The sync's pull used to be refused that way, so nothing came in, and the commit and push that followed were turned down as behind the remote. It happened again on every sync for as long as the file was edited before the next one, and a publish failed outright with "Publish failed — git pull".
+
+[test: a sync merges a teammate's push into a file with an edit not committed yet, and its own push goes through : https://github.com/SpecDriven/specdriven-app/blob/main/tests/pullOverSaved.test.ts#L93 ]
+[test: a pull that may commit saved edits commits them only when the merge is refused for them : https://github.com/SpecDriven/specdriven-app/blob/main/tests/pullOverSaved.test.ts#L116 ]
+[test: a pull that may not commit is refused over an edit not committed yet, and changes nothing : https://github.com/SpecDriven/specdriven-app/blob/main/tests/pullOverSaved.test.ts#L144 ]
+[test: edits to the same line, one of them not committed yet, become a merge conflict to resolve : https://github.com/SpecDriven/specdriven-app/blob/main/tests/pullOverSaved.test.ts#L158 ]
+[test: publish over a concurrent edit merges when this side's last save is not committed yet : https://github.com/SpecDriven/specdriven-app/blob/main/tests/automerge/automergeSync.test.ts#L303 ]

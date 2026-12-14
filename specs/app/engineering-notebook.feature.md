@@ -99,7 +99,7 @@ it does.
 [test: entries reach the other clone on a sync tick : https://github.com/SpecDriven/specdriven-app/blob/main/tests/notebook.test.ts#L283 ]
 [test: the sync tick absorbs notebook drift whatever the other switches say : https://github.com/SpecDriven/specdriven-app/blob/main/tests/notebook.test.ts#L303 ]
 [test: two clones editing one entry merge instead of conflicting : https://github.com/SpecDriven/specdriven-app/blob/main/tests/notebook.test.ts#L341 ]
-[test: a merged entry holds each side's edit exactly once : https://github.com/SpecDriven/specdriven-app/blob/main/tests/notebook.test.ts#L374 ]
+[test: a merged entry holds each side's edit exactly once : https://github.com/SpecDriven/specdriven-app/blob/main/tests/notebook.test.ts#L373 ]
 [test: an entry edited outside the app is absorbed on the next tick : https://github.com/SpecDriven/specdriven-app/blob/main/tests/notebook.test.ts#L319 ]
 
 ## S4: Renaming an entry keeps its date and its links @v1 [proposed]
@@ -133,12 +133,12 @@ it does.
   only the heading — the way an entry whose heading has drifted from its file
   name is repaired
 
-[test: renaming an entry keeps its date and takes the new title's slug : https://github.com/SpecDriven/specdriven-app/blob/main/tests/notebook.test.ts#L452 ]
-[test: renaming an entry carries its document along : https://github.com/SpecDriven/specdriven-app/blob/main/tests/notebook.test.ts#L479 ]
-[test: renaming an entry validates, and an unchanged slug only repairs the heading : https://github.com/SpecDriven/specdriven-app/blob/main/tests/notebook.test.ts#L500 ]
-[test: the slug a renamed entry gave up is free for a new entry : https://github.com/SpecDriven/specdriven-app/blob/main/tests/notebook.test.ts#L533 ]
-[test: supersedes links and body links follow a renamed entry : https://github.com/SpecDriven/specdriven-app/blob/main/tests/notebook.test.ts#L550 ]
-[test: renaming an entry is a git mv, committed and pushed : https://github.com/SpecDriven/specdriven-app/blob/main/tests/notebook.test.ts#L612 ]
+[test: renaming an entry keeps its date and takes the new title's slug : https://github.com/SpecDriven/specdriven-app/blob/main/tests/notebook.test.ts#L451 ]
+[test: renaming an entry carries its document along : https://github.com/SpecDriven/specdriven-app/blob/main/tests/notebook.test.ts#L478 ]
+[test: renaming an entry validates, and an unchanged slug only repairs the heading : https://github.com/SpecDriven/specdriven-app/blob/main/tests/notebook.test.ts#L499 ]
+[test: the slug a renamed entry gave up is free for a new entry : https://github.com/SpecDriven/specdriven-app/blob/main/tests/notebook.test.ts#L532 ]
+[test: supersedes links and body links follow a renamed entry : https://github.com/SpecDriven/specdriven-app/blob/main/tests/notebook.test.ts#L549 ]
+[test: renaming an entry is a git mv, committed and pushed : https://github.com/SpecDriven/specdriven-app/blob/main/tests/notebook.test.ts#L611 ]
 
 ## S5: Search and the command palette @v1 [proposed]
 
