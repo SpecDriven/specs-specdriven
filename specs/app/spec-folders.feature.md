@@ -8,57 +8,34 @@ Support opening and switching between multiple specifications folders. (Currentl
 
 <img src="/.images/image-c9aa1fcb.png" alt="image" width="516">
 
-## S1: Manage specification folders @v1 [proposed]
+## S1: Open a folder from the File menu @v1 [proposed]
 
-**Created by:** vydra
+A folder is opened with File → Open Folder… in the desktop app, which opens it in a window of its own. The web version has no File menu: "Open folder…" in the recent folders menu asks for the folder's path (or a GitHub url) instead. There is no "Manage folders" dialog.
 
-**Updated by:** vydra
+A folder opens as a specification folder when specdriven.app keeps its data in it: its `.specdriven` folder holds the Automerge store or the data format marker. Every other folder opens as a code repository (code-repo-mode.feature.md), with the Specs tab hidden. Nothing is asked; a code folder becomes a specification folder only on purpose, with "Initialize as Specs Folder…" (code-repo-mode.feature.md "Initialize a code folder as a specs folder").
 
-Open new folders from the local file system ("Open another folder…") — a specification folder
-or, where the app can open them, a code repository, told apart by what is inside as on the
-first-run screen (ui/app-start.feature.md "one field opens a specification folder or a code
-repository"). Manage folders — in the recent folders menu and the command palette — is the only
-way to change the open folder; there is no separate "Change data directory" button, and none for
-a code repository.
+[test: File holds New Window, Open Folder… and the recent folders, each opening a window : https://github.com/SpecDriven/specdriven-app/blob/main/tests/appMenu.test.ts#L45 ]
+[test: a window opening the folder it was opened for does not show the first-run screen : https://github.com/SpecDriven/specdriven-app/blob/main/tests/startFolder.test.tsx#L196 ]
+[test: any other folder opens as code, nothing asked — empty, named specs-…, or holding notes : https://github.com/SpecDriven/specdriven-app/blob/main/tests/folderKind.test.ts#L125 ]
+[test: the web version's ▾ menu opens a folder by path and initializes a code folder; Manage folders is gone : https://github.com/SpecDriven/specdriven-app/blob/main/tests/folderMenu.test.tsx#L155 ]
+[test: the desktop app's ▾ menu has no Open folder… — File → Open Folder… does that — and File → Initialize asks the page : https://github.com/SpecDriven/specdriven-app/blob/main/tests/folderMenu.test.tsx#L184 ]
 
-Ability to delete specification folders.
+## S2: The recent folders menu @v1 [proposed]
 
-A folder cloned from a GitHub url (with a personal access token or otherwise) is listed by its url,
-with the directory it is cloned to on this computer shown beneath it.
+The ▾ beside the folder name lists the 10 newest folders the app knows: the specification folders and the code repositories on one list, most recent first, the open one first and ticked. Each entry carries an icon for its kind — a book for a specification folder, a code folder for a code repository — named in its tooltip. The same path opened both ways is two entries, one per kind. A folder cloned from a GitHub url is listed by its url. File → Open Recent in the desktop app lists the same folders.
 
-Manage folders lists every folder the app knows on one list: the specification folders and,
-where the app can open them, the code repositories (code-repo-mode.feature.md), most recent first,
-the open one first and badged. Each entry carries an icon for its kind — a book for a
-specification folder, a code folder for a code repository — named in its tooltip. The same path
-opened both ways is two entries, one per kind. The recent folders menu beside the folder name
-lists the 10 newest entries of that list, with the same icons, the open one ticked.
-
-In the desktop app a folder another window shows is marked as well
-(multiple-windows.feature.md "the folder dialog marks the folders other windows show").
-
-[test: lists every folder by name with its path, the open one badged : https://github.com/SpecDriven/specdriven-app/blob/main/tests/specFolders.test.tsx#L83 ]
-[test: every folder but the open one can be opened or removed from the list : https://github.com/SpecDriven/specdriven-app/blob/main/tests/specFolders.test.tsx#L94 ]
-[test: a GitHub url shows the folder it is cloned to : https://github.com/SpecDriven/specdriven-app/blob/main/tests/specFolders.test.tsx#L106 ]
-[test: offers to open another folder from the file system, and to close : https://github.com/SpecDriven/specdriven-app/blob/main/tests/specFolders.test.tsx#L124 ]
-[test: spec folders and code repositories share one list, in the given order, each marked by its kind : https://github.com/SpecDriven/specdriven-app/blob/main/tests/specFolders.test.tsx#L163 ]
-[test: the same path as a spec folder and as a code repository is two entries, only the open kind badged : https://github.com/SpecDriven/specdriven-app/blob/main/tests/specFolders.test.tsx#L187 ]
-[test: Open and Remove hand back the entry with its kind : https://github.com/SpecDriven/specdriven-app/blob/main/tests/specFolders.test.tsx#L211 ]
-[test: spec folders and code repositories make one list, the open one first, then newest first : https://github.com/SpecDriven/specdriven-app/blob/main/tests/codeRepoMode.test.ts#L151 ]
-[test: the stored list is cleaned, each path once per kind, at most 10 of each kind : https://github.com/SpecDriven/specdriven-app/blob/main/tests/codeRepoMode.test.ts#L185 ]
-[test: an older file's two lists and open times become the one list, in the order it showed : https://github.com/SpecDriven/specdriven-app/blob/main/tests/codeRepoMode.test.ts#L206 ]
-[test: forgetting a folder takes only that kind's entry off the list : https://github.com/SpecDriven/specdriven-app/blob/main/tests/codeRepoMode.test.ts#L230 ]
-[test: GET /api/state lists spec folders and code repositories together, newest first : https://github.com/SpecDriven/specdriven-app/blob/main/tests/codeRepoMode.test.ts#L330 ]
-[test: keeps well-formed entries in order and drops the rest : https://github.com/SpecDriven/specdriven-app/blob/main/tests/specFolders.test.tsx#L412 ]
+[test: keeps well-formed entries in order and drops the rest : https://github.com/SpecDriven/specdriven-app/blob/main/tests/specFolders.test.tsx#L60 ]
+[test: spec folders and code repositories make one list, the open one first, then newest first : https://github.com/SpecDriven/specdriven-app/blob/main/tests/codeRepoMode.test.ts#L150 ]
+[test: the stored list is cleaned, each path once per kind, at most 10 of each kind : https://github.com/SpecDriven/specdriven-app/blob/main/tests/codeRepoMode.test.ts#L184 ]
+[test: an older file's two lists and open times become the one list, in the order it showed : https://github.com/SpecDriven/specdriven-app/blob/main/tests/codeRepoMode.test.ts#L205 ]
+[test: GET /api/state lists spec folders and code repositories together, newest first : https://github.com/SpecDriven/specdriven-app/blob/main/tests/codeRepoMode.test.ts#L328 ]
 [test: GET /api/state says where each GitHub url on the list is cloned : https://github.com/SpecDriven/specdriven-app/blob/main/tests/recentFolders.test.ts#L176 ]
-[test: PUT /api/state forgetDataRepo removes a folder from the list and persists it, the folder itself untouched : https://github.com/SpecDriven/specdriven-app/blob/main/tests/recentFolders.test.ts#L263 ]
-[test: the open folder cannot be removed from the list — switch away first : https://github.com/SpecDriven/specdriven-app/blob/main/tests/recentFolders.test.ts#L296 ]
 
-## S2: One entry per repository @v1 [proposed]
+## S3: One entry per repository @v1 [proposed]
 
 A spec data repo is on the folder list once. Its GitHub url and a folder on this computer for the
 same repository — the url's own clone opened by its path, or another checkout whose origin is that
-url — are one entry: the one opened last stays, the other leaves the list. Removing the entry takes
-every name of that repository off the list.
+url — are one entry: the one opened last stays, the other leaves the list.
 
 The coding agent pane offers the data repo's folder once too: for a GitHub url, the folder it is
 cloned to.
@@ -67,9 +44,8 @@ cloned to.
 [test: a checkout whose origin is the url is the same repository, in any remote form : https://github.com/SpecDriven/specdriven-app/blob/main/tests/recentFolders.test.ts#L412 ]
 [test: other repositories stay apart, even urls that share a clone folder name : https://github.com/SpecDriven/specdriven-app/blob/main/tests/recentFolders.test.ts#L426 ]
 [test: picking the clone folder by path replaces the url on the list : https://github.com/SpecDriven/specdriven-app/blob/main/tests/recentFolders.test.ts#L434 ]
-[test: removing a repository from the list takes its other names with it : https://github.com/SpecDriven/specdriven-app/blob/main/tests/recentFolders.test.ts#L447 ]
 
-## S3: Switch spec folder @v1 [proposed]
+## S4: Switch spec folder @v1 [proposed]
 
 **Created by:** vydra
 

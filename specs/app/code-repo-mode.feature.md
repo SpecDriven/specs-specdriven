@@ -25,32 +25,31 @@ In that mode the app is a guest in the developer's repository:
 
 The first-run screen has one folder field for both kinds, and tells them
 apart by what is inside (ui/app-start.feature.md "one field opens a
-specification folder or a code repository"): a specification folder holds
-`.specdriven` and `specs`; a code repository holds a build tool's file — a
-`specs` link to the spec repo it implements does not make it a specification
-folder — and a folder that is neither is asked about. Manage folders'
-"Open another folder…" tells them apart the same way: there is no separate
-button for a code repository. The mode is offered only where the app runs on
-the developer's own machine — not in the demo, the hosted app or the
-read-only site.
+specification folder or a code repository"): a specification folder is one
+specdriven.app keeps its data in — its `.specdriven` folder holds the
+Automerge store or the data format marker; every other folder is a code
+repository, and nothing is asked. A `specs` link to the spec repo a code
+repository implements does not make it a specification folder. File → Open
+Folder…, and "Open folder…" in the web version's recent folders menu, tell
+them apart the same way (spec-folders.feature.md "Open a folder from the
+File menu"): there is no separate button for a code repository. The mode is
+offered only where the app runs on the developer's own machine — not in the
+demo, the hosted app or the read-only site.
 
 ## S1: Open a code repository @v1 [proposed]
 
 **Created by:** vydra
 
 - Given: the app on the developer's own machine
-- When: the user names a code repository's folder in the first-run
-  screen's folder field (typed, with Browse…, or from its recent folders),
-  or names one under Manage folders → "Open another folder…"
-- Then: the app opens that folder in code repository mode
+- When: the user names a folder that is not a specification folder in the
+  first-run screen's folder field (typed, with Browse…, or from its recent
+  folders), with File → Open Folder…, or with "Open folder…" in the web
+  version's recent folders menu
+- Then: the app opens that folder in code repository mode, and asks
+  nothing
 - and the code repositories opened before are on the same folder list as
-  the specification folders (Manage folders and the recent folders menu),
-  most recent first, each marked by a code-folder icon, openable and
-  removable from the list (the folder itself stays on disk)
-- and "Open another folder…" opens a folder with a build file as a code
-  repository, one with `.specdriven` and `specs` as a specification folder,
-  and asks which it is when the folder has neither
-- and the open folder, spec or code, is badged and cannot be removed
+  the specification folders (the recent folders menu and File → Open
+  Recent), most recent first, each marked by a code-folder icon
 - and a path that names no folder is refused, saying so
 - and the demo, the hosted app and the read-only site offer none of this,
   and refuse it if asked
@@ -58,13 +57,10 @@ read-only site.
 [test: PUT /api/state openCodeRepo opens the folder and GET /api/state reports the mode : https://github.com/SpecDriven/specdriven-app/blob/main/tests/codeRepoMode.test.ts#L252 ]
 [test: a code repository must be an existing folder named by its absolute path : https://github.com/SpecDriven/specdriven-app/blob/main/tests/codeRepoMode.test.ts#L270 ]
 [test: the demo and the hosted app open no code repository : https://github.com/SpecDriven/specdriven-app/blob/main/tests/codeRepoMode.test.ts#L281 ]
+[test: any other folder opens as code, nothing asked — empty, named specs-…, or holding notes : https://github.com/SpecDriven/specdriven-app/blob/main/tests/folderKind.test.ts#L125 ]
 [test: an open code repository takes the place of the specifications folder : https://github.com/SpecDriven/specdriven-app/blob/main/tests/codeRepoMode.test.ts#L115 ]
 [test: the code repositories list keeps the open one first, each once, and forgets on request : https://github.com/SpecDriven/specdriven-app/blob/main/tests/codeRepoMode.test.ts#L139 ]
 [test: another code repository can be opened from the open one, and the old one forgotten : https://github.com/SpecDriven/specdriven-app/blob/main/tests/codeRepoMode.test.ts#L352 ]
-[test: with a code repository open, the last specifications folder can be removed from the list : https://github.com/SpecDriven/specdriven-app/blob/main/tests/codeRepoMode.test.ts#L364 ]
-[test: spec folders and code repositories share one list, in the given order, each marked by its kind : https://github.com/SpecDriven/specdriven-app/blob/main/tests/specFolders.test.tsx#L163 ]
-[test: the open folder is badged whether it is a spec folder or a code repository : https://github.com/SpecDriven/specdriven-app/blob/main/tests/specFolders.test.tsx#L176 ]
-[test: where code repositories cannot be opened, the dialog has none of it : https://github.com/SpecDriven/specdriven-app/blob/main/tests/specFolders.test.tsx#L203 ]
 
 ## S2: The app runs no git in a code repository @v1 [proposed]
 
@@ -282,3 +278,33 @@ read-only site.
 [test: a markdown file's images are served from the open code repository, and nothing else is : https://github.com/SpecDriven/specdriven-app/blob/main/tests/filesApi.test.ts#L241 ]
 [test: a markdown file offers a Preview, any other file does not : https://github.com/SpecDriven/specdriven-app/blob/main/tests/filesMarkdownPreview.test.tsx#L26 ]
 [test: a link or an image in a markdown file names a file beside it, or from the repository's top : https://github.com/SpecDriven/specdriven-app/blob/main/tests/filesMarkdownPreview.test.tsx#L31 ]
+
+## S11: Initialize a code folder as a specs folder @v1 [proposed]
+
+- Given: a folder open as a code repository, in the app on the developer's
+  own machine
+- When: the user picks File → Initialize as Specs Folder… in the desktop
+  app, or "Initialize as specs folder…" in the recent folders menu or the
+  command palette, and says yes to the question
+- Then: the folder gets a `.specdriven` folder with the data format marker,
+  a `specs` folder, `project-settings.yaml` and, when it has none, a
+  README.md; those files alone are committed ("Set up specifications") —
+  nothing else in the folder changes or is committed
+- and the folder opens as a specification folder, with the Specs tab, and
+  leaves the folder list as a code repository
+- and a plugin marketplace (a `marketplace.json` or
+  `.claude-plugin/marketplace.json` at its root) and a folder with a `src`
+  folder are refused, saying why, with nothing written
+- and a window that shows a specification folder, or no folder, says that
+  only a folder opened as code can be initialized
+- and the demo, the hosted app and the read-only site refuse it
+
+[test: a plugin marketplace, a folder with src and a specs folder are not set up; any other folder is : https://github.com/SpecDriven/specdriven-app/blob/main/tests/folderKind.test.ts#L181 ]
+[test: POST /api/folder/init-specs sets up the open code folder and commits only what it wrote : https://github.com/SpecDriven/specdriven-app/blob/main/tests/folderKind.test.ts#L265 ]
+[test: a folder with no README gets one, and a folder that is no git repository is set up all the same : https://github.com/SpecDriven/specdriven-app/blob/main/tests/folderKind.test.ts#L290 ]
+[test: a plugin marketplace and a folder of source code are refused, and nothing is written : https://github.com/SpecDriven/specdriven-app/blob/main/tests/folderKind.test.ts#L302 ]
+[test: only a folder opened as code is initialized, and never in the demo or the hosted app : https://github.com/SpecDriven/specdriven-app/blob/main/tests/folderKind.test.ts#L317 ]
+[test: forgetting a code repository takes only that kind's entry off the list : https://github.com/SpecDriven/specdriven-app/blob/main/tests/codeRepoMode.test.ts#L229 ]
+[test: File offers Initialize as Specs Folder… above Extract Specs, where the shell can start it : https://github.com/SpecDriven/specdriven-app/blob/main/tests/appMenu.test.ts#L81 ]
+[test: the web version's ▾ menu opens a folder by path and initializes a code folder; Manage folders is gone : https://github.com/SpecDriven/specdriven-app/blob/main/tests/folderMenu.test.tsx#L155 ]
+[test: the desktop app's ▾ menu has no Open folder… — File → Open Folder… does that — and File → Initialize asks the page : https://github.com/SpecDriven/specdriven-app/blob/main/tests/folderMenu.test.tsx#L184 ]
