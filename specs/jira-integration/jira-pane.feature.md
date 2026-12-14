@@ -34,7 +34,7 @@ The only thing the plugin writes to Jira is a worklog: one added, or one of the 
 [test: the issue's own time, the time with its sub-tasks, each sub-task, and every worklog with whether it is mine : https://github.com/SpecDriven/plugins/blob/main/plugins/jira/test/jiraPane.test.ts#L119 ]
 [test: an issue that is not there is said, and what is no issue key is refused before Jira is asked : https://github.com/SpecDriven/plugins/blob/main/plugins/jira/test/jiraPane.test.ts#L132 ]
 [test: the time in all, the issue's own, its sub-tasks, and each worklog : https://github.com/SpecDriven/plugins/blob/main/plugins/jira/test/jiraPaneUi.test.tsx#L126 ]
-[test: an issue's time with its sub-tasks is summed when the server gives no Σ of its own : https://github.com/SpecDriven/plugins/blob/main/plugins/jira/test/jiraHours.test.ts#L153 ]
+[test: an issue's time with its sub-tasks is summed when the server gives no Σ of its own : https://github.com/SpecDriven/plugins/blob/main/plugins/jira/test/jiraHours.test.ts#L169 ]
 
 ## S3: Hours are logged from an issue's form @v1 [proposed]
 
@@ -49,7 +49,7 @@ The only thing the plugin writes to Jira is a worklog: one added, or one of the 
 [test: Hours are logged from an issue's form: a time, a day — today — and a comment, and a button naming the issue : https://github.com/SpecDriven/plugins/blob/main/plugins/jira/test/jiraPaneUi.test.tsx#L149 ]
 
 [test: a time, a day and a comment become a worklog on that issue, and the issue is read again : https://github.com/SpecDriven/plugins/blob/main/plugins/jira/test/jiraPane.test.ts#L144 ]
-[test: a day with no time starts at nine on this device, written as Jira takes it and read back as that day : https://github.com/SpecDriven/plugins/blob/main/plugins/jira/test/jiraHours.test.ts#L67 ]
+[test: a day with no time starts at nine on this device, written as Jira takes it and read back as that day : https://github.com/SpecDriven/plugins/blob/main/plugins/jira/test/jiraHours.test.ts#L70 ]
 
 ## S4: Time is typed as hours and minutes @v1 [proposed]
 
@@ -69,12 +69,12 @@ The only thing the plugin writes to Jira is a worklog: one added, or one of the 
 | 45m    | 45 minutes         |
 
 [test: Time is typed as hours and minutes: days, weeks and nothing are refused, and Jira is not written to : https://github.com/SpecDriven/plugins/blob/main/plugins/jira/test/jiraPane.test.ts#L157 ]
-[test: Time is typed as hours and minutes: the form says what is wrong before the plugin is asked : https://github.com/SpecDriven/plugins/blob/main/plugins/jira/test/jiraPaneUi.test.tsx#L162 ]
+[test: Time is typed as hours and minutes: the form says what is wrong before the plugin is asked : https://github.com/SpecDriven/plugins/blob/main/plugins/jira/test/jiraPaneUi.test.tsx#L173 ]
 
-[test: hours, minutes, both, a decimal, and a bare number as hours : https://github.com/SpecDriven/plugins/blob/main/plugins/jira/test/jiraHours.test.ts#L34 ]
-[test: days and weeks are refused — each Jira sets their length — and so is nothing, zero and more than a day : https://github.com/SpecDriven/plugins/blob/main/plugins/jira/test/jiraHours.test.ts#L44 ]
-[test: a time is said as Jira says one : https://github.com/SpecDriven/plugins/blob/main/plugins/jira/test/jiraHours.test.ts#L49 ]
-[test: a day is yyyy-mm-dd, today or yesterday; a day that is none is refused : https://github.com/SpecDriven/plugins/blob/main/plugins/jira/test/jiraHours.test.ts#L57 ]
+[test: hours, minutes, both, a decimal, and a bare number as hours : https://github.com/SpecDriven/plugins/blob/main/plugins/jira/test/jiraHours.test.ts#L37 ]
+[test: days and weeks are refused — each Jira sets their length — and so is nothing, zero and more than a day : https://github.com/SpecDriven/plugins/blob/main/plugins/jira/test/jiraHours.test.ts#L47 ]
+[test: a time is said as Jira says one : https://github.com/SpecDriven/plugins/blob/main/plugins/jira/test/jiraHours.test.ts#L52 ]
+[test: a day is yyyy-mm-dd, today or yesterday; a day that is none is refused : https://github.com/SpecDriven/plugins/blob/main/plugins/jira/test/jiraHours.test.ts#L60 ]
 
 ## S5: Only my own worklogs are edited or deleted @v1 [proposed]
 
@@ -88,7 +88,7 @@ The only thing the plugin writes to Jira is a worklog: one added, or one of the 
 
 [test: my worklog is changed, and deleted : https://github.com/SpecDriven/plugins/blob/main/plugins/jira/test/jiraPane.test.ts#L169 ]
 [test: another person's worklog is refused by the plugin, and Jira is never asked to write : https://github.com/SpecDriven/plugins/blob/main/plugins/jira/test/jiraPane.test.ts#L180 ]
-[test: a worklog is mine when its author is who the server says is signed in : https://github.com/SpecDriven/plugins/blob/main/plugins/jira/test/jiraHours.test.ts#L166 ]
+[test: a worklog is mine when its author is who the server says is signed in : https://github.com/SpecDriven/plugins/blob/main/plugins/jira/test/jiraHours.test.ts#L182 ]
 
 ## S6: Hours through a site's MCP server @v1 [proposed]
 
@@ -100,14 +100,14 @@ The only thing the plugin writes to Jira is a worklog: one added, or one of the 
 - and with no tool that says who is signed in, no worklog is offered for editing or deleting
 - and a number the server's answer does not carry is shown as not given, never as zero
 
-[test: what the pane can do follows the tools: edit and delete need the worklog list and who is signed in : https://github.com/SpecDriven/plugins/blob/main/plugins/jira/test/jiraHours.test.ts#L106 ]
-[test: a worklog is handed over as the tool takes it: the time as text or as seconds, the day as its start : https://github.com/SpecDriven/plugins/blob/main/plugins/jira/test/jiraHours.test.ts#L122 ]
-[test: hours are read where Jira or the server keeps them: seconds, or a time as text : https://github.com/SpecDriven/plugins/blob/main/plugins/jira/test/jiraHours.test.ts#L138 ]
+[test: what the pane can do follows the tools: edit and delete need the worklog list and who is signed in : https://github.com/SpecDriven/plugins/blob/main/plugins/jira/test/jiraHours.test.ts#L122 ]
+[test: a worklog is handed over as the tool takes it: the time as text or as seconds, the day as its start : https://github.com/SpecDriven/plugins/blob/main/plugins/jira/test/jiraHours.test.ts#L138 ]
+[test: hours are read where Jira or the server keeps them: seconds, or a time as text : https://github.com/SpecDriven/plugins/blob/main/plugins/jira/test/jiraHours.test.ts#L154 ]
 
 [test: a server with no tool for an action leaves that action unavailable, and the pane says so : https://github.com/SpecDriven/plugins/blob/main/plugins/jira/test/jiraPane.test.ts#L191 ]
 [test: without a tool that says who is signed in, a worklog is logged but none is edited or deleted : https://github.com/SpecDriven/plugins/blob/main/plugins/jira/test/jiraPane.test.ts#L204 ]
-[test: each action's tool is found by its name, whatever the product's prefix : https://github.com/SpecDriven/plugins/blob/main/plugins/jira/test/jiraHours.test.ts#L78 ]
-[test: a search is asked with the query, the fields the hours are in and a limit, under the names the tool's schema gives : https://github.com/SpecDriven/plugins/blob/main/plugins/jira/test/jiraHours.test.ts#L115 ]
+[test: each action's tool is found by its name, whatever the product's prefix : https://github.com/SpecDriven/plugins/blob/main/plugins/jira/test/jiraHours.test.ts#L94 ]
+[test: a search is asked with the query, the fields the hours are in and a limit, under the names the tool's schema gives : https://github.com/SpecDriven/plugins/blob/main/plugins/jira/test/jiraHours.test.ts#L131 ]
 
 ## S7: The tools for hours can be chosen @v1 [proposed]
 
@@ -116,11 +116,11 @@ The only thing the plugin writes to Jira is a worklog: one added, or one of the 
 - Then: that tool is the one called for that action on that site, and blank goes back to the one found by its name
 - and an action with no tool found says so in the list
 
-[test: The tools for hours can be chosen: a tool named otherwise works once it is picked in Settings : https://github.com/SpecDriven/plugins/blob/main/plugins/jira/test/jiraPane.test.ts#L213 ]
-[test: The tools for hours can be chosen: a chosen tool is used, and one the server no longer has is none : https://github.com/SpecDriven/plugins/blob/main/plugins/jira/test/jiraHours.test.ts#L99 ]
+[test: The tools for hours can be chosen: a tool named otherwise works once it is picked in Settings : https://github.com/SpecDriven/plugins/blob/main/plugins/jira/test/jiraPane.test.ts#L234 ]
+[test: The tools for hours can be chosen: a chosen tool is used, and one the server no longer has is none : https://github.com/SpecDriven/plugins/blob/main/plugins/jira/test/jiraHours.test.ts#L115 ]
 
-[test: Settings lists each action with the tool found by its name, the one chosen, or that none was found : https://github.com/SpecDriven/plugins/blob/main/plugins/jira/test/jiraPaneUi.test.tsx#L335 ]
-[test: a choice is sent with its action; the tool that reads an issue is sent without one : https://github.com/SpecDriven/plugins/blob/main/plugins/jira/test/jiraPaneUi.test.tsx#L346 ]
+[test: Settings lists each action with the tool found by its name, the one chosen, or that none was found : https://github.com/SpecDriven/plugins/blob/main/plugins/jira/test/jiraPaneUi.test.tsx#L346 ]
+[test: a choice is sent with its action; the tool that reads an issue is sent without one : https://github.com/SpecDriven/plugins/blob/main/plugins/jira/test/jiraPaneUi.test.tsx#L357 ]
 
 ## S8: Models for the chat are kept in Settings @v1 [proposed]
 
@@ -132,10 +132,10 @@ The only thing the plugin writes to Jira is a worklog: one added, or one of the 
 - and a key is kept on this device only, apart from settings.yaml, and is never shown again or sent to the browser
 - and Remove forgets the model and its key
 
-[test: a model is saved with its server and its key, listed without the key, and removed : https://github.com/SpecDriven/plugins/blob/main/plugins/jira/test/jiraPane.test.ts#L297 ]
-[test: what is no address, no kind or no name is refused : https://github.com/SpecDriven/plugins/blob/main/plugins/jira/test/jiraPane.test.ts#L314 ]
-[test: the section offers LM Studio's address on this device, a model's name and a key, and says what a model may do : https://github.com/SpecDriven/plugins/blob/main/plugins/jira/test/jiraPaneUi.test.tsx#L297 ]
-[test: a saved model is listed with its server, whether it has a key — never the key — and Check and Remove : https://github.com/SpecDriven/plugins/blob/main/plugins/jira/test/jiraPaneUi.test.tsx#L309 ]
+[test: a model is saved with its server and its key, listed without the key, and removed : https://github.com/SpecDriven/plugins/blob/main/plugins/jira/test/jiraPane.test.ts#L388 ]
+[test: what is no address, no kind or no name is refused : https://github.com/SpecDriven/plugins/blob/main/plugins/jira/test/jiraPane.test.ts#L405 ]
+[test: the section offers LM Studio's address on this device, a model's name and a key, and says what a model may do : https://github.com/SpecDriven/plugins/blob/main/plugins/jira/test/jiraPaneUi.test.tsx#L308 ]
+[test: a saved model is listed with its server, whether it has a key — never the key — and Check and Remove : https://github.com/SpecDriven/plugins/blob/main/plugins/jira/test/jiraPaneUi.test.tsx#L320 ]
 
 ## S9: A model is checked before it is trusted with tools @v1 [proposed]
 
@@ -144,8 +144,8 @@ The only thing the plugin writes to Jira is a worklog: one added, or one of the 
 - Then: the plugin asks the model to call one tool, and says whether the server answered and whether the model called it
 - and a model that answers in words where it was to call the tool is said to be unable to drive the pane, and to pick another
 
-[test: a model that calls the probe tool passes; the key went to its own server : https://github.com/SpecDriven/plugins/blob/main/plugins/jira/test/jiraPane.test.ts#L329 ]
-[test: a model that answers in words fails, and is said to be unable to drive the pane : https://github.com/SpecDriven/plugins/blob/main/plugins/jira/test/jiraPane.test.ts#L342 ]
+[test: a model that calls the probe tool passes; the key went to its own server : https://github.com/SpecDriven/plugins/blob/main/plugins/jira/test/jiraPane.test.ts#L420 ]
+[test: a model that answers in words fails, and is said to be unable to drive the pane : https://github.com/SpecDriven/plugins/blob/main/plugins/jira/test/jiraPane.test.ts#L433 ]
 
 ## S10: A model outside this device is said to be one @v1 [proposed]
 
@@ -155,10 +155,10 @@ The only thing the plugin writes to Jira is a worklog: one added, or one of the 
 - and the saved model is listed as not on this device, and the chat field says where a message goes while it is picked
 - and what signs in to an MCP server is never sent to a model
 
-[test: A model outside this device is said to be one: only this machine's own addresses are on it : https://github.com/SpecDriven/plugins/blob/main/plugins/jira/test/jiraPaneUi.test.tsx#L318 ]
+[test: A model outside this device is said to be one: only this machine's own addresses are on it : https://github.com/SpecDriven/plugins/blob/main/plugins/jira/test/jiraPaneUi.test.tsx#L329 ]
 
-[test: A model outside this device is said to be one : https://github.com/SpecDriven/plugins/blob/main/plugins/jira/test/jiraPane.test.ts#L320 ]
-[test: with models it offers them, the picked one chosen, and Stop while it answers : https://github.com/SpecDriven/plugins/blob/main/plugins/jira/test/jiraPaneUi.test.tsx#L217 ]
+[test: A model outside this device is said to be one : https://github.com/SpecDriven/plugins/blob/main/plugins/jira/test/jiraPane.test.ts#L411 ]
+[test: with models it offers them, the picked one chosen, and Stop while it answers : https://github.com/SpecDriven/plugins/blob/main/plugins/jira/test/jiraPaneUi.test.tsx#L228 ]
 
 ## S11: The chat shows views, never writes @v1 [proposed]
 
@@ -170,13 +170,13 @@ The only thing the plugin writes to Jira is a worklog: one added, or one of the 
 - and the model is given no way to write to Jira
 - and a model that keeps asking for views is stopped after six rounds, and the pane says so
 
-[test: asked for an issue, the model names the view and the plugin fills it from Jira : https://github.com/SpecDriven/plugins/blob/main/plugins/jira/test/jiraPane.test.ts#L370 ]
-[test: a list of issues, and what Jira refuses is told to the model, not thrown : https://github.com/SpecDriven/plugins/blob/main/plugins/jira/test/jiraPane.test.ts#L394 ]
+[test: asked for an issue, the model names the view and the plugin fills it from Jira : https://github.com/SpecDriven/plugins/blob/main/plugins/jira/test/jiraPane.test.ts#L461 ]
+[test: a list of issues, and what Jira refuses is told to the model, not thrown : https://github.com/SpecDriven/plugins/blob/main/plugins/jira/test/jiraPane.test.ts#L485 ]
 [test: a model that keeps asking for views is stopped after 6 rounds : https://github.com/SpecDriven/plugins/blob/main/plugins/jira/test/jiraPane.test.ts#L406 ]
-[test: Anthropic's API drives the pane the same way : https://github.com/SpecDriven/plugins/blob/main/plugins/jira/test/jiraPane.test.ts#L417 ]
-[test: what the user said, the model's words, a view and a refusal each show as what they are : https://github.com/SpecDriven/plugins/blob/main/plugins/jira/test/jiraPaneUi.test.tsx#L232 ]
-[test: the chat's answer is read a line at a time, across chunks, and joins the thread as it comes : https://github.com/SpecDriven/plugins/blob/main/plugins/jira/test/jiraPaneUi.test.tsx#L242 ]
-[test: a view of a kind this version does not know is one quiet line : https://github.com/SpecDriven/plugins/blob/main/plugins/jira/test/jiraPaneUi.test.tsx#L202 ]
+[test: Anthropic's API drives the pane the same way : https://github.com/SpecDriven/plugins/blob/main/plugins/jira/test/jiraPane.test.ts#L508 ]
+[test: what the user said, the model's words, a view and a refusal each show as what they are : https://github.com/SpecDriven/plugins/blob/main/plugins/jira/test/jiraPaneUi.test.tsx#L243 ]
+[test: the chat's answer is read a line at a time, across chunks, and joins the thread as it comes : https://github.com/SpecDriven/plugins/blob/main/plugins/jira/test/jiraPaneUi.test.tsx#L253 ]
+[test: a view of a kind this version does not know is one quiet line : https://github.com/SpecDriven/plugins/blob/main/plugins/jira/test/jiraPaneUi.test.tsx#L213 ]
 
 ## S12: A proposed worklog is written only when confirmed @v1 [proposed]
 
@@ -189,12 +189,12 @@ The only thing the plugin writes to Jira is a worklog: one added, or one of the 
 - and a proposal for an issue Jira does not have, a time that cannot be read, or another person's worklog is refused, and the model is told why
 - and a card not answered when the app closes is shown as expired
 
-[test: the model's ask becomes a card, and nothing reaches Jira until its button is pressed : https://github.com/SpecDriven/plugins/blob/main/plugins/jira/test/jiraPane.test.ts#L445 ]
-[test: what the user changed on the card is what is written : https://github.com/SpecDriven/plugins/blob/main/plugins/jira/test/jiraPane.test.ts#L461 ]
-[test: a dismissed card writes nothing, then or later : https://github.com/SpecDriven/plugins/blob/main/plugins/jira/test/jiraPane.test.ts#L473 ]
-[test: a change or a deletion of another person's worklog is never proposed : https://github.com/SpecDriven/plugins/blob/main/plugins/jira/test/jiraPane.test.ts#L481 ]
-[test: an open card holds what would be written, its fields the user's to change, and the two buttons : https://github.com/SpecDriven/plugins/blob/main/plugins/jira/test/jiraPaneUi.test.tsx#L170 ]
-[test: a deletion shows the worklog as it is, and a card that is done, dismissed or expired has no button : https://github.com/SpecDriven/plugins/blob/main/plugins/jira/test/jiraPaneUi.test.tsx#L182 ]
+[test: the model's ask becomes a card, and nothing reaches Jira until its button is pressed : https://github.com/SpecDriven/plugins/blob/main/plugins/jira/test/jiraPane.test.ts#L536 ]
+[test: what the user changed on the card is what is written : https://github.com/SpecDriven/plugins/blob/main/plugins/jira/test/jiraPane.test.ts#L552 ]
+[test: a dismissed card writes nothing, then or later : https://github.com/SpecDriven/plugins/blob/main/plugins/jira/test/jiraPane.test.ts#L564 ]
+[test: a change or a deletion of another person's worklog is never proposed : https://github.com/SpecDriven/plugins/blob/main/plugins/jira/test/jiraPane.test.ts#L572 ]
+[test: an open card holds what would be written, its fields the user's to change, and the two buttons : https://github.com/SpecDriven/plugins/blob/main/plugins/jira/test/jiraPaneUi.test.tsx#L181 ]
+[test: a deletion shows the worklog as it is, and a card that is done, dismissed or expired has no button : https://github.com/SpecDriven/plugins/blob/main/plugins/jira/test/jiraPaneUi.test.tsx#L193 ]
 
 ## S13: The chat is off until a model is set up @v1 [proposed]
 
@@ -203,8 +203,8 @@ The only thing the plugin writes to Jira is a worklog: one added, or one of the 
 - Then: it is disabled and says "Set up a model in Settings → Jira", which opens Settings
 - and the list of issues, an issue's hours and the forms that log, edit and delete work as they do with a model
 
-[test: a message with no model, or with one that is not saved, is not sent anywhere : https://github.com/SpecDriven/plugins/blob/main/plugins/jira/test/jiraPane.test.ts#L502 ]
-[test: with no model the field is disabled and says where one is set up : https://github.com/SpecDriven/plugins/blob/main/plugins/jira/test/jiraPaneUi.test.tsx#L209 ]
+[test: a message with no model, or with one that is not saved, is not sent anywhere : https://github.com/SpecDriven/plugins/blob/main/plugins/jira/test/jiraPane.test.ts#L593 ]
+[test: with no model the field is disabled and says where one is set up : https://github.com/SpecDriven/plugins/blob/main/plugins/jira/test/jiraPaneUi.test.tsx#L220 ]
 
 ## S14: The conversation stays on this device @v1 [proposed]
 
@@ -214,8 +214,8 @@ The only thing the plugin writes to Jira is a worklog: one added, or one of the 
 - and it is kept on this device only: in a file only the user can read, or encrypted by the OS in the desktop app, never in settings.yaml or the data repo
 - and "New chat" forgets it
 
-[test: the thread is there after a restart, with what the model reads next; a card left open has expired : https://github.com/SpecDriven/plugins/blob/main/plugins/jira/test/jiraPane.test.ts#L515 ]
-[test: New chat forgets it : https://github.com/SpecDriven/plugins/blob/main/plugins/jira/test/jiraPane.test.ts#L536 ]
+[test: the thread is there after a restart, with what the model reads next; a card left open has expired : https://github.com/SpecDriven/plugins/blob/main/plugins/jira/test/jiraPane.test.ts#L606 ]
+[test: New chat forgets it : https://github.com/SpecDriven/plugins/blob/main/plugins/jira/test/jiraPane.test.ts#L627 ]
 
 ## S15: What a model or its server refuses is said in the pane @v1 [proposed]
 
@@ -226,8 +226,8 @@ The only thing the plugin writes to Jira is a worklog: one added, or one of the 
 - Then: the pane says so in one sentence under the message, with what the server answered
 - and nothing is written to Jira, and the message can be sent again
 
-[test: What a model or its server refuses is said in the pane : https://github.com/SpecDriven/plugins/blob/main/plugins/jira/test/jiraPane.test.ts#L351 ]
-[test: a message goes to the picked model, and what the app refuses joins the thread as an error : https://github.com/SpecDriven/plugins/blob/main/plugins/jira/test/jiraPaneUi.test.tsx#L270 ]
+[test: What a model or its server refuses is said in the pane : https://github.com/SpecDriven/plugins/blob/main/plugins/jira/test/jiraPane.test.ts#L442 ]
+[test: a message goes to the picked model, and what the app refuses joins the thread as an error : https://github.com/SpecDriven/plugins/blob/main/plugins/jira/test/jiraPaneUi.test.tsx#L281 ]
 
 ## S16: Not in the demo or the hosted app @v1 [proposed]
 
@@ -237,4 +237,47 @@ The only thing the plugin writes to Jira is a worklog: one added, or one of the 
 
 [test: the hosted app, and the demo, refuse every route of the pane, and Jira is not reached : https://github.com/SpecDriven/plugins/blob/main/plugins/jira/test/jiraPane.test.ts#L247 ]
 [test: Not in the demo or the hosted app : https://github.com/SpecDriven/plugins/blob/main/plugins/jira/test/jiraPaneUi.test.tsx#L80 ]
-[test: where the app refuses the pane, the store says it is off : https://github.com/SpecDriven/plugins/blob/main/plugins/jira/test/jiraPaneUi.test.tsx#L289 ]
+[test: where the app refuses the pane, the store says it is off : https://github.com/SpecDriven/plugins/blob/main/plugins/jira/test/jiraPaneUi.test.tsx#L300 ]
+
+## S17: Work is logged through a tool that updates an issue @v1 [proposed]
+
+- Given: a site whose MCP server has no tool that only adds a worklog, and a tool that updates an issue and takes a worklog's time among its arguments
+- When: the user logs hours from an issue's form
+- Then: the plugin calls that tool with the issue's key, and the time and the start under the tool's worklog arguments, and hands it nothing else
+- and the tool is found without being chosen in Settings; where the server has a tool named for adding a worklog, that one comes first
+- and the tool's own comment is a comment on the issue: it is never filled, the form has no comment field on such a site and says so, and a comment sent anyway is refused before Jira is asked
+- and such a tool is no tool for changing or deleting a worklog, even when Settings names it for one: a worklog's id is never put where the tool takes a time
+- and a tool that must be told whom to look up is not asked who is signed in
+
+[test: the tool that updates an issue adds a worklog when it takes a worklog's time and no tool is named for adding one : https://github.com/SpecDriven/plugins/blob/main/plugins/jira/test/jiraHours.test.ts#L212 ]
+[test: the time and the start go under the tool's worklog arguments, and its comment, which is the issue's, is never filled : https://github.com/SpecDriven/plugins/blob/main/plugins/jira/test/jiraHours.test.ts#L229 ]
+[test: such a tool is none for changing or deleting a worklog, whatever Settings chose, and a tool about users does not say who is signed in : https://github.com/SpecDriven/plugins/blob/main/plugins/jira/test/jiraHours.test.ts#L240 ]
+[test: the site logs work and reads hours, offers no edit or delete, and takes no comment : https://github.com/SpecDriven/plugins/blob/main/plugins/jira/test/jiraPane.test.ts#L263 ]
+[test: a time and a day are logged through the update tool's worklog arguments, and the issue is read again with the hours added : https://github.com/SpecDriven/plugins/blob/main/plugins/jira/test/jiraPane.test.ts#L291 ]
+[test: a comment the server has no place for is refused before Jira is asked, and never becomes a comment on the issue : https://github.com/SpecDriven/plugins/blob/main/plugins/jira/test/jiraPane.test.ts#L304 ]
+[test: the tools Settings had chosen for it, the update tool for every write, leave logging working and offer no edit or delete : https://github.com/SpecDriven/plugins/blob/main/plugins/jira/test/jiraPane.test.ts#L312 ]
+[test: the form has no comment field where the site's server takes none with a worklog, and says so : https://github.com/SpecDriven/plugins/blob/main/plugins/jira/test/jiraPaneUi.test.tsx#L162 ]
+
+## S18: An answer a server wraps is read as what is inside @v1 [proposed]
+
+- Given: a site whose MCP server hands every tool's answer over as text wrapped in one field named result, as servers built on FastMCP do
+- When: the pane lists issues, opens one or reads its worklogs, or the import reads an issue
+- Then: the answer is read as the JSON, or the words, inside that field
+- and an answer that has a field of that name among others is read as it is
+- and a worklog's start written with a space between the day and the time is read as that time
+
+[test: an answer handed over as text in one result field is read as the JSON it holds : https://github.com/SpecDriven/plugins/blob/main/plugins/jira/test/jiraHours.test.ts#L260 ]
+[test: a worklog's start written with a space and its author as a name are read : https://github.com/SpecDriven/plugins/blob/main/plugins/jira/test/jiraHours.test.ts#L287 ]
+[test: the wrapped answers are read into the list of issues and an issue with its worklogs : https://github.com/SpecDriven/plugins/blob/main/plugins/jira/test/jiraPane.test.ts#L274 ]
+[test: an answer a server wraps as text in one result field is read as the issue inside : https://github.com/SpecDriven/plugins/blob/main/plugins/jira/test/jiraMcp.test.ts#L559 ]
+
+## S19: An issue's time is read where the server gives it @v1 [proposed]
+
+- Given: a server that does not pass on Jira's seconds for the time logged on an issue
+- When: the pane shows the issue's time
+- Then: it is the issue's worklogs added up, when the server's answer holds all of them
+- and else the issue's time tracking in words, when those are hours and minutes
+- and a time given only in days or weeks is shown as not given: how long a day is differs from one Jira to the next
+- and an issue nothing is logged on shows no time rather than a zero
+
+[test: an issue's time is read from its worklogs when all are there, else from its time tracking in hours and minutes : https://github.com/SpecDriven/plugins/blob/main/plugins/jira/test/jiraHours.test.ts#L273 ]

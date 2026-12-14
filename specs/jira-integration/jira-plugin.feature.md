@@ -84,8 +84,8 @@ The import writes nothing to Jira. The plugin's Jira tab (jira-pane.feature.md) 
 [test: the tokens are in an owner-only file of the plugin's, and never in the settings or what the browser half is sent : https://github.com/SpecDriven/plugins/blob/main/plugins/jira/test/jiraMcp.test.ts#L473 ]
 [test: Remove forgets the sign-in, unless another site is read through the same server : https://github.com/SpecDriven/plugins/blob/main/plugins/jira/test/jiraMcp.test.ts#L487 ]
 [test: the sign-in is kept while the plugin is off : https://github.com/SpecDriven/plugins/blob/main/plugins/jira/test/jiraMcp.test.ts#L499 ]
-[test: a token the server no longer takes is renewed without the browser : https://github.com/SpecDriven/plugins/blob/main/plugins/jira/test/jiraMcp.test.ts#L559 ]
-[test: a sign-in that can no longer be renewed says to sign in again, and opens nothing : https://github.com/SpecDriven/plugins/blob/main/plugins/jira/test/jiraMcp.test.ts#L573 ]
+[test: a token the server no longer takes is renewed without the browser : https://github.com/SpecDriven/plugins/blob/main/plugins/jira/test/jiraMcp.test.ts#L566 ]
+[test: a sign-in that can no longer be renewed says to sign in again, and opens nothing : https://github.com/SpecDriven/plugins/blob/main/plugins/jira/test/jiraMcp.test.ts#L580 ]
 
 ## S5: Jira is on while the plugin is on @v1 [proposed]
 
@@ -98,8 +98,8 @@ The import writes nothing to Jira. The plugin's Jira tab (jira-pane.feature.md) 
 
 [test: the browser half goes by the id package.json names : https://github.com/SpecDriven/plugins/blob/main/plugins/jira/test/jiraPluginSettings.test.tsx#L33 ]
 [test: there while the plugin is on, after qTest and before Confluence, and gone with it : https://github.com/SpecDriven/plugins/blob/main/plugins/jira/test/jiraPluginSettings.test.tsx#L38 ]
-[test: the plugin has no route for a Jira token or a pause between calls : https://github.com/SpecDriven/plugins/blob/main/plugins/jira/test/jiraMcp.test.ts#L620 ]
-[test: the routes are gone with the plugin : https://github.com/SpecDriven/plugins/blob/main/plugins/jira/test/jiraPane.test.ts#L257 ]
+[test: the plugin has no route for a Jira token or a pause between calls : https://github.com/SpecDriven/plugins/blob/main/plugins/jira/test/jiraMcp.test.ts#L627 ]
+[test: the routes are gone with the plugin : https://github.com/SpecDriven/plugins/blob/main/plugins/jira/test/jiraPane.test.ts#L348 ]
 [test: there while the plugin is on, at /jira, and gone with it : https://github.com/SpecDriven/plugins/blob/main/plugins/jira/test/jiraPaneUi.test.tsx#L65 ]
 
 ## S6: An issue is read through the site's MCP server @v1 [proposed]
@@ -115,11 +115,11 @@ The import writes nothing to Jira. The plugin's Jira tab (jira-pane.feature.md) 
 
 [test: the site is one the import reads, and its issue is the tool's answer as an outline : https://github.com/SpecDriven/plugins/blob/main/plugins/jira/test/jiraMcp.test.ts#L520 ]
 [test: an answer in words is read as it is, and one with structured content as that : https://github.com/SpecDriven/plugins/blob/main/plugins/jira/test/jiraMcp.test.ts#L551 ]
-[test: a site added but never signed in to says to sign in : https://github.com/SpecDriven/plugins/blob/main/plugins/jira/test/jiraMcp.test.ts#L586 ]
-[test: an issue the tool refuses is said with the server's words, a missing one as not found : https://github.com/SpecDriven/plugins/blob/main/plugins/jira/test/jiraMcp.test.ts#L593 ]
-[test: a site with no MCP server says to add one, and the import's reader is gone with the plugin and in the demo : https://github.com/SpecDriven/plugins/blob/main/plugins/jira/test/jiraMcp.test.ts#L604 ]
-[test: Jira's own JSON loses what is for a program, says who and what by name, and puts the description before the comments : https://github.com/SpecDriven/plugins/blob/main/plugins/jira/test/jiraMcp.test.ts#L698 ]
-[test: a name with a text beside it keeps both, and text that only looks like JSON stays as it is : https://github.com/SpecDriven/plugins/blob/main/plugins/jira/test/jiraMcp.test.ts#L761 ]
+[test: a site added but never signed in to says to sign in : https://github.com/SpecDriven/plugins/blob/main/plugins/jira/test/jiraMcp.test.ts#L593 ]
+[test: an issue the tool refuses is said with the server's words, a missing one as not found : https://github.com/SpecDriven/plugins/blob/main/plugins/jira/test/jiraMcp.test.ts#L600 ]
+[test: a site with no MCP server says to add one, and the import's reader is gone with the plugin and in the demo : https://github.com/SpecDriven/plugins/blob/main/plugins/jira/test/jiraMcp.test.ts#L611 ]
+[test: Jira's own JSON loses what is for a program, says who and what by name, and puts the description before the comments : https://github.com/SpecDriven/plugins/blob/main/plugins/jira/test/jiraMcp.test.ts#L705 ]
+[test: a name with a text beside it keeps both, and text that only looks like JSON stays as it is : https://github.com/SpecDriven/plugins/blob/main/plugins/jira/test/jiraMcp.test.ts#L768 ]
 
 ## S7: The tool that reads an issue can be chosen @v1 [proposed]
 
@@ -130,11 +130,11 @@ The import writes nothing to Jira. The plugin's Jira tab (jira-pane.feature.md) 
 - and the tool chosen there is the one used, and blank goes back to the one found by its name
 - and a chosen tool the server no longer has, or one that takes no issue key, is said
 
-[test: it is found by its name, whatever the server's way of spelling it : https://github.com/SpecDriven/plugins/blob/main/plugins/jira/test/jiraMcp.test.ts#L628 ]
-[test: the one chosen in Settings is the one used, and one the server no longer has is none : https://github.com/SpecDriven/plugins/blob/main/plugins/jira/test/jiraMcp.test.ts#L637 ]
-[test: it is called with the issue's key under the argument its schema names for it : https://github.com/SpecDriven/plugins/blob/main/plugins/jira/test/jiraMcp.test.ts#L642 ]
-[test: a server with no tool named for it says so with its tools, until one is chosen in Settings : https://github.com/SpecDriven/plugins/blob/main/plugins/jira/test/jiraMcp.test.ts#L662 ]
-[test: a tool chosen that the server no longer has, or that takes no issue key, is said : https://github.com/SpecDriven/plugins/blob/main/plugins/jira/test/jiraMcp.test.ts#L684 ]
+[test: it is found by its name, whatever the server's way of spelling it : https://github.com/SpecDriven/plugins/blob/main/plugins/jira/test/jiraMcp.test.ts#L635 ]
+[test: the one chosen in Settings is the one used, and one the server no longer has is none : https://github.com/SpecDriven/plugins/blob/main/plugins/jira/test/jiraMcp.test.ts#L644 ]
+[test: it is called with the issue's key under the argument its schema names for it : https://github.com/SpecDriven/plugins/blob/main/plugins/jira/test/jiraMcp.test.ts#L649 ]
+[test: a server with no tool named for it says so with its tools, until one is chosen in Settings : https://github.com/SpecDriven/plugins/blob/main/plugins/jira/test/jiraMcp.test.ts#L669 ]
+[test: a tool chosen that the server no longer has, or that takes no issue key, is said : https://github.com/SpecDriven/plugins/blob/main/plugins/jira/test/jiraMcp.test.ts#L691 ]
 [test: the tool that reads an issue is the one found by its name until another is chosen, and a server with none says so : https://github.com/SpecDriven/plugins/blob/main/plugins/jira/test/jiraPluginSettings.test.tsx#L124 ]
 
 ## S8: Not in the demo or the hosted app @v1 [proposed]
