@@ -50,19 +50,12 @@ before: several browser tabs there all show the same one.
 - **File → Open Folder…** asks for a folder and opens it in a new window.
 - **File → Open Recent** lists the recent folders
   (spec-folders.feature.md); picking one opens it in a new window.
-- In the folder dialog, each folder that is not the open one has an **Open
-  in new window** action beside the plain Open, which switches the current
-  window as before. The recent-folders menu has **New window**, which opens
-  a window that asks for a folder. Both are offered in the desktop app
-  only.
-- The folder dialog marks every folder another window shows **other
-  window**. Such a folder has **Show window**, which brings that window to
-  the front, in place of both ways of opening it, and it stays on the list
-  until that window is closed. The dialog reads the list again each time it
-  opens, and each time its window comes back to the front while it is up.
+- The recent-folders menu has **New window**, which opens a window that
+  asks for a folder; it is offered in the desktop app only.
 - A window opened for a folder opens it the way a folder picked by hand is
-  opened: asked about when the folder is missing or its kind is not clear,
-  pulled, and put at the front of the recent list. Meanwhile it shows the
+  opened (spec-folders.feature.md "Open a folder from the File menu"):
+  asked about when the folder is missing, pulled, and put at the front of
+  the recent list. Meanwhile it shows the
   app loading, not the first-run screen, which comes up only when the folder
   could not be opened.
 - A `specdriven://` link (navigation.feature.md "links from outside the
@@ -70,8 +63,6 @@ before: several browser tabs there all show the same one.
   shows it and the folder is on the recent list, it opens in a new window.
   A link that names no folder this computer knows opens in the window used
   last. The same holds for a link the app is started with.
-- A folder being removed from the recent list must not be open in any
-  window.
 
 ## Closing and restarting
 
@@ -134,8 +125,8 @@ before: several browser tabs there all show the same one.
 
 [test: a run without windows reads the settings file as it is : https://github.com/SpecDriven/specdriven-app/blob/main/tests/workspace.test.ts#L108 ]
 [test: detached work reads the settings file, not the window's folder : https://github.com/SpecDriven/specdriven-app/blob/main/tests/workspace.test.ts#L242 ]
-[test: with no window registered the start syncs the folder the settings file names : https://github.com/SpecDriven/specdriven-app/blob/main/tests/multiWindow.test.ts#L147 ]
-[test: where there is no shell to open a window, the action is not offered and the route is not there : https://github.com/SpecDriven/specdriven-app/blob/main/tests/multiWindow.test.ts#L392 ]
+[test: with no window registered the start syncs the folder the settings file names : https://github.com/SpecDriven/specdriven-app/blob/main/tests/multiWindow.test.ts#L146 ]
+[test: where there is no shell to open a window, the action is not offered and the route is not there : https://github.com/SpecDriven/specdriven-app/blob/main/tests/multiWindow.test.ts#L391 ]
 
 ## S3: switching folders in one window leaves the others alone @v1 [proposed]
 
@@ -174,68 +165,43 @@ before: several browser tabs there all show the same one.
 
 [test: File holds New Window, Open Folder… and the recent folders, each opening a window : https://github.com/SpecDriven/specdriven-app/blob/main/tests/appMenu.test.ts#L45 ]
 [test: with no recent folders the submenu says so, and File ends in Quit off macOS : https://github.com/SpecDriven/specdriven-app/blob/main/tests/appMenu.test.ts#L59 ]
-[test: without them the standard File menu stays : https://github.com/SpecDriven/specdriven-app/blob/main/tests/appMenu.test.ts#L80 ]
+[test: without them the standard File menu stays : https://github.com/SpecDriven/specdriven-app/blob/main/tests/appMenu.test.ts#L99 ]
 [test: a window with no folder open is asked for one, whatever the settings name : https://github.com/SpecDriven/specdriven-app/blob/main/tests/workspace.test.ts#L118 ]
 
-## S7: a folder opens in a window of its own from the folder dialog @v1 [proposed]
-
-- **Given** the folder dialog lists folders A, B and C, and A is open
-- **When** the user picks "Open in new window" for folder B
-- **Then** a second window opens folder B, as a folder picked by hand is opened
-- **And** the second window never shows the first-run screen on the way: it
-  shows the app loading, then folder B — the first-run screen comes up only
-  when folder B could not be opened, with the reason
-- **And** the first window still shows folder A
-
-[test: every folder but the open one can be opened in a window of its own, where there are windows to open : https://github.com/SpecDriven/specdriven-app/blob/main/tests/specFolders.test.tsx#L260 ]
-[test: outside the desktop app the action is not offered : https://github.com/SpecDriven/specdriven-app/blob/main/tests/specFolders.test.tsx#L272 ]
-[test: the action hands back the entry with its kind, and switches nothing : https://github.com/SpecDriven/specdriven-app/blob/main/tests/specFolders.test.tsx#L277 ]
-[test: a window opening the folder it was opened for does not show the first-run screen : https://github.com/SpecDriven/specdriven-app/blob/main/tests/startFolder.test.tsx#L226 ]
-[test: Open in new window asks the shell for a window on the folder, or for one that asks for a folder : https://github.com/SpecDriven/specdriven-app/blob/main/tests/multiWindow.test.ts#L373 ]
-[test: a window opened for a folder tells its page once, as it boots, and opens it like a folder picked by hand : https://github.com/SpecDriven/specdriven-app/blob/main/tests/multiWindow.test.ts#L398 ]
-
-## S8: opening a folder that is already open focuses its window @v1 [proposed]
+## S7: opening a folder that is already open focuses its window @v1 [proposed]
 
 - **Given** two windows, one on folder A and one on folder B
 - **When** the user opens folder A from the second window
 - **Then** the first window comes to the front
 - **And** the second window still shows folder B
 
-[test: picking a folder another window shows brings that window forward and switches nothing : https://github.com/SpecDriven/specdriven-app/blob/main/tests/multiWindow.test.ts#L416 ]
-[test: a GitHub url and the folder it is cloned into are the same folder to the windows : https://github.com/SpecDriven/specdriven-app/blob/main/tests/multiWindow.test.ts#L498 ]
-[test: bringing a window forward and closing the others are the shell's to do, and nothing without one : https://github.com/SpecDriven/specdriven-app/blob/main/tests/multiWindow.test.ts#L539 ]
+[test: picking a folder another window shows brings that window forward and switches nothing : https://github.com/SpecDriven/specdriven-app/blob/main/tests/multiWindow.test.ts#L415 ]
+[test: a GitHub url and the folder it is cloned into are the same folder to the windows : https://github.com/SpecDriven/specdriven-app/blob/main/tests/multiWindow.test.ts#L457 ]
+[test: bringing a window forward and closing the others are the shell's to do, and nothing without one : https://github.com/SpecDriven/specdriven-app/blob/main/tests/multiWindow.test.ts#L498 ]
 
-## S9: a folder open in a window cannot be removed from the list @v1 [proposed]
-
-- **Given** two windows, one on folder A and one on folder B
-- **When** the user removes folder B from the recent list in the first window
-- **Then** the app refuses, saying the folder is open in another window
-
-[test: a folder open in a window cannot be taken off the recent list : https://github.com/SpecDriven/specdriven-app/blob/main/tests/multiWindow.test.ts#L471 ]
-
-## S10: every open folder is synced @v1 [proposed]
+## S8: every open folder is synced @v1 [proposed]
 
 - **Given** two windows on two specifications folders with saved changes in each
 - **When** the reload tick runs
 - **Then** each folder's changes are committed to its own repository
 - **And** a window showing a code repository is not synced
 
-[test: the app's start syncs the folder of every window, and no code repository : https://github.com/SpecDriven/specdriven-app/blob/main/tests/multiWindow.test.ts#L135 ]
-[test: a window opened later has its folder synced as it opens : https://github.com/SpecDriven/specdriven-app/blob/main/tests/multiWindow.test.ts#L153 ]
-[test: the reload tick syncs every open folder : https://github.com/SpecDriven/specdriven-app/blob/main/tests/multiWindow.test.ts#L165 ]
-[test: a folder a window leaves is synced once more : https://github.com/SpecDriven/specdriven-app/blob/main/tests/multiWindow.test.ts#L179 ]
+[test: the app's start syncs the folder of every window, and no code repository : https://github.com/SpecDriven/specdriven-app/blob/main/tests/multiWindow.test.ts#L134 ]
+[test: a window opened later has its folder synced as it opens : https://github.com/SpecDriven/specdriven-app/blob/main/tests/multiWindow.test.ts#L152 ]
+[test: the reload tick syncs every open folder : https://github.com/SpecDriven/specdriven-app/blob/main/tests/multiWindow.test.ts#L164 ]
+[test: a folder a window leaves is synced once more : https://github.com/SpecDriven/specdriven-app/blob/main/tests/multiWindow.test.ts#L178 ]
 [test: a timer loop started by a window's request works for no window : https://github.com/SpecDriven/specdriven-app/blob/main/tests/workspace.test.ts#L227 ]
 
-## S11: a sync server is connected once per open folder @v1 [proposed]
+## S9: a sync server is connected once per open folder @v1 [proposed]
 
 - **Given** a sync server is named in Settings
 - **And** two windows on two specifications folders
 - **When** one window switches to another folder
 - **Then** its connection moves to that folder and the other window's stays
 
-[test: a sync server named in Settings is connected once per open specifications folder : https://github.com/SpecDriven/specdriven-app/blob/main/tests/multiWindow.test.ts#L265 ]
+[test: a sync server named in Settings is connected once per open specifications folder : https://github.com/SpecDriven/specdriven-app/blob/main/tests/multiWindow.test.ts#L264 ]
 
-## S12: a plugin shows only in the window of the folder that enabled it @v1 [proposed]
+## S10: a plugin shows only in the window of the folder that enabled it @v1 [proposed]
 
 - **Given** folder A has the Roadmap plugin switched on and folder B does not
 - **And** both are open
@@ -243,50 +209,50 @@ before: several browser tabs there all show the same one.
 - **Then** only A's window has the Roadmap tab
 - **And** no `roadmap` folder is created in folder B
 
-[test: a plugin switched on for one open folder shows in that folder's window alone : https://github.com/SpecDriven/specdriven-app/blob/main/tests/multiWindow.test.ts#L295 ]
-[test: a plugin's files are created in the folder that has it on, and in no other : https://github.com/SpecDriven/specdriven-app/blob/main/tests/multiWindow.test.ts#L311 ]
-[test: a plugin stays loaded while any open folder uses it : https://github.com/SpecDriven/specdriven-app/blob/main/tests/multiWindow.test.ts#L324 ]
-[test: a window that closes takes the plugins only its folder used with it : https://github.com/SpecDriven/specdriven-app/blob/main/tests/multiWindow.test.ts#L340 ]
-[test: a plugin's routes and sync hooks are its own, and answer only where it is let through : https://github.com/SpecDriven/specdriven-app/blob/main/tests/multiWindow.test.ts#L565 ]
-[test: each window is let through to its own folder's plugins, and a tick to its folder's : https://github.com/SpecDriven/specdriven-app/blob/main/tests/multiWindow.test.ts#L589 ]
+[test: a plugin switched on for one open folder shows in that folder's window alone : https://github.com/SpecDriven/specdriven-app/blob/main/tests/multiWindow.test.ts#L294 ]
+[test: a plugin's files are created in the folder that has it on, and in no other : https://github.com/SpecDriven/specdriven-app/blob/main/tests/multiWindow.test.ts#L310 ]
+[test: a plugin stays loaded while any open folder uses it : https://github.com/SpecDriven/specdriven-app/blob/main/tests/multiWindow.test.ts#L323 ]
+[test: a window that closes takes the plugins only its folder used with it : https://github.com/SpecDriven/specdriven-app/blob/main/tests/multiWindow.test.ts#L339 ]
+[test: a plugin's routes and sync hooks are its own, and answer only where it is let through : https://github.com/SpecDriven/specdriven-app/blob/main/tests/multiWindow.test.ts#L524 ]
+[test: each window is let through to its own folder's plugins, and a tick to its folder's : https://github.com/SpecDriven/specdriven-app/blob/main/tests/multiWindow.test.ts#L548 ]
 
-## S13: each window has its own folder picker @v1 [proposed]
+## S11: each window has its own folder picker @v1 [proposed]
 
 - **Given** two windows
 - **When** each opens the folder picker
 - **Then** two pickers open, and each window gets its own answer
 
-[test: each window has its own folder picker, and its own answer : https://github.com/SpecDriven/specdriven-app/blob/main/tests/multiWindow.test.ts#L246 ]
+[test: each window has its own folder picker, and its own answer : https://github.com/SpecDriven/specdriven-app/blob/main/tests/multiWindow.test.ts#L245 ]
 
-## S14: a window lists its own folder's agent sessions @v1 [proposed]
+## S12: a window lists its own folder's agent sessions @v1 [proposed]
 
 - **Given** two windows, and a coding agent session started in each folder
 - **When** each window lists its sessions
 - **Then** each shows only the session of its own folder
 
-[test: a window lists its own folder's sessions, not another window's : https://github.com/SpecDriven/specdriven-app/blob/main/tests/multiWindow.test.ts#L190 ]
-[test: switching folders in one window ends its old folder's sessions and no other window's : https://github.com/SpecDriven/specdriven-app/blob/main/tests/multiWindow.test.ts#L203 ]
+[test: a window lists its own folder's sessions, not another window's : https://github.com/SpecDriven/specdriven-app/blob/main/tests/multiWindow.test.ts#L189 ]
+[test: switching folders in one window ends its old folder's sessions and no other window's : https://github.com/SpecDriven/specdriven-app/blob/main/tests/multiWindow.test.ts#L202 ]
 
-## S15: closing a window ends its folder's agent sessions @v1 [proposed]
+## S13: closing a window ends its folder's agent sessions @v1 [proposed]
 
 - **Given** two windows, and a coding agent session started in each folder
 - **When** the user closes the second window
 - **Then** the session of its folder ends
 - **And** the first window's session goes on
 
-[test: closing a window while another stays ends its folder's sessions : https://github.com/SpecDriven/specdriven-app/blob/main/tests/multiWindow.test.ts#L214 ]
-[test: closing the last window leaves its sessions running : https://github.com/SpecDriven/specdriven-app/blob/main/tests/multiWindow.test.ts#L237 ]
+[test: closing a window while another stays ends its folder's sessions : https://github.com/SpecDriven/specdriven-app/blob/main/tests/multiWindow.test.ts#L213 ]
+[test: closing the last window leaves its sessions running : https://github.com/SpecDriven/specdriven-app/blob/main/tests/multiWindow.test.ts#L236 ]
 [test: a closed window drops out of the open set; its record keeps its folder : https://github.com/SpecDriven/specdriven-app/blob/main/tests/workspace.test.ts#L185 ]
 
-## S16: closing a window with a working session asks first @v1 [proposed]
+## S14: closing a window with a working session asks first @v1 [proposed]
 
 - **Given** two windows, and an agent session in the second that is still working
 - **When** the user closes the second window and cancels
 - **Then** the window stays open and the session goes on
 
-[test: a window whose folder has a session at work is one to ask about before it closes : https://github.com/SpecDriven/specdriven-app/blob/main/tests/multiWindow.test.ts#L225 ]
+[test: a window whose folder has a session at work is one to ask about before it closes : https://github.com/SpecDriven/specdriven-app/blob/main/tests/multiWindow.test.ts#L224 ]
 
-## S17: all windows come back after a restart @v1 [proposed]
+## S15: all windows come back after a restart @v1 [proposed]
 
 - **Given** two windows open on folders A and B, each moved and resized
 - **When** the user quits the app and starts it again
@@ -301,7 +267,7 @@ before: several browser tabs there all show the same one.
 [test: the first run is a first run; every restart must render two windows : https://github.com/SpecDriven/specdriven-app/blob/main/tests/crashTestDesktop.test.ts#L217 ]
 [test: the profile is left as an app with two folders open would leave it, the first run's geometry kept : https://github.com/SpecDriven/specdriven-app/blob/main/tests/crashTestDesktop.test.ts#L224 ]
 
-## S18: a window closed before the quit stays closed @v1 [proposed]
+## S16: a window closed before the quit stays closed @v1 [proposed]
 
 - **Given** two windows open on folders A and B
 - **When** the user closes B's window, quits the app and starts it again
@@ -313,7 +279,7 @@ before: several browser tabs there all show the same one.
 [test: closing the last window keeps it as the one that comes back : https://github.com/SpecDriven/specdriven-app/blob/main/tests/windowSession.test.ts#L101 ]
 [test: the places remembered are capped, the oldest going first : https://github.com/SpecDriven/specdriven-app/blob/main/tests/windowSession.test.ts#L115 ]
 
-## S19: a folder picked in the web version opens in the desktop app @v1 [proposed]
+## S17: a folder picked in the web version opens in the desktop app @v1 [proposed]
 
 - **Given** the desktop app was quit with windows on folders A and B
 - **And** the web version, which shares the settings, then switched to folder Z
@@ -323,7 +289,7 @@ before: several browser tabs there all show the same one.
 [test: a folder picked elsewhere since the last run opens in the window used last : https://github.com/SpecDriven/specdriven-app/blob/main/tests/windowSession.test.ts#L70 ]
 [test: the folder a window last wrote to the settings file is kept for the next start : https://github.com/SpecDriven/specdriven-app/blob/main/tests/workspace.test.ts#L286 ]
 
-## S20: a link opens in the window that shows its folder @v1 [proposed]
+## S18: a link opens in the window that shows its folder @v1 [proposed]
 
 - **Given** two windows, one on folder A and one on folder B
 - **When** the user follows a `specdriven://` link to a spec in folder B
@@ -336,7 +302,7 @@ before: several browser tabs there all show the same one.
 [test: a second launch without a link brings the window used last to the front : https://github.com/SpecDriven/specdriven-app/blob/main/tests/linkRouting.test.ts#L270 ]
 [test: a page never opens a window of the app, even onto its own pages : https://github.com/SpecDriven/specdriven-app/blob/main/tests/linkRouting.test.ts#L50 ]
 
-## S21: a link to a folder no window shows opens a new window @v1 [proposed]
+## S19: a link to a folder no window shows opens a new window @v1 [proposed]
 
 - **Given** one window on folder A, and folder B on the recent list
 - **When** the user follows a `specdriven://` link to a spec in folder B
@@ -344,30 +310,16 @@ before: several browser tabs there all show the same one.
 
 [test: a folder opened before that no window shows gets a window of its own, on the linked page : https://github.com/SpecDriven/specdriven-app/blob/main/tests/linkRouting.test.ts#L244 ]
 
-## S22: signing out closes the other windows @v1 [proposed]
+## S20: signing out closes the other windows @v1 [proposed]
 
 - **Given** two windows
 - **When** the user signs out in the first
 - **Then** what was saved in both folders is pushed first
 - **And** the first shows the sign-in screen and the second closes
 
-[test: signing out in one window closes the others : https://github.com/SpecDriven/specdriven-app/blob/main/tests/multiWindow.test.ts#L481 ]
+[test: signing out in one window closes the others : https://github.com/SpecDriven/specdriven-app/blob/main/tests/multiWindow.test.ts#L440 ]
 
-## S23: the folder dialog marks the folders other windows show @v1 [proposed]
-
-- **Given** three windows, on folders A and B and on code repository C, and
-  folder D on the recent list, open in no window
-- **When** the user opens the folder dialog in the first window
-- **Then** A is badged "open", and B and C are badged "other window"
-- **And** B and C each have "Show window", which brings their window to the
-  front, and neither Open, "Open in new window" nor a working remove button
-- **And** D has Open, "Open in new window" and remove, as before
-
-[test: each window is told which folders on the list the other windows show : https://github.com/SpecDriven/specdriven-app/blob/main/tests/multiWindow.test.ts#L441 ]
-[test: a folder another window shows is badged, offers its window, and is neither opened nor removed here : https://github.com/SpecDriven/specdriven-app/blob/main/tests/specFolders.test.tsx#L328 ]
-[test: Show window hands back the entry of the folder whose window comes forward : https://github.com/SpecDriven/specdriven-app/blob/main/tests/specFolders.test.tsx#L367 ]
-
-## S24: a development run opens several windows @v1 [proposed]
+## S21: a development run opens several windows @v1 [proposed]
 
 - **Given** `bun run dev` is running, and `bun run dev:electron` beside it
 - **When** the user opens folder B in a new window while the first shows
@@ -381,7 +333,7 @@ before: several browser tabs there all show the same one.
 [test: only requests to the dev server's own address pass through the desktop process : https://github.com/SpecDriven/specdriven-app/blob/main/tests/devFrontend.test.ts#L16 ]
 [test: a page the dev server has no route for loads the app shell, and a missing file stays missing : https://github.com/SpecDriven/specdriven-app/blob/main/tests/devFrontend.test.ts#L31 ]
 
-## S25: each window is named after its folder @v1 [proposed]
+## S22: each window is named after its folder @v1 [proposed]
 
 - **Given** two windows, one on folder `specs-insurance` with the feature
   Checkout open, and one on the code repository `bookshop`

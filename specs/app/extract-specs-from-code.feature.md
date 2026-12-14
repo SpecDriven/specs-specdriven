@@ -20,7 +20,7 @@ The specification folder is an ordinary one afterwards (spec-folders.feature.md)
 **Updated by:** vydra
 
 - **Given** the app on the developer's own machine
-- **When** the user picks "Extract specs from code" on the first-run screen, "Extract specs from code…" under Manage folders, or "Extract specs from a code project…" in the command palette
+- **When** the user picks "Extract specs from code" on the first-run screen, File → Extract Specs from Code Project… in the desktop app, or "Extract specs from a code project…" in the command palette
 - **Then** a dialog asks for the code project's folder — typed, or picked with Browse… — and reads it
 - **And** with a code repository open, the dialog starts on that repository without asking
 - **And** from the first-run screen the project opens as a code repository first, so that its agents are at hand, and the dialog starts on it
@@ -493,11 +493,14 @@ Then: we get
 Goal: ask user if this repo should be initialized and init the repo before continuing.
 Only if its not a marketplace folder or a source folder.
 
+A plugin marketplace (a `marketplace.json` or `.claude-plugin/marketplace.json` at its root) and a folder with a `src` folder are never offered set-up, the same rule as code-repo-mode.feature.md "Initialize a code folder as a specs folder".
+
 [test: an empty repository is asked about, and nothing is written until the user agrees : https://github.com/SpecDriven/specdriven-app/blob/main/tests/extractRoutes.test.ts#L560 ]
 [test: once agreed, it is set up, the folders added, and all of it pushed as one commit : https://github.com/SpecDriven/specdriven-app/blob/main/tests/extractRoutes.test.ts#L568 ]
 [test: a repository holding only what GitHub starts one with keeps its README : https://github.com/SpecDriven/specdriven-app/blob/main/tests/extractRoutes.test.ts#L588 ]
 [test: a folder holding anything else, or a code repository's specs link, is still refused : https://github.com/SpecDriven/specdriven-app/blob/main/tests/extractRoutes.test.ts#L601 ]
-[test: a new folder is not made over it; the answer offers to add to it instead : https://github.com/SpecDriven/specdriven-app/blob/main/tests/extractRoutes.test.ts#L612 ]
+[test: a fresh repository that is a plugin marketplace or holds a src folder is not offered set-up : https://github.com/SpecDriven/specdriven-app/blob/main/tests/extractRoutes.test.ts#L612 ]
+[test: a new folder is not made over it; the answer offers to add to it instead : https://github.com/SpecDriven/specdriven-app/blob/main/tests/extractRoutes.test.ts#L624 ]
 [test: an empty repository named by its url is asked about, then set up, pushed and opened by its url : https://github.com/SpecDriven/specdriven-app/blob/main/tests/extractPublish.test.ts#L405 ]
 [test: an empty repository is asked about, and set up only on a yes : https://github.com/SpecDriven/specdriven-app/blob/main/tests/extractSetUp.test.tsx#L114 ]
 [test: Not now leaves the folder as it is : https://github.com/SpecDriven/specdriven-app/blob/main/tests/extractSetUp.test.tsx#L131 ]
@@ -527,10 +530,10 @@ Final result:
 
 ![image](/.images/image-ac44191b.png)
 
-[test: linking is offered ticked when the project has tests and a repository on github.com : https://github.com/SpecDriven/specdriven-app/blob/main/tests/linkTestsDialog.test.tsx#L55 ]
-[test: linking cannot be ticked for a project with nowhere for the links to point and says why : https://github.com/SpecDriven/specdriven-app/blob/main/tests/linkTestsDialog.test.tsx#L64 ]
-[test: linking cannot be ticked for a project that has no tests : https://github.com/SpecDriven/specdriven-app/blob/main/tests/linkTestsDialog.test.tsx#L111 ]
-[test: linking is not offered where no agent drafts the specs : https://github.com/SpecDriven/specdriven-app/blob/main/tests/linkTestsDialog.test.tsx#L117 ]
+[test: linking is offered ticked when the project has tests and a repository on github.com : https://github.com/SpecDriven/specdriven-app/blob/main/tests/linkTestsDialog.test.tsx#L54 ]
+[test: linking cannot be ticked for a project with nowhere for the links to point and says why : https://github.com/SpecDriven/specdriven-app/blob/main/tests/linkTestsDialog.test.tsx#L63 ]
+[test: linking cannot be ticked for a project that has no tests : https://github.com/SpecDriven/specdriven-app/blob/main/tests/linkTestsDialog.test.tsx#L110 ]
+[test: linking is not offered where no agent drafts the specs : https://github.com/SpecDriven/specdriven-app/blob/main/tests/linkTestsDialog.test.tsx#L116 ]
 [test: the analysis says whether the project's tests can be linked : https://github.com/SpecDriven/specdriven-app/blob/main/tests/intentLinking.test.ts#L541 ]
 [test: a run asked to link tests links each feature's tests as soon as it is drafted : https://github.com/SpecDriven/specdriven-app/blob/main/tests/intentLinking.test.ts#L147 ]
 [test: a feature's links are there while the rest of the project is still being drafted : https://github.com/SpecDriven/specdriven-app/blob/main/tests/intentLinking.test.ts#L173 ]
@@ -588,20 +591,19 @@ Final result:
 ## S31: Tests are linked later, on their own @v1 [proposed]
 
 - **Given** a specification folder that is open, with specs extracted from a code project
-- **When** the user picks "Link tests…" in the list of a drafting run that is over and did not link, "Link tests to specs…" under Manage folders, or "Link tests to specs…" in the command palette
+- **When** the user picks "Link tests…" in the list of a drafting run that is over and did not link, or "Link tests to specs…" in the command palette
 - **Then** a dialog names the code repository — chosen, when the folder has several — with how many test files it has and where the links point, and asks which features to link: every extracted one, or one folder's, starting on the folder selected in the sidebar
 - **And** it asks for the agent and model, and Link tests starts the run in the background
 - **And** only features that say which code they were extracted from are linked: one a person wrote, or imported from elsewhere, is left alone
 - **And** a folder with no code repository, with no extracted feature, or with no agent says so in place of the fields, and a repository whose tests cannot be linked says why
 - **And** the run is refused while specs are still being drafted, when no feature in the scope was extracted from code, and when the project has no repository on GitHub that the app found or the user named
 
-[test: the dialog says what will be linked and where the links point : https://github.com/SpecDriven/specdriven-app/blob/main/tests/linkTestsDialog.test.tsx#L138 ]
-[test: the folder selected in the sidebar is the scope it starts on : https://github.com/SpecDriven/specdriven-app/blob/main/tests/linkTestsDialog.test.tsx#L152 ]
-[test: a repository whose tests cannot be linked says why and cannot be started on : https://github.com/SpecDriven/specdriven-app/blob/main/tests/linkTestsDialog.test.tsx#L158 ]
-[test: a folder with nothing extracted, no code repository or no agent says so in place of the fields : https://github.com/SpecDriven/specdriven-app/blob/main/tests/linkTestsDialog.test.tsx#L183 ]
-[test: the dialog waits for what could be linked before it offers anything : https://github.com/SpecDriven/specdriven-app/blob/main/tests/linkTestsDialog.test.tsx#L209 ]
-[test: the agent picked last time is the one the dialog starts on : https://github.com/SpecDriven/specdriven-app/blob/main/tests/linkTestsDialog.test.tsx#L192 ]
-[test: the folders dialog offers linking only where a specification folder is open : https://github.com/SpecDriven/specdriven-app/blob/main/tests/linkTestsDialog.test.tsx#L215 ]
+[test: the dialog says what will be linked and where the links point : https://github.com/SpecDriven/specdriven-app/blob/main/tests/linkTestsDialog.test.tsx#L137 ]
+[test: the folder selected in the sidebar is the scope it starts on : https://github.com/SpecDriven/specdriven-app/blob/main/tests/linkTestsDialog.test.tsx#L151 ]
+[test: a repository whose tests cannot be linked says why and cannot be started on : https://github.com/SpecDriven/specdriven-app/blob/main/tests/linkTestsDialog.test.tsx#L157 ]
+[test: a folder with nothing extracted, no code repository or no agent says so in place of the fields : https://github.com/SpecDriven/specdriven-app/blob/main/tests/linkTestsDialog.test.tsx#L182 ]
+[test: the dialog waits for what could be linked before it offers anything : https://github.com/SpecDriven/specdriven-app/blob/main/tests/linkTestsDialog.test.tsx#L208 ]
+[test: the agent picked last time is the one the dialog starts on : https://github.com/SpecDriven/specdriven-app/blob/main/tests/linkTestsDialog.test.tsx#L191 ]
 [test: a run that drafted without linking offers to link the tests once it is over : https://github.com/SpecDriven/specdriven-app/blob/main/tests/extractionProgress.test.tsx#L231 ]
 [test: a run still at work or one that linked its tests does not offer it : https://github.com/SpecDriven/specdriven-app/blob/main/tests/extractionProgress.test.tsx#L241 ]
 [test: a run whose project has nowhere for links to point says why in place of the offer : https://github.com/SpecDriven/specdriven-app/blob/main/tests/extractionProgress.test.tsx#L250 ]
@@ -624,12 +626,12 @@ Final result:
 - **And** with no agent to ask the run waits, saying so, and can be resumed
 - **And** each feature given its links shows in the page as one that was written does
 
-[test: a run that only links tests says how many features it is through and how it ended : https://github.com/SpecDriven/specdriven-app/blob/main/tests/linkTestsDialog.test.tsx#L244 ]
-[test: a run that drafts and then links says which of the two it is at : https://github.com/SpecDriven/specdriven-app/blob/main/tests/linkTestsDialog.test.tsx#L256 ]
-[test: a folder's line says what came of its tests : https://github.com/SpecDriven/specdriven-app/blob/main/tests/linkTestsDialog.test.tsx#L270 ]
-[test: a run with tests left to link can be taken up again and each linked feature reloads the page : https://github.com/SpecDriven/specdriven-app/blob/main/tests/linkTestsDialog.test.tsx#L293 ]
-[test: the list of a linking run opens each feature it linked and names the count : https://github.com/SpecDriven/specdriven-app/blob/main/tests/linkTestsDialog.test.tsx#L302 ]
-[test: the pill of a linking run is named for what it does and flags a failed feature : https://github.com/SpecDriven/specdriven-app/blob/main/tests/linkTestsDialog.test.tsx#L315 ]
+[test: a run that only links tests says how many features it is through and how it ended : https://github.com/SpecDriven/specdriven-app/blob/main/tests/linkTestsDialog.test.tsx#L237 ]
+[test: a run that drafts and then links says which of the two it is at : https://github.com/SpecDriven/specdriven-app/blob/main/tests/linkTestsDialog.test.tsx#L249 ]
+[test: a folder's line says what came of its tests : https://github.com/SpecDriven/specdriven-app/blob/main/tests/linkTestsDialog.test.tsx#L263 ]
+[test: a run with tests left to link can be taken up again and each linked feature reloads the page : https://github.com/SpecDriven/specdriven-app/blob/main/tests/linkTestsDialog.test.tsx#L286 ]
+[test: the list of a linking run opens each feature it linked and names the count : https://github.com/SpecDriven/specdriven-app/blob/main/tests/linkTestsDialog.test.tsx#L295 ]
+[test: the pill of a linking run is named for what it does and flags a failed feature : https://github.com/SpecDriven/specdriven-app/blob/main/tests/linkTestsDialog.test.tsx#L308 ]
 [test: a run that is cancelled stops linking and resumes where it stopped : https://github.com/SpecDriven/specdriven-app/blob/main/tests/intentLinking.test.ts#L427 ]
 [test: a failed linking turn leaves the drafted feature and is retried on its own : https://github.com/SpecDriven/specdriven-app/blob/main/tests/intentLinking.test.ts#L321 ]
 [test: with no agent to ask the run waits and says so : https://github.com/SpecDriven/specdriven-app/blob/main/tests/intentLinking.test.ts#L456 ]
@@ -716,9 +718,9 @@ Final result:
 [test: a project on GitHub Enterprise links to the repository its origin names : https://github.com/SpecDriven/specdriven-app/blob/main/tests/intentTestLinks.test.ts#L250 ]
 [test: the GitHub URL the dialog names is where the links point, whatever the origin says : https://github.com/SpecDriven/specdriven-app/blob/main/tests/intentTestLinks.test.ts#L267 ]
 [test: a dialog is told to ask for the GitHub URL of every project that is not on github.com : https://github.com/SpecDriven/specdriven-app/blob/main/tests/intentTestLinks.test.ts#L280 ]
-[test: a project on GitHub Enterprise is offered linked, with the GitHub URL the app found in a field : https://github.com/SpecDriven/specdriven-app/blob/main/tests/linkTestsDialog.test.tsx#L73 ]
-[test: what is typed in the GitHub URL field decides where the links point : https://github.com/SpecDriven/specdriven-app/blob/main/tests/linkTestsDialog.test.tsx#L86 ]
-[test: a repository on GitHub Enterprise is linked at the GitHub URL in its field : https://github.com/SpecDriven/specdriven-app/blob/main/tests/linkTestsDialog.test.tsx#L170 ]
+[test: a project on GitHub Enterprise is offered linked, with the GitHub URL the app found in a field : https://github.com/SpecDriven/specdriven-app/blob/main/tests/linkTestsDialog.test.tsx#L72 ]
+[test: what is typed in the GitHub URL field decides where the links point : https://github.com/SpecDriven/specdriven-app/blob/main/tests/linkTestsDialog.test.tsx#L85 ]
+[test: a repository on GitHub Enterprise is linked at the GitHub URL in its field : https://github.com/SpecDriven/specdriven-app/blob/main/tests/linkTestsDialog.test.tsx#L169 ]
 [test: a run links to the GitHub URL the wizard's field named : https://github.com/SpecDriven/specdriven-app/blob/main/tests/intentLinking.test.ts#L273 ]
 [test: a project on GitHub Enterprise is linked to the repository its origin names : https://github.com/SpecDriven/specdriven-app/blob/main/tests/intentLinking.test.ts#L489 ]
 [test: linking later points the links at the GitHub URL the dialog named : https://github.com/SpecDriven/specdriven-app/blob/main/tests/intentLinking.test.ts#L503 ]

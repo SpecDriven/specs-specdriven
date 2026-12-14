@@ -124,26 +124,7 @@ was beside it; a file a newer app wrote is read as it is.
 
 [test: POST /api/auth/github/token signs in, and refuses a bad token or host : https://github.com/SpecDriven/specdriven-app/blob/main/tests/personalAccessToken.test.ts#L139 ]
 
-## S6: changing the data repo @v1 [proposed]
-
-**Created by:** vydra
-
-**Updated by:** vydra
-
-- Given: a data repo is configured, and the sidebar header shows its folder
-  name only — parent folders appear in a tooltip, and the full path in the
-  "Open a folder" dialog
-- When: the user opens Manage folders… (the recent folders menu next to the
-  name, or the command palette) and chooses "Open another folder…"
-- Then: the "Open a folder" dialog opens pre-filled with the open folder
-- and the header has no separate edit (✎) button: Manage folders is the one
-  place to open, add or remove a folder
-- and confirming a new value switches the app to that repo, resetting the
-  view to home (the old selection belonged to the old repo)
-- and a value the server rejects leaves the current repo in place, with the
-  error shown as a status note
-
-## S7: clone from GitHub with a personal access token @v1 [proposed]
+## S6: clone from GitHub with a personal access token @v1 [proposed]
 
 - Given: the first-run form, on a machine that may have neither git nor the
   GitHub CLI
@@ -160,7 +141,7 @@ was beside it; a file a newer app wrote is read as it is.
 
 [test: a pasted token for github.com is stored without a host : https://github.com/SpecDriven/specdriven-app/blob/main/tests/personalAccessToken.test.ts#L132 ]
 
-## S8: first run offers a folder or a clone @v1 [proposed]
+## S7: first run offers a folder or a clone @v1 [proposed]
 
 - Given: no data repo is configured, in the local web app or the desktop
   app
@@ -172,21 +153,7 @@ was beside it; a file a newer app wrote is read as it is.
 - and the hosted app keeps its single GitHub url field, its token living
   on the account page
 
-## S9: forgetting a data repo @v1 [proposed]
-
-**Created by:** RomanWright
-
-**Updated by:** RomanWright
-
-- Given: a data repo is configured, and the sidebar header shows its folder
-  name only — parent folders appear in a tooltip, and the full path in the
-  edit dialog
-
-- When: the user clicks the edit (✎) button next to the name
-- Then: a dialog opens pre-filled with the current data repo
-- A button in this dialog causes the app to stop showing this existing data repo in the dropdown
-
-## S10: migrating the pre-settings.json layout @v1 [proposed]
+## S8: migrating the pre-settings.json layout @v1 [proposed]
 
 **Created by:** vydra
 
@@ -198,7 +165,7 @@ was beside it; a file a newer app wrote is read as it is.
 - and the next save moves it to `./.specdriven/settings.yaml`, preserving
   every setting
 
-## S11: no settings file anywhere @v1 [proposed]
+## S9: no settings file anywhere @v1 [proposed]
 
 **Created by:** vydra
 
@@ -211,7 +178,7 @@ was beside it; a file a newer app wrote is read as it is.
 [test: no settings file anywhere reads as empty state and names no file : https://github.com/SpecDriven/specdriven-app/blob/main/tests/persistence/settings.test.ts#L31 ]
 [test: a write with no file anywhere creates the project file, and a read finds it : https://github.com/SpecDriven/specdriven-app/blob/main/tests/persistence/settings.test.ts#L36 ]
 
-## S12: only the home settings file exists @v1 [proposed]
+## S10: only the home settings file exists @v1 [proposed]
 
 **Created by:** vydra
 
@@ -225,7 +192,7 @@ was beside it; a file a newer app wrote is read as it is.
 
 [test: the home file is the fallback, and a write goes back to it : https://github.com/SpecDriven/specdriven-app/blob/main/tests/persistence/settings.test.ts#L49 ]
 
-## S13: picking the data directory with the native folder chooser @v1 [proposed]
+## S11: picking the data directory with the native folder chooser @v1 [proposed]
 
 **Created by:** vydra
 
@@ -248,7 +215,7 @@ was beside it; a file a newer app wrote is read as it is.
 [test: POST /api/choose-folder returns the picked path : https://github.com/SpecDriven/specdriven-app/blob/main/tests/folderChooser.test.ts#L136 ]
 [test: POST /api/choose-folder is 501 with no native chooser : https://github.com/SpecDriven/specdriven-app/blob/main/tests/folderChooser.test.ts#L145 ]
 
-## S14: the data repo is pulled on start @v1 [proposed]
+## S12: the data repo is pulled on start @v1 [proposed]
 
 **Created by:** vydra
 
@@ -266,7 +233,7 @@ was beside it; a file a newer app wrote is read as it is.
 
 [test: the data repo is pulled on app start, before the first read : https://github.com/SpecDriven/specdriven-app/blob/main/tests/appStartSync.test.ts#L82 ]
 
-## S15: the first-run clone lands in the repos folder on Windows too @v1 [proposed]
+## S13: the first-run clone lands in the repos folder on Windows too @v1 [proposed]
 
 - Given: a Windows machine with neither git nor the GitHub CLI, so the
   built-in engine clones
@@ -280,7 +247,7 @@ was beside it; a file a newer app wrote is read as it is.
 [test: a failed clone on the bundled engine reports the url and git's output : https://github.com/SpecDriven/specdriven-app/blob/main/tests/gitEngine.test.ts#L342 ]
 [test: the bundled engine clones into an absolute target whose parent does not exist : https://github.com/SpecDriven/specdriven-app/blob/main/tests/gitEngine.test.ts#L356 ]
 
-## S16: the project settings file wins @v1 [proposed]
+## S14: the project settings file wins @v1 [proposed]
 
 **Created by:** vydra
 
@@ -294,7 +261,7 @@ was beside it; a file a newer app wrote is read as it is.
 [test: the project file wins over the home one : https://github.com/SpecDriven/specdriven-app/blob/main/tests/persistence/settings.test.ts#L66 ]
 [test: a settings file that does not parse is empty state, not a reason to read the home file : https://github.com/SpecDriven/specdriven-app/blob/main/tests/persistence/settings.test.ts#L87 ]
 
-## S17: the server cannot be reached at start @v1 [proposed]
+## S15: the server cannot be reached at start @v1 [proposed]
 
 **Created by:** vydra
 
@@ -315,7 +282,7 @@ was beside it; a file a newer app wrote is read as it is.
 [test: an error answer is reported with the server's message and not retried : https://github.com/SpecDriven/specdriven-app/blob/main/tests/bootStateRetry.test.ts#L60 ]
 [test: a server that never answers is reported as stuck after the timeout, not retried : https://github.com/SpecDriven/specdriven-app/blob/main/tests/bootStateRetry.test.ts#L69 ]
 
-## S18: the app's own checkout uses the home settings file @v1 [proposed]
+## S16: the app's own checkout uses the home settings file @v1 [proposed]
 
 **Created by:** vydra
 
@@ -338,7 +305,7 @@ was beside it; a file a newer app wrote is read as it is.
 [test: another project's package.json does not count as the app's checkout : https://github.com/SpecDriven/specdriven-app/blob/main/tests/state.test.ts#L270 ]
 [test: a root whose package.json names this app is an app checkout, so the home file is the only one : https://github.com/SpecDriven/specdriven-app/blob/main/tests/persistence/settings.test.ts#L105 ]
 
-## S19: a new app version upgrades the settings file @v1 [proposed]
+## S17: a new app version upgrades the settings file @v1 [proposed]
 
 **Created by:** vydra
 
@@ -368,74 +335,58 @@ was beside it; a file a newer app wrote is read as it is.
 [test: a newer app's file, an unreadable file and no file are left alone : https://github.com/SpecDriven/specdriven-app/blob/main/tests/settingsVersion.test.ts#L157 ]
 [test: starting the app upgrades an older settings file : https://github.com/SpecDriven/specdriven-app/blob/main/tests/settingsVersion.test.ts#L169 ]
 
-## S20: one field opens a specification folder or a code repository @v1 [proposed]
+## S18: one field opens a specification folder or a code repository @v1 [proposed]
 
 **Created by:** vydra
 
 - Given: no folder is open, in the local web app or the desktop app
 - When: the user names a folder in the first-run screen's one path field —
   typed, or with Browse… — and clicks "Open this folder"
-- Then: a folder that holds a `.specdriven` folder and a `specs` folder
-  opens as a specification folder
-- and a folder without those that holds a well-known build tool's file —
-  Maven's pom.xml, npm's package.json, Gradle, Cargo, Go, Python, Make and
-  the like — opens as a code repository (code-repo-mode.feature.md)
+- Then: a folder specdriven.app keeps its data in — its `.specdriven`
+  folder holds the Automerge store or the data format marker — opens as a
+  specification folder
+- and every other folder opens as a code repository
+  (code-repo-mode.feature.md), and nothing is asked: an empty folder, one
+  named `specs-…`, one with `.specdriven` and `specs` folders but no data
+  in them; a well-known build tool's file — Maven's pom.xml, npm's
+  package.json, Gradle, Cargo, Go, Python, Make and the like — names the
+  tool
 - and a `specs` symlink, the link a code repository carries to the specs
-  it implements, does not count as a `specs` folder
-- and a folder that is neither is asked about: "A specification folder",
-  which adds `.specdriven` and `specs` to it, or "A code repository", which
-  leaves it as it is
+  it implements, does not make a specification folder
 - and a folder opened before opens as the kind it was opened as
 - and a GitHub url is cloned and opened as a specification folder; a path
   that names no folder is made, on a yes, as a new specification folder
   with both folders; a path that names a file is refused
 - and the hosted app and the demo keep their own single field
 
-[test: a folder with .specdriven and specs inside is a specification folder : https://github.com/SpecDriven/specdriven-app/blob/main/tests/folderKind.test.ts#L65 ]
-[test: a specification folder that also holds a build file is still a specification folder : https://github.com/SpecDriven/specdriven-app/blob/main/tests/folderKind.test.ts#L70 ]
-[test: one of the two folders alone does not make a specification folder : https://github.com/SpecDriven/specdriven-app/blob/main/tests/folderKind.test.ts#L75 ]
-[test: a folder with a well-known build tool's file is a code repository, named by the tool : https://github.com/SpecDriven/specdriven-app/blob/main/tests/folderKind.test.ts#L80 ]
-[test: a code repository's specs link does not make it a specification folder : https://github.com/SpecDriven/specdriven-app/blob/main/tests/folderKind.test.ts#L103 ]
-[test: an empty folder with another name, and a specs-… folder with files, cannot be told : https://github.com/SpecDriven/specdriven-app/blob/main/tests/folderKind.test.ts#L120 ]
-[test: a missing path and a file are reported as such : https://github.com/SpecDriven/specdriven-app/blob/main/tests/folderKind.test.ts#L125 ]
-[test: a repository url is a url, whatever is on disk : https://github.com/SpecDriven/specdriven-app/blob/main/tests/folderKind.test.ts#L133 ]
-[test: a relative path is read against the app's folder, and ~ is the home folder : https://github.com/SpecDriven/specdriven-app/blob/main/tests/folderKind.test.ts#L139 ]
-[test: the build files name each tool, exact names before project-named ones : https://github.com/SpecDriven/specdriven-app/blob/main/tests/folderKind.test.ts#L151 ]
-[test: POST /api/folder-kind answers the kind of the folder at a path : https://github.com/SpecDriven/specdriven-app/blob/main/tests/folderKind.test.ts#L171 ]
-[test: the demo and the hosted app tell no folder's kind : https://github.com/SpecDriven/specdriven-app/blob/main/tests/folderKind.test.ts#L180 ]
-[test: a folder made on request starts as a specification folder : https://github.com/SpecDriven/specdriven-app/blob/main/tests/folderKind.test.ts#L199 ]
-[test: there is one path field and one button, for a specification folder or a code repository : https://github.com/SpecDriven/specdriven-app/blob/main/tests/startFolder.test.tsx#L68 ]
-[test: Browse… is there only where there is a native chooser : https://github.com/SpecDriven/specdriven-app/blob/main/tests/startFolder.test.tsx#L81 ]
-[test: while a folder opens, the button waits and says so : https://github.com/SpecDriven/specdriven-app/blob/main/tests/startFolder.test.tsx#L86 ]
-[test: an error is shown under the field : https://github.com/SpecDriven/specdriven-app/blob/main/tests/startFolder.test.tsx#L91 ]
-[test: the screen asks which kind it is, naming the folder : https://github.com/SpecDriven/specdriven-app/blob/main/tests/startFolder.test.tsx#L101 ]
-[test: each answer hands back its kind : https://github.com/SpecDriven/specdriven-app/blob/main/tests/startFolder.test.tsx#L111 ]
-[test: with no question, nothing is asked : https://github.com/SpecDriven/specdriven-app/blob/main/tests/startFolder.test.tsx#L122 ]
-[test: each kind of folder has its step : https://github.com/SpecDriven/specdriven-app/blob/main/tests/startFolder.test.tsx#L183 ]
-[test: a malformed answer is no verdict : https://github.com/SpecDriven/specdriven-app/blob/main/tests/startFolder.test.tsx#L194 ]
-[test: a folder opened before as one kind opens as that kind again : https://github.com/SpecDriven/specdriven-app/blob/main/tests/startFolder.test.tsx#L214 ]
+[test: a folder whose .specdriven holds the Automerge store is a specification folder : https://github.com/SpecDriven/specdriven-app/blob/main/tests/folderKind.test.ts#L69 ]
+[test: the data format marker alone makes a specification folder, as a fresh set-up is pushed : https://github.com/SpecDriven/specdriven-app/blob/main/tests/folderKind.test.ts#L74 ]
+[test: .specdriven and specs folders with no specdriven.app data in them open as code : https://github.com/SpecDriven/specdriven-app/blob/main/tests/folderKind.test.ts#L84 ]
+[test: any other folder opens as code, nothing asked — empty, named specs-…, or holding notes : https://github.com/SpecDriven/specdriven-app/blob/main/tests/folderKind.test.ts#L125 ]
+[test: a specification folder that also holds a build file is still a specification folder : https://github.com/SpecDriven/specdriven-app/blob/main/tests/folderKind.test.ts#L79 ]
+[test: a folder with a well-known build tool's file is a code repository, named by the tool : https://github.com/SpecDriven/specdriven-app/blob/main/tests/folderKind.test.ts#L90 ]
+[test: a code repository's specs link does not make it a specification folder : https://github.com/SpecDriven/specdriven-app/blob/main/tests/folderKind.test.ts#L113 ]
+[test: a missing path and a file are reported as such : https://github.com/SpecDriven/specdriven-app/blob/main/tests/folderKind.test.ts#L137 ]
+[test: a repository url is a url, whatever is on disk : https://github.com/SpecDriven/specdriven-app/blob/main/tests/folderKind.test.ts#L145 ]
+[test: a relative path is read against the app's folder, and ~ is the home folder : https://github.com/SpecDriven/specdriven-app/blob/main/tests/folderKind.test.ts#L151 ]
+[test: the build files name each tool, exact names before project-named ones : https://github.com/SpecDriven/specdriven-app/blob/main/tests/folderKind.test.ts#L163 ]
+[test: POST /api/folder-kind answers the kind of the folder at a path : https://github.com/SpecDriven/specdriven-app/blob/main/tests/folderKind.test.ts#L200 ]
+[test: the demo and the hosted app tell no folder's kind : https://github.com/SpecDriven/specdriven-app/blob/main/tests/folderKind.test.ts#L209 ]
+[test: a folder made on request starts as a specification folder : https://github.com/SpecDriven/specdriven-app/blob/main/tests/folderKind.test.ts#L228 ]
+[test: initSpecFolder adds .specdriven, specs and the data format marker, leaving what is there : https://github.com/SpecDriven/specdriven-app/blob/main/tests/folderKind.test.ts#L172 ]
+[test: PUT /api/state initSpecFolder sets up the picked folder and opens it as specifications : https://github.com/SpecDriven/specdriven-app/blob/main/tests/folderKind.test.ts#L218 ]
+[test: initSpecFolder makes nothing at a path that names no folder : https://github.com/SpecDriven/specdriven-app/blob/main/tests/folderKind.test.ts#L235 ]
+[test: there is one path field and one button, for a specification folder or a code repository : https://github.com/SpecDriven/specdriven-app/blob/main/tests/startFolder.test.tsx#L65 ]
+[test: Browse… is there only where there is a native chooser : https://github.com/SpecDriven/specdriven-app/blob/main/tests/startFolder.test.tsx#L77 ]
+[test: while a folder opens, the button waits and says so : https://github.com/SpecDriven/specdriven-app/blob/main/tests/startFolder.test.tsx#L82 ]
+[test: an error is shown under the field : https://github.com/SpecDriven/specdriven-app/blob/main/tests/startFolder.test.tsx#L87 ]
+[test: no folder is asked about, and the hint says any folder that is not a specs folder opens as code : https://github.com/SpecDriven/specdriven-app/blob/main/tests/startFolder.test.tsx#L95 ]
+[test: each kind of folder has its step : https://github.com/SpecDriven/specdriven-app/blob/main/tests/startFolder.test.tsx#L159 ]
+[test: a malformed answer is no verdict : https://github.com/SpecDriven/specdriven-app/blob/main/tests/startFolder.test.tsx#L168 ]
+[test: a folder opened before as one kind opens as that kind again : https://github.com/SpecDriven/specdriven-app/blob/main/tests/startFolder.test.tsx#L190 ]
 [test: the first-run field's chooser is titled for either kind of folder : https://github.com/SpecDriven/specdriven-app/blob/main/tests/folderChooser.test.ts#L197 ]
 
-## S21: an empty specs- folder is set up on a yes @v1 [proposed]
-
-**Created by:** vydra
-
-- Given: an empty folder whose name starts with `specs-` — git's own
-  `.git` folder does not make it non-empty
-- When: the user names it in the first-run screen's folder field
-- Then: the app asks whether it is a specification folder
-- and on a yes a `.specdriven` folder and a `specs` folder are added
-  inside it, and it opens as a specification folder
-- and on a no nothing is added, and the first-run screen stays
-- and an empty folder with any other name is asked about as a folder of
-  neither kind
-
-[test: an empty folder named specs-… is asked about; git's own folder does not make it non-empty : https://github.com/SpecDriven/specdriven-app/blob/main/tests/folderKind.test.ts#L115 ]
-[test: initSpecFolder adds .specdriven and specs, leaving what is there : https://github.com/SpecDriven/specdriven-app/blob/main/tests/folderKind.test.ts#L160 ]
-[test: PUT /api/state initSpecFolder sets up the picked folder and opens it as specifications : https://github.com/SpecDriven/specdriven-app/blob/main/tests/folderKind.test.ts#L189 ]
-[test: initSpecFolder makes nothing at a path that names no folder : https://github.com/SpecDriven/specdriven-app/blob/main/tests/folderKind.test.ts#L206 ]
-
-## S22: the folder field lists the recent folders @v1 [proposed]
+## S19: the folder field lists the recent folders @v1 [proposed]
 
 **Created by:** vydra
 
@@ -450,13 +401,13 @@ was beside it; a file a newer app wrote is read as it is.
 - and it opens as the kind the list has it as
 - and with no folder opened before there is no ▾
 
-[test: the field carries a Recent folders button, closed at first : https://github.com/SpecDriven/specdriven-app/blob/main/tests/startFolder.test.tsx#L128 ]
-[test: with no folder opened before, there is no drop-down : https://github.com/SpecDriven/specdriven-app/blob/main/tests/startFolder.test.tsx#L134 ]
-[test: opening it lists the folders newest first, each with its kind and path : https://github.com/SpecDriven/specdriven-app/blob/main/tests/startFolder.test.tsx#L140 ]
-[test: it lists at most ten : https://github.com/SpecDriven/specdriven-app/blob/main/tests/startFolder.test.tsx#L157 ]
-[test: picking a folder fills the field, hands back the entry and closes the list — the button still opens it : https://github.com/SpecDriven/specdriven-app/blob/main/tests/startFolder.test.tsx#L165 ]
+[test: the field carries a Recent folders button, closed at first : https://github.com/SpecDriven/specdriven-app/blob/main/tests/startFolder.test.tsx#L104 ]
+[test: with no folder opened before, there is no drop-down : https://github.com/SpecDriven/specdriven-app/blob/main/tests/startFolder.test.tsx#L110 ]
+[test: opening it lists the folders newest first, each with its kind and path : https://github.com/SpecDriven/specdriven-app/blob/main/tests/startFolder.test.tsx#L116 ]
+[test: it lists at most ten : https://github.com/SpecDriven/specdriven-app/blob/main/tests/startFolder.test.tsx#L133 ]
+[test: picking a folder fills the field, hands back the entry and closes the list — the button still opens it : https://github.com/SpecDriven/specdriven-app/blob/main/tests/startFolder.test.tsx#L141 ]
 
-## S23: an existing settings.json is converted to settings.yaml @v1 [proposed]
+## S20: an existing settings.json is converted to settings.yaml @v1 [proposed]
 
 - Given: a settings file an older version of the app left as
   `settings.json` — in the project, or in the home folder
@@ -494,7 +445,7 @@ was beside it; a file a newer app wrote is read as it is.
 [test: the settings file view shows a home settings.json that has not been converted : https://github.com/SpecDriven/specdriven-app/blob/main/tests/settingsYaml.test.ts#L270 ]
 [test: a worker's settings.json from before YAML is read, and not seeded over : https://github.com/SpecDriven/specdriven-app/blob/main/tests/gatewayRepos.test.ts#L183 ]
 
-## S24: The first screen does not wait for the push @v1 [proposed]
+## S21: The first screen does not wait for the push @v1 [proposed]
 
 - Given: a data folder holding saved changes that are not committed and
   pushed yet
