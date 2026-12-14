@@ -1,6 +1,6 @@
 # Extract specs from a code project
 
-**Updated by:** vydra
+**Updated by:** David Vydra
 
 SpecDriven normally starts from specifications: a folder of features, written first. A team that already has code and no specifications has no way in. **Extract specs from a code project** is that way in: choose the project's folder, and the app works out its module structure, proposes folders for its specifications, makes a specification folder named `specs-<project>` beside it — with a repository on GitHub — and has an agent draft the first features from the code.
 
@@ -483,7 +483,7 @@ Clicking on it, renders:
 
 **Created by:** vydra
 
-**Updated by:** vydra
+**Updated by:** David Vydra
 
 Given: an empty repo exists and is cloned locally
 When: we try to use it for extracting specs
@@ -491,6 +491,7 @@ Then: we get
 ![image](/.images/image-b746fffb.png)
 
 Goal: ask user if this repo should be initialized and init the repo before continuing.
+Only if its not a marketplace folder or a source folder.
 
 [test: an empty repository is asked about, and nothing is written until the user agrees : https://github.com/SpecDriven/specdriven-app/blob/main/tests/extractRoutes.test.ts#L560 ]
 [test: once agreed, it is set up, the folders added, and all of it pushed as one commit : https://github.com/SpecDriven/specdriven-app/blob/main/tests/extractRoutes.test.ts#L568 ]
