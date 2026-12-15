@@ -124,7 +124,7 @@ before: several browser tabs there all show the same one.
 [test: a run without windows reads the settings file as it is : https://github.com/SpecDriven/specdriven-app/blob/main/tests/workspace.test.ts#L108 ]
 [test: detached work reads the settings file, not the window's folder : https://github.com/SpecDriven/specdriven-app/blob/main/tests/workspace.test.ts#L242 ]
 [test: with no window registered the start syncs the folder the settings file names : https://github.com/SpecDriven/specdriven-app/blob/main/tests/multiWindow.test.ts#L146 ]
-[test: where there is no shell to open a window, the action is not offered and the route is not there : https://github.com/SpecDriven/specdriven-app/blob/main/tests/multiWindow.test.ts#L391 ]
+[test: where there is no shell to open a window, the page is told windows cannot be opened : https://github.com/SpecDriven/specdriven-app/blob/main/tests/multiWindow.test.ts#L372 ]
 
 ## S3: switching folders in one window leaves the others alone @v1 [proposed]
 
@@ -173,9 +173,9 @@ before: several browser tabs there all show the same one.
 - **Then** the first window comes to the front
 - **And** the second window still shows folder B
 
-[test: picking a folder another window shows brings that window forward and switches nothing : https://github.com/SpecDriven/specdriven-app/blob/main/tests/multiWindow.test.ts#L415 ]
-[test: a GitHub url and the folder it is cloned into are the same folder to the windows : https://github.com/SpecDriven/specdriven-app/blob/main/tests/multiWindow.test.ts#L457 ]
-[test: bringing a window forward and closing the others are the shell's to do, and nothing without one : https://github.com/SpecDriven/specdriven-app/blob/main/tests/multiWindow.test.ts#L498 ]
+[test: picking a folder another window shows brings that window forward and switches nothing : https://github.com/SpecDriven/specdriven-app/blob/main/tests/multiWindow.test.ts#L395 ]
+[test: a GitHub url and the folder it is cloned into are the same folder to the windows : https://github.com/SpecDriven/specdriven-app/blob/main/tests/multiWindow.test.ts#L437 ]
+[test: bringing a window forward and closing the others are the shell's to do, and nothing without one : https://github.com/SpecDriven/specdriven-app/blob/main/tests/multiWindow.test.ts#L478 ]
 
 ## S8: every open folder is synced @v1 [proposed]
 
@@ -211,8 +211,8 @@ before: several browser tabs there all show the same one.
 [test: a plugin's files are created in the folder that has it on, and in no other : https://github.com/SpecDriven/specdriven-app/blob/main/tests/multiWindow.test.ts#L310 ]
 [test: a plugin stays loaded while any open folder uses it : https://github.com/SpecDriven/specdriven-app/blob/main/tests/multiWindow.test.ts#L323 ]
 [test: a window that closes takes the plugins only its folder used with it : https://github.com/SpecDriven/specdriven-app/blob/main/tests/multiWindow.test.ts#L339 ]
-[test: a plugin's routes and sync hooks are its own, and answer only where it is let through : https://github.com/SpecDriven/specdriven-app/blob/main/tests/multiWindow.test.ts#L524 ]
-[test: each window is let through to its own folder's plugins, and a tick to its folder's : https://github.com/SpecDriven/specdriven-app/blob/main/tests/multiWindow.test.ts#L548 ]
+[test: a plugin's routes and sync hooks are its own, and answer only where it is let through : https://github.com/SpecDriven/specdriven-app/blob/main/tests/multiWindow.test.ts#L504 ]
+[test: each window is let through to its own folder's plugins, and a tick to its folder's : https://github.com/SpecDriven/specdriven-app/blob/main/tests/multiWindow.test.ts#L528 ]
 
 ## S11: each window has its own folder picker @v1 [proposed]
 
@@ -315,7 +315,7 @@ before: several browser tabs there all show the same one.
 - **Then** what was saved in both folders is pushed first
 - **And** the first shows the sign-in screen and the second closes
 
-[test: signing out in one window closes the others : https://github.com/SpecDriven/specdriven-app/blob/main/tests/multiWindow.test.ts#L440 ]
+[test: signing out in one window closes the others : https://github.com/SpecDriven/specdriven-app/blob/main/tests/multiWindow.test.ts#L420 ]
 
 ## S21: a development run opens several windows @v1 [proposed]
 
