@@ -114,7 +114,7 @@ resolves inside it. The checkout's `specs/` is a symlink to the sibling spec
 repository, which no release ships — left in, it unpacks dangling and fails
 the desktop build, since electron-builder stats every path in the project.
 
-## S1: a build that fails leaves the source in place @v1 [proposed]
+## S1: a build that fails leaves the source in place @v1 [published]
 
 **Created by:** vydra
 
