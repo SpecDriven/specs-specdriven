@@ -1,7 +1,3 @@
 # Git message after computer sleeps
 
-**Author:** David Vydra
-
-**Date:** 2026-12-14
-
-**Kind:** Observation
+![image](/.images/image-5814bb9f.png)
