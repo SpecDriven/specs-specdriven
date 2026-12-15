@@ -6,7 +6,7 @@
 
 **Updated by:** vydra
 
-Specdriven App is distributed via a zip archive in order to allow users
+Specdriven App is distributed via a zip archive of source in order to allow users
 to run their security checks on the code before building the app.
 
 Releases are published on the app's own repository:
