@@ -2,13 +2,13 @@
 
 **Created by:** vydra
 
-**Updated by:** RomanWright
+**Updated by:** vydra
 
-## S1: Edit Description button opens description editor @v1 [proposed]
+## S1: Edit Description button opens description editor @v1 [published]
 
 **Created by:** RomanWright
 
-**Updated by:** RomanWright
+**Updated by:** vydra
 
 Given: A feature exists with a description available.
 When: The user hits the "Edit Description" button in the top right.
