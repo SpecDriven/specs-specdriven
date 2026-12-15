@@ -50,8 +50,6 @@ before: several browser tabs there all show the same one.
 - **File → Open Folder…** asks for a folder and opens it in a new window.
 - **File → Open Recent** lists the recent folders
   (spec-folders.feature.md); picking one opens it in a new window.
-- The recent-folders menu has **New window**, which opens a window that
-  asks for a folder; it is offered in the desktop app only.
 - A window opened for a folder opens it the way a folder picked by hand is
   opened (spec-folders.feature.md "Open a folder from the File menu"):
   asked about when the folder is missing, pulled, and put at the front of
