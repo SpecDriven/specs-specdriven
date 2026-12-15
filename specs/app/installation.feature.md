@@ -173,7 +173,7 @@ under the current users authority.
 [test: Windows shells are sent to install.ps1, or the releases page : https://github.com/SpecDriven/specdriven-app/blob/main/tests/install.test.ts#L581 ]
 [test: with no override, the releases come from SpecDriven/specdriven-app : https://github.com/SpecDriven/specdriven-app/blob/main/tests/installPs1.test.ts#L548 ]
 
-## S4: install via curl @v1 [proposed]
+## S4: install via curl @v1 [published]
 
 **Created by:** vydra
 
