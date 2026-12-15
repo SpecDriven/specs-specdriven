@@ -141,7 +141,9 @@ under the current users authority.
 [test: a no at the terminal leaves Bun alone : https://github.com/SpecDriven/specdriven-app/blob/main/tests/install.test.ts#L726 ]
 [test: with no terminal to ask at, Bun is left to the reader : https://github.com/SpecDriven/specdriven-app/blob/main/tests/install.test.ts#L739 ]
 
-## S3: install on Windows from PowerShell @v1 [proposed]
+## S3: install on Windows from PowerShell @v1 [published]
+
+**Updated by:** vydra
 
 - Given: a Windows machine
 - When: the user runs `irm https://raw.githubusercontent.com/SpecDriven/specdriven-app/main/install.ps1 | iex`
