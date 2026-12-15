@@ -1,4 +1,6 @@
-# hosted-app
+# Hosted App
+
+**Updated by:** vydra
 
 SpecDriven is a single-user app: one settings file, one GitHub token, one
 data repo. The hosted app keeps it that way and puts a small gateway in
