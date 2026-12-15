@@ -17,8 +17,8 @@ A folder opens as a specification folder when specdriven.app keeps its data in i
 [test: File holds New Window, Open Folder… and the recent folders, each opening a window : https://github.com/SpecDriven/specdriven-app/blob/main/tests/appMenu.test.ts#L45 ]
 [test: a window opening the folder it was opened for does not show the first-run screen : https://github.com/SpecDriven/specdriven-app/blob/main/tests/startFolder.test.tsx#L201 ]
 [test: any other folder opens as code, nothing asked — empty, named specs-…, or holding notes : https://github.com/SpecDriven/specdriven-app/blob/main/tests/folderKind.test.ts#L125 ]
-[test: the web version's ▾ menu opens a folder by path and initializes a code folder; Manage folders is gone : https://github.com/SpecDriven/specdriven-app/blob/main/tests/folderMenu.test.tsx#L155 ]
-[test: the desktop app's ▾ menu has no Open folder… — File → Open Folder… does that — and File → Initialize asks the page : https://github.com/SpecDriven/specdriven-app/blob/main/tests/folderMenu.test.tsx#L184 ]
+[test: the web version's ▾ menu opens a folder by path and initializes a code folder; Manage folders is gone : https://github.com/SpecDriven/specdriven-app/blob/main/tests/folderMenu.test.tsx#L156 ]
+[test: the desktop app's ▾ menu has no Open folder… — File → Open Folder… does that — and File → Initialize asks the page : https://github.com/SpecDriven/specdriven-app/blob/main/tests/folderMenu.test.tsx#L185 ]
 
 ## S2: The recent folders menu @v1 [proposed]
 

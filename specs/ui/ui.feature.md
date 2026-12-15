@@ -752,12 +752,16 @@ stays editable; it used to open read only.
 - and the push that follows goes through, with no "Saved changes are not being pushed" warning
 - and edits to the same lines are a merge conflict like any other: resolved from the documents where they can be, else shown in the merge conflict dialog
 - and a saved edit is left for the sync to commit as before when the teammate changed other files, or nothing
+- and a file created here and not committed yet is treated the same way when the teammate pushed a file of that name
+- and a remote that cannot be reached is not asked a second time: the edit waits for the sync's own commit
 - and a folder the app only reads, such as the plugin marketplace's, is never committed to
 
 Git refuses a merge that has to update a file holding an uncommitted change. The sync's pull used to be refused that way, so nothing came in, and the commit and push that followed were turned down as behind the remote. It happened again on every sync for as long as the file was edited before the next one, and a publish failed outright with "Publish failed — git pull".
 
 [test: a sync merges a teammate's push into a file with an edit not committed yet, and its own push goes through : https://github.com/SpecDriven/specdriven-app/blob/main/tests/pullOverSaved.test.ts#L93 ]
 [test: a pull that may commit saved edits commits them only when the merge is refused for them : https://github.com/SpecDriven/specdriven-app/blob/main/tests/pullOverSaved.test.ts#L116 ]
-[test: a pull that may not commit is refused over an edit not committed yet, and changes nothing : https://github.com/SpecDriven/specdriven-app/blob/main/tests/pullOverSaved.test.ts#L144 ]
-[test: edits to the same line, one of them not committed yet, become a merge conflict to resolve : https://github.com/SpecDriven/specdriven-app/blob/main/tests/pullOverSaved.test.ts#L158 ]
+[test: a file not tracked yet that a teammate pushed too is committed and merged : https://github.com/SpecDriven/specdriven-app/blob/main/tests/pullOverSaved.test.ts#L144 ]
+[test: a remote out of reach is not asked twice, and the edit is left for the sync to commit : https://github.com/SpecDriven/specdriven-app/blob/main/tests/pullOverSaved.test.ts#L161 ]
+[test: a pull that may not commit is refused over an edit not committed yet, and changes nothing : https://github.com/SpecDriven/specdriven-app/blob/main/tests/pullOverSaved.test.ts#L174 ]
+[test: edits to the same line, one of them not committed yet, become a merge conflict to resolve : https://github.com/SpecDriven/specdriven-app/blob/main/tests/pullOverSaved.test.ts#L188 ]
 [test: publish over a concurrent edit merges when this side's last save is not committed yet : https://github.com/SpecDriven/specdriven-app/blob/main/tests/automerge/automergeSync.test.ts#L303 ]

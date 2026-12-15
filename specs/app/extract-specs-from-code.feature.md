@@ -493,7 +493,7 @@ Then: we get
 Goal: ask user if this repo should be initialized and init the repo before continuing.
 Only if its not a marketplace folder or a source folder.
 
-A plugin marketplace (a `marketplace.json` or `.claude-plugin/marketplace.json` at its root) and a folder with a `src` folder are never offered set-up, the same rule as code-repo-mode.feature.md "Initialize a code folder as a specs folder".
+A plugin marketplace (a `marketplace.json` or `.claude-plugin/marketplace.json` at its root) and a code project (a `src` folder or a build tool's file) are never offered set-up, the same rule as code-repo-mode.feature.md "Initialize a code folder as a specs folder".
 
 [test: an empty repository is asked about, and nothing is written until the user agrees : https://github.com/SpecDriven/specdriven-app/blob/main/tests/extractRoutes.test.ts#L560 ]
 [test: once agreed, it is set up, the folders added, and all of it pushed as one commit : https://github.com/SpecDriven/specdriven-app/blob/main/tests/extractRoutes.test.ts#L568 ]
