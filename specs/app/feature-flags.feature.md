@@ -1,4 +1,6 @@
-# feature-flags
+# Feature Flags
+
+**Updated by:** vydra
 
 A feature or a scenario may name the feature flags that gate it in the
 product being specified, written `[ff:<name>:on|off]` in the markdown. Flags
