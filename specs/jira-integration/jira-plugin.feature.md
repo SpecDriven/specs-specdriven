@@ -8,7 +8,7 @@ Jira is a plugin named `jira`, kept in https://github.com/SpecDriven/plugins and
 
 From 2.0.0 the plugin reaches Jira only through a Jira MCP server, signed in to at the browser. It no longer calls Jira's own REST API: there is no personal access token form, no pause between calls, and no route for either. A token file saved by an earlier version is left on the device untouched and is not read.
 
-The import writes nothing to Jira. The plugin's Jira tab (jira-pane.feature.md) writes worklogs, and nothing else.
+The import writes nothing to Jira. The plugin's Jira tab (jira-pane.feature.md) writes worklogs and the changes to an issue its chat proposed, each only when the user presses the button that says so, and nothing else.
 
 ## S1: A Jira site can be read through an MCP server @v1 [proposed]
 
