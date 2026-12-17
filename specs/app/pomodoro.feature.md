@@ -9,7 +9,7 @@ Not all code should be written by AI agents.
 The Pomodoro technique times the work of the person at the keyboard. It is
 not a kind of session: one timer belongs to the person, however many AI
 sessions are running in parallel. It is a plugin of the marketplace
-(`pomodoro` in SpecDriven/plugins), built into the app until 0.1.328.
+(`pomodoro` in SpecDriven/plugins), built into the app until 0.1.329.
 
 - The timer is **there only once installed**, from Settings → Plugins →
   Browse, and goes when the plugin is switched off or removed. Without it
