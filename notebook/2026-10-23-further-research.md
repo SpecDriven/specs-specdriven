@@ -26,3 +26,5 @@ https://github.com/mattpocock/skills/blob/main/skills/engineering/grill-with-doc
 https://agentsinthecloud.com/
 
 https://mrjeffpatton.github.io/Story-Mapping-Plugin-Resources/
+
+https://www.blog.ajabbi.com/p/pipi.html
