@@ -7,9 +7,9 @@ wiki (REST API 7.19), as a child of a parent page the user names by its url —
 wiki is reached with a personal access token, one per wiki, kept on the
 user's device and never in the data repo.
 
-Confluence is a plugin named `confluence`, built into the app and off until it is switched on under Settings → Plugins (app/plugins.feature.md). While it is off there is no "Publish to Confluence…" anywhere and no Settings → Confluence, and the plugin's routes are gone; a token saved before is kept and counts again the moment the plugin is switched back on.
+Confluence is a plugin named `confluence`, kept in https://github.com/SpecDriven/plugins and installed from the SpecDriven marketplace (app/plugins.feature.md). It was built into the app up to 0.1.328; an app that had Confluence on installs the plugin by itself. While it is off or not installed there is no "Publish to Confluence…" anywhere and no Settings → Confluence, and the plugin's routes are gone; a token saved before is kept and counts again the moment the plugin is switched back on.
 
-The plugin also reads wiki pages for the app's Import from Jira/Wiki (jira-wiki-import.feature.md), which stays in the app. A coding agent session is given no Confluence server: the app had an MCP server that let an agent read the wiki, and it is gone.
+The plugin also reads wiki pages for the app's Import from Jira/Wiki (jira-wiki-import.feature.md), which stays in the app, as do the link a published feature carries and its chip. A coding agent session is given no Confluence server: the app had an MCP server that let an agent read the wiki, and it is gone.
 
 Once published, the feature links its page the way it links its ticket and
 its qTest test case (external-links/qtest-test-cases.feature.md): one
@@ -41,17 +41,17 @@ who publishes from the repo.
 - and the token is kept on this device only: an owner-only file, or the OS
   key store in the desktop app — never settings.yaml or the data repo
 
-[test: a token Confluence accepts is kept, owner-only, and listed without the token : https://github.com/SpecDriven/specdriven-app/blob/main/tests/confluencePublish.test.ts#L332 ]
-[test: a token Confluence refuses, or answers as anonymous, is not kept : https://github.com/SpecDriven/specdriven-app/blob/main/tests/confluencePublish.test.ts#L342 ]
-[test: a blank token or a url that is no wiki is refused before Confluence is asked : https://github.com/SpecDriven/specdriven-app/blob/main/tests/confluencePublish.test.ts#L352 ]
-[test: a saved token replaces the wiki's last one, and can be removed : https://github.com/SpecDriven/specdriven-app/blob/main/tests/confluencePublish.test.ts#L358 ]
-[test: lists each wiki with who its token signs in as, never the token, each with Remove : https://github.com/SpecDriven/specdriven-app/blob/main/tests/confluenceDialogs.test.tsx#L281 ]
-[test: offers the url and token fields, the token as a password : https://github.com/SpecDriven/specdriven-app/blob/main/tests/confluenceDialogs.test.tsx#L289 ]
+[test: a token Confluence accepts is kept, owner-only, and listed without the token : https://github.com/SpecDriven/plugins/blob/main/plugins/confluence/test/confluencePublish.test.ts#L336 ]
+[test: a token Confluence refuses, or answers as anonymous, is not kept : https://github.com/SpecDriven/plugins/blob/main/plugins/confluence/test/confluencePublish.test.ts#L346 ]
+[test: a blank token or a url that is no wiki is refused before Confluence is asked : https://github.com/SpecDriven/plugins/blob/main/plugins/confluence/test/confluencePublish.test.ts#L356 ]
+[test: a saved token replaces the wiki's last one, and can be removed : https://github.com/SpecDriven/plugins/blob/main/plugins/confluence/test/confluencePublish.test.ts#L362 ]
+[test: lists each wiki with who its token signs in as, never the token, each with Remove : https://github.com/SpecDriven/plugins/blob/main/plugins/confluence/test/confluenceDialogs.test.tsx#L281 ]
+[test: offers the url and token fields, the token as a password : https://github.com/SpecDriven/plugins/blob/main/plugins/confluence/test/confluenceDialogs.test.tsx#L289 ]
 [test: a bare wiki url, or any page of it, normalized : https://github.com/SpecDriven/specdriven-app/blob/main/tests/confluenceUrl.test.ts#L66 ]
 [test: two urls are the same wiki by origin and context path, whatever the case : https://github.com/SpecDriven/specdriven-app/blob/main/tests/confluenceUrl.test.ts#L73 ]
-[test: each kind keeps its own file, and a kind gives the same store every time : https://github.com/SpecDriven/specdriven-app/blob/main/tests/persistence/siteTokens.test.ts#L118 ]
-[test: two tokens saved at the same moment are both kept : https://github.com/SpecDriven/specdriven-app/blob/main/tests/persistence/siteTokens.test.ts#L176 ]
-[test: holds the token form, says what a token is for, and the pause under it : https://github.com/SpecDriven/specdriven-app/blob/main/tests/confluencePlugin.test.tsx#L191 ]
+[test: each kind keeps its own file, and a kind gives the same store every time : https://github.com/SpecDriven/specdriven-app/blob/main/tests/persistence/siteTokens.test.ts#L120 ]
+[test: two tokens saved at the same moment are both kept : https://github.com/SpecDriven/specdriven-app/blob/main/tests/persistence/siteTokens.test.ts#L178 ]
+[test: holds the token form, says what a token is for, and the pause under it : https://github.com/SpecDriven/plugins/blob/main/plugins/confluence/test/confluencePlugin.test.tsx#L180 ]
 
 ## S2: Confluence is reserved for the page link @v1 [proposed]
 
@@ -74,7 +74,7 @@ who publishes from the repo.
   shows, so S3 is the same scenario in the app and in the wiki
 - and a draft, which has no number in the app, has none on the page
 
-[test: each scenario leads with its number, an anchor linking to itself, as in the app : https://github.com/SpecDriven/specdriven-app/blob/main/tests/confluenceStorage.test.ts#L183 ]
+[test: each scenario leads with its number, an anchor linking to itself, as in the app : https://github.com/SpecDriven/plugins/blob/main/plugins/confluence/test/confluenceStorage.test.ts#L183 ]
 
 ## S4: Publish a feature to Confluence @v1 [proposed]
 
@@ -94,18 +94,21 @@ who publishes from the repo.
   missing; what Confluence refuses (no such page, a token it no longer
   accepts, a space the token cannot write to) is shown as one sentence
 
-[test: creates the page under the parent, links it from the feature and remembers the parent : https://github.com/SpecDriven/specdriven-app/blob/main/tests/confluencePublish.test.ts#L369 ]
-[test: each feature remembers the parent it was last published under : https://github.com/SpecDriven/specdriven-app/blob/main/tests/confluencePublish.test.ts#L401 ]
-[test: a /display/ parent url is found by its title : https://github.com/SpecDriven/specdriven-app/blob/main/tests/confluencePublish.test.ts#L474 ]
-[test: what cannot be published says why : https://github.com/SpecDriven/specdriven-app/blob/main/tests/confluencePublish.test.ts#L610 ]
-[test: a token Confluence no longer accepts is reported as such : https://github.com/SpecDriven/specdriven-app/blob/main/tests/confluencePublish.test.ts#L625 ]
-[test: a modal dialog with the parent url, the two scopes and Publish : https://github.com/SpecDriven/specdriven-app/blob/main/tests/confluenceDialogs.test.tsx#L31 ]
-[test: Publish waits for a page url on a wiki with a token, and says what is missing : https://github.com/SpecDriven/specdriven-app/blob/main/tests/confluenceDialogs.test.tsx#L95 ]
+[test: creates the page under the parent, links it from the feature and remembers the parent : https://github.com/SpecDriven/plugins/blob/main/plugins/confluence/test/confluencePublish.test.ts#L373 ]
+[test: each feature remembers the parent it was last published under : https://github.com/SpecDriven/plugins/blob/main/plugins/confluence/test/confluencePublish.test.ts#L405 ]
+[test: a /display/ parent url is found by its title : https://github.com/SpecDriven/plugins/blob/main/plugins/confluence/test/confluencePublish.test.ts#L478 ]
+[test: what cannot be published says why : https://github.com/SpecDriven/plugins/blob/main/plugins/confluence/test/confluencePublish.test.ts#L614 ]
+[test: a token Confluence no longer accepts is reported as such : https://github.com/SpecDriven/plugins/blob/main/plugins/confluence/test/confluencePublish.test.ts#L629 ]
+[test: a modal dialog with the parent url, the two scopes and Publish : https://github.com/SpecDriven/plugins/blob/main/plugins/confluence/test/confluenceDialogs.test.tsx#L31 ]
+[test: Publish waits for a page url on a wiki with a token, and says what is missing : https://github.com/SpecDriven/plugins/blob/main/plugins/confluence/test/confluenceDialogs.test.tsx#L95 ]
 [test: reads the /spaces/KEY/pages/ID form, title or not : https://github.com/SpecDriven/specdriven-app/blob/main/tests/confluenceUrl.test.ts#L10 ]
 [test: keeps a context path and a port in the wiki's base : https://github.com/SpecDriven/specdriven-app/blob/main/tests/confluenceUrl.test.ts#L23 ]
 [test: reads viewpage.action?pageId= and the short /pages/ID : https://github.com/SpecDriven/specdriven-app/blob/main/tests/confluenceUrl.test.ts#L30 ]
 [test: reads /display/KEY/Title as a title to look up, + and %20 as spaces : https://github.com/SpecDriven/specdriven-app/blob/main/tests/confluenceUrl.test.ts#L38 ]
 [test: is null for what names no page : https://github.com/SpecDriven/specdriven-app/blob/main/tests/confluenceUrl.test.ts#L49 ]
+[test: sends the parent and the scope, and answers the page : https://github.com/SpecDriven/specdriven-app/blob/main/tests/publishParts.test.tsx#L43 ]
+[test: a parent page is a page url on a wiki with a token, and what is missing is said : https://github.com/SpecDriven/specdriven-app/blob/main/tests/publishParts.test.tsx#L93 ]
+[test: the scope is every scenario or the published ones, and text is made safe for markup : https://github.com/SpecDriven/specdriven-app/blob/main/tests/publishParts.test.tsx#L144 ]
 
 ## S5: Publishing again updates the page @v1 [proposed]
 
@@ -127,18 +130,18 @@ who publishes from the repo.
   is remembered for five minutes, and asked for again once a publish under
   it is refused the way a moved or deleted parent would explain
 
-[test: publishing again updates the page it links, as a new version : https://github.com/SpecDriven/specdriven-app/blob/main/tests/confluencePublish.test.ts#L423 ]
-[test: the linked page moves under a new parent : https://github.com/SpecDriven/specdriven-app/blob/main/tests/confluencePublish.test.ts#L439 ]
-[test: a linked page that was deleted is found again by its title, or created anew : https://github.com/SpecDriven/specdriven-app/blob/main/tests/confluencePublish.test.ts#L447 ]
-[test: a page of the same title under the parent is updated rather than duplicated : https://github.com/SpecDriven/specdriven-app/blob/main/tests/confluencePublish.test.ts#L456 ]
-[test: a page of the same title elsewhere in the space is not taken over : https://github.com/SpecDriven/specdriven-app/blob/main/tests/confluencePublish.test.ts#L464 ]
-[test: a first publish creates the page without looking its title up first : https://github.com/SpecDriven/specdriven-app/blob/main/tests/confluencePublish.test.ts#L482 ]
-[test: a title already taken is looked up only once Confluence refuses the create : https://github.com/SpecDriven/specdriven-app/blob/main/tests/confluencePublish.test.ts#L493 ]
-[test: a create Confluence refuses for another reason fails as it did, and is logged : https://github.com/SpecDriven/specdriven-app/blob/main/tests/confluencePublish.test.ts#L510 ]
-[test: publishing again reads the linked page by its id, without what is above it : https://github.com/SpecDriven/specdriven-app/blob/main/tests/confluencePublish.test.ts#L522 ]
-[test: the parent page is looked up once for a run of publishes under it : https://github.com/SpecDriven/specdriven-app/blob/main/tests/confluencePublish.test.ts#L533 ]
-[test: a remembered parent is looked up again after five minutes, or once a publish under it is refused : https://github.com/SpecDriven/specdriven-app/blob/main/tests/confluencePublish.test.ts#L548 ]
-[test: a feature published before says publishing again updates its page : https://github.com/SpecDriven/specdriven-app/blob/main/tests/confluenceDialogs.test.tsx#L53 ]
+[test: publishing again updates the page it links, as a new version : https://github.com/SpecDriven/plugins/blob/main/plugins/confluence/test/confluencePublish.test.ts#L427 ]
+[test: the linked page moves under a new parent : https://github.com/SpecDriven/plugins/blob/main/plugins/confluence/test/confluencePublish.test.ts#L443 ]
+[test: a linked page that was deleted is found again by its title, or created anew : https://github.com/SpecDriven/plugins/blob/main/plugins/confluence/test/confluencePublish.test.ts#L451 ]
+[test: a page of the same title under the parent is updated rather than duplicated : https://github.com/SpecDriven/plugins/blob/main/plugins/confluence/test/confluencePublish.test.ts#L460 ]
+[test: a page of the same title elsewhere in the space is not taken over : https://github.com/SpecDriven/plugins/blob/main/plugins/confluence/test/confluencePublish.test.ts#L468 ]
+[test: a first publish creates the page without looking its title up first : https://github.com/SpecDriven/plugins/blob/main/plugins/confluence/test/confluencePublish.test.ts#L486 ]
+[test: a title already taken is looked up only once Confluence refuses the create : https://github.com/SpecDriven/plugins/blob/main/plugins/confluence/test/confluencePublish.test.ts#L497 ]
+[test: a create Confluence refuses for another reason fails as it did, and is logged : https://github.com/SpecDriven/plugins/blob/main/plugins/confluence/test/confluencePublish.test.ts#L514 ]
+[test: publishing again reads the linked page by its id, without what is above it : https://github.com/SpecDriven/plugins/blob/main/plugins/confluence/test/confluencePublish.test.ts#L526 ]
+[test: the parent page is looked up once for a run of publishes under it : https://github.com/SpecDriven/plugins/blob/main/plugins/confluence/test/confluencePublish.test.ts#L537 ]
+[test: a remembered parent is looked up again after five minutes, or once a publish under it is refused : https://github.com/SpecDriven/plugins/blob/main/plugins/confluence/test/confluencePublish.test.ts#L552 ]
+[test: a feature published before says publishing again updates its page : https://github.com/SpecDriven/plugins/blob/main/plugins/confluence/test/confluenceDialogs.test.tsx#L53 ]
 [test: a page url lies on its wiki, and not on another : https://github.com/SpecDriven/specdriven-app/blob/main/tests/confluenceUrl.test.ts#L79 ]
 
 ## S6: Publishing is off in the hosted app @v1 [proposed]
@@ -149,7 +152,7 @@ who publishes from the repo.
   the server refuses the Confluence routes — the hosted app keeps no device
   secrets
 
-[test: the hosted app refuses Confluence altogether : https://github.com/SpecDriven/specdriven-app/blob/main/tests/confluencePublish.test.ts#L659 ]
+[test: the hosted app refuses Confluence altogether : https://github.com/SpecDriven/plugins/blob/main/plugins/confluence/test/confluencePublish.test.ts#L663 ]
 
 ## S7: The Confluence line in the feature file @v1 [proposed]
 
@@ -174,7 +177,7 @@ who publishes from the repo.
 [test: a three-way merge keeps the side that changed it, ours when both did : https://github.com/SpecDriven/specdriven-app/blob/main/tests/confluenceLinks.test.ts#L143 ]
 [test: writes the line while links are published; with links off the editor still sees it : https://github.com/SpecDriven/specdriven-app/blob/main/tests/confluenceLinks.test.ts#L156 ]
 [test: a file in the other form is not drift; an edited page link is : https://github.com/SpecDriven/specdriven-app/blob/main/tests/confluenceLinks.test.ts#L168 ]
-[test: with Publish external links off the file has no line, but the feature keeps the link : https://github.com/SpecDriven/specdriven-app/blob/main/tests/confluencePublish.test.ts#L602 ]
+[test: with Publish external links off the file has no line, but the feature keeps the link : https://github.com/SpecDriven/plugins/blob/main/plugins/confluence/test/confluencePublish.test.ts#L606 ]
 
 ## S8: What the page contains @v1 [proposed]
 
@@ -204,31 +207,31 @@ who publishes from the repo.
   template of its own lays its pages out by that ("The page's layout is a
   template, edited in Settings")
 
-[test: description, then each scenario with its steps and tests, no status or version : https://github.com/SpecDriven/specdriven-app/blob/main/tests/confluenceStorage.test.ts#L143 ]
-[test: the feature's Jira number comes first, linked; other tickets and none leave no line : https://github.com/SpecDriven/specdriven-app/blob/main/tests/confluenceStorage.test.ts#L155 ]
-[test: published only leaves the rest out : https://github.com/SpecDriven/specdriven-app/blob/main/tests/confluenceStorage.test.ts#L174 ]
-[test: a draft shows no status or version, and a scenario name is escaped : https://github.com/SpecDriven/specdriven-app/blob/main/tests/confluenceStorage.test.ts#L196 ]
-[test: says so when no scenario is in scope : https://github.com/SpecDriven/specdriven-app/blob/main/tests/confluenceStorage.test.ts#L204 ]
-[test: escapes text, attributes included : https://github.com/SpecDriven/specdriven-app/blob/main/tests/confluenceStorage.test.ts#L43 ]
-[test: bold, italic, strike and code : https://github.com/SpecDriven/specdriven-app/blob/main/tests/confluenceStorage.test.ts#L48 ]
-[test: links only to safe destinations; a javascript url stays text : https://github.com/SpecDriven/specdriven-app/blob/main/tests/confluenceStorage.test.ts#L70 ]
-[test: a bare url is a link, its trailing punctuation left outside : https://github.com/SpecDriven/specdriven-app/blob/main/tests/confluenceStorage.test.ts#L77 ]
-[test: a test reference is a link named after the test : https://github.com/SpecDriven/specdriven-app/blob/main/tests/confluenceStorage.test.ts#L82 ]
-[test: an image on the web is embedded by url; one the app stores as the page's attachment : https://github.com/SpecDriven/specdriven-app/blob/main/tests/confluenceStorage.test.ts#L88 ]
-[test: names each stored image a page shows once, in order; escaped text is not one : https://github.com/SpecDriven/specdriven-app/blob/main/tests/confluenceStorage.test.ts#L323 ]
-[test: the images a page shows are uploaded as its attachments, once : https://github.com/SpecDriven/specdriven-app/blob/main/tests/confluencePublish.test.ts#L673 ]
-[test: a page whose images cannot be attached is still published, with a warning : https://github.com/SpecDriven/specdriven-app/blob/main/tests/confluencePublish.test.ts#L741 ]
-[test: several images go up in one upload : https://github.com/SpecDriven/specdriven-app/blob/main/tests/confluencePublish.test.ts#L696 ]
-[test: an image edited in place since it was stored is attached again under the name its bytes earn : https://github.com/SpecDriven/specdriven-app/blob/main/tests/confluencePublish.test.ts#L712 ]
-[test: renames the attachments it is told to, every use of each, and leaves the rest : https://github.com/SpecDriven/specdriven-app/blob/main/tests/confluenceStorage.test.ts#L332 ]
+[test: description, then each scenario with its steps and tests, no status or version : https://github.com/SpecDriven/plugins/blob/main/plugins/confluence/test/confluenceStorage.test.ts#L143 ]
+[test: the feature's Jira number comes first, linked; other tickets and none leave no line : https://github.com/SpecDriven/plugins/blob/main/plugins/confluence/test/confluenceStorage.test.ts#L155 ]
+[test: published only leaves the rest out : https://github.com/SpecDriven/plugins/blob/main/plugins/confluence/test/confluenceStorage.test.ts#L174 ]
+[test: a draft shows no status or version, and a scenario name is escaped : https://github.com/SpecDriven/plugins/blob/main/plugins/confluence/test/confluenceStorage.test.ts#L196 ]
+[test: says so when no scenario is in scope : https://github.com/SpecDriven/plugins/blob/main/plugins/confluence/test/confluenceStorage.test.ts#L204 ]
+[test: escapes text, attributes included : https://github.com/SpecDriven/plugins/blob/main/plugins/confluence/test/confluenceStorage.test.ts#L43 ]
+[test: bold, italic, strike and code : https://github.com/SpecDriven/plugins/blob/main/plugins/confluence/test/confluenceStorage.test.ts#L48 ]
+[test: links only to safe destinations; a javascript url stays text : https://github.com/SpecDriven/plugins/blob/main/plugins/confluence/test/confluenceStorage.test.ts#L70 ]
+[test: a bare url is a link, its trailing punctuation left outside : https://github.com/SpecDriven/plugins/blob/main/plugins/confluence/test/confluenceStorage.test.ts#L77 ]
+[test: a test reference is a link named after the test : https://github.com/SpecDriven/plugins/blob/main/plugins/confluence/test/confluenceStorage.test.ts#L82 ]
+[test: an image on the web is embedded by url; one the app stores as the page's attachment : https://github.com/SpecDriven/plugins/blob/main/plugins/confluence/test/confluenceStorage.test.ts#L88 ]
+[test: names each stored image a page shows once, in order; escaped text is not one : https://github.com/SpecDriven/plugins/blob/main/plugins/confluence/test/confluenceStorage.test.ts#L323 ]
+[test: the images a page shows are uploaded as its attachments, once : https://github.com/SpecDriven/plugins/blob/main/plugins/confluence/test/confluencePublish.test.ts#L677 ]
+[test: a page whose images cannot be attached is still published, with a warning : https://github.com/SpecDriven/plugins/blob/main/plugins/confluence/test/confluencePublish.test.ts#L745 ]
+[test: several images go up in one upload : https://github.com/SpecDriven/plugins/blob/main/plugins/confluence/test/confluencePublish.test.ts#L700 ]
+[test: an image edited in place since it was stored is attached again under the name its bytes earn : https://github.com/SpecDriven/plugins/blob/main/plugins/confluence/test/confluencePublish.test.ts#L716 ]
+[test: renames the attachments it is told to, every use of each, and leaves the rest : https://github.com/SpecDriven/plugins/blob/main/plugins/confluence/test/confluenceStorage.test.ts#L332 ]
 [test: a stored name while the bytes are the ones it was given for; its stem with their hash once they differ : https://github.com/SpecDriven/specdriven-app/blob/main/tests/images.test.ts#L63 ]
-[test: paragraphs keep their soft breaks : https://github.com/SpecDriven/specdriven-app/blob/main/tests/confluenceStorage.test.ts#L100 ]
-[test: headings are shifted under the heading they sit in, at most h6 : https://github.com/SpecDriven/specdriven-app/blob/main/tests/confluenceStorage.test.ts#L104 ]
-[test: lists, task items, quotes and rules : https://github.com/SpecDriven/specdriven-app/blob/main/tests/confluenceStorage.test.ts#L108 ]
-[test: a list item indented under another is a list inside it : https://github.com/SpecDriven/specdriven-app/blob/main/tests/confluenceStorage.test.ts#L115 ]
-[test: tables, with a header row : https://github.com/SpecDriven/specdriven-app/blob/main/tests/confluenceStorage.test.ts#L125 ]
-[test: fenced code is a code macro, CDATA kept whole : https://github.com/SpecDriven/specdriven-app/blob/main/tests/confluenceStorage.test.ts#L131 ]
-[test: published only leaves the proposed scenarios out of the page : https://github.com/SpecDriven/specdriven-app/blob/main/tests/confluencePublish.test.ts#L577 ]
+[test: paragraphs keep their soft breaks : https://github.com/SpecDriven/plugins/blob/main/plugins/confluence/test/confluenceStorage.test.ts#L100 ]
+[test: headings are shifted under the heading they sit in, at most h6 : https://github.com/SpecDriven/plugins/blob/main/plugins/confluence/test/confluenceStorage.test.ts#L104 ]
+[test: lists, task items, quotes and rules : https://github.com/SpecDriven/plugins/blob/main/plugins/confluence/test/confluenceStorage.test.ts#L108 ]
+[test: a list item indented under another is a list inside it : https://github.com/SpecDriven/plugins/blob/main/plugins/confluence/test/confluenceStorage.test.ts#L115 ]
+[test: tables, with a header row : https://github.com/SpecDriven/plugins/blob/main/plugins/confluence/test/confluenceStorage.test.ts#L125 ]
+[test: fenced code is a code macro, CDATA kept whole : https://github.com/SpecDriven/plugins/blob/main/plugins/confluence/test/confluenceStorage.test.ts#L131 ]
+[test: published only leaves the proposed scenarios out of the page : https://github.com/SpecDriven/plugins/blob/main/plugins/confluence/test/confluencePublish.test.ts#L581 ]
 
 ## S9: Changes made in Confluence are not overwritten unnoticed @v1 [proposed]
 
@@ -249,15 +252,18 @@ who publishes from the repo.
 - and a page changed between the check and the update is refused by
   Confluence itself, and the publish says so without replacing anything
 
-[test: publishing records the page's version in the feature's document : https://github.com/SpecDriven/specdriven-app/blob/main/tests/confluencePublish.test.ts#L1000 ]
-[test: a page changed in Confluence since the last publish is not overwritten without confirmation : https://github.com/SpecDriven/specdriven-app/blob/main/tests/confluencePublish.test.ts#L1012 ]
-[test: Publish anyway replaces the changes and records the new version : https://github.com/SpecDriven/specdriven-app/blob/main/tests/confluencePublish.test.ts#L1033 ]
-[test: a version recorded by a teammate's publish is no conflict : https://github.com/SpecDriven/specdriven-app/blob/main/tests/confluencePublish.test.ts#L1047 ]
-[test: a page published before versions were recorded publishes and starts recording : https://github.com/SpecDriven/specdriven-app/blob/main/tests/confluencePublish.test.ts#L1060 ]
-[test: the app's versions carry a message in the page history : https://github.com/SpecDriven/specdriven-app/blob/main/tests/confluencePublish.test.ts#L1087 ]
-[test: saving the file keeps the recorded version : https://github.com/SpecDriven/specdriven-app/blob/main/tests/confluencePublish.test.ts#L1096 ]
-[test: a page changed between the version check and the update is reported, not replaced : https://github.com/SpecDriven/specdriven-app/blob/main/tests/confluencePublish.test.ts#L1103 ]
-[test: says who changed the page in Confluence and offers to publish anyway : https://github.com/SpecDriven/specdriven-app/blob/main/tests/confluenceDialogs.test.tsx#L69 ]
+[test: publishing records the page's version in the feature's document : https://github.com/SpecDriven/plugins/blob/main/plugins/confluence/test/confluencePublish.test.ts#L979 ]
+[test: a page changed in Confluence since the last publish is not overwritten without confirmation : https://github.com/SpecDriven/plugins/blob/main/plugins/confluence/test/confluencePublish.test.ts#L991 ]
+[test: Publish anyway replaces the changes and records the new version : https://github.com/SpecDriven/plugins/blob/main/plugins/confluence/test/confluencePublish.test.ts#L1012 ]
+[test: a version recorded by a teammate's publish is no conflict : https://github.com/SpecDriven/plugins/blob/main/plugins/confluence/test/confluencePublish.test.ts#L1026 ]
+[test: a page published before versions were recorded publishes and starts recording : https://github.com/SpecDriven/plugins/blob/main/plugins/confluence/test/confluencePublish.test.ts#L1039 ]
+[test: the app's versions carry a message in the page history : https://github.com/SpecDriven/plugins/blob/main/plugins/confluence/test/confluencePublish.test.ts#L1066 ]
+[test: saving the file keeps the recorded version : https://github.com/SpecDriven/plugins/blob/main/plugins/confluence/test/confluencePublish.test.ts#L1075 ]
+[test: a page changed between the version check and the update is reported, not replaced : https://github.com/SpecDriven/plugins/blob/main/plugins/confluence/test/confluencePublish.test.ts#L1082 ]
+[test: says who changed the page in Confluence and offers to publish anyway : https://github.com/SpecDriven/plugins/blob/main/plugins/confluence/test/confluenceDialogs.test.tsx#L69 ]
+[test: is recorded beside the file, never in it, and kept when the file is saved : https://github.com/SpecDriven/specdriven-app/blob/main/tests/publishParts.test.tsx#L110 ]
+[test: a page changed in Confluence since is a conflict to ask about, anything else a failure with what is known of it : https://github.com/SpecDriven/specdriven-app/blob/main/tests/publishParts.test.tsx#L53 ]
+[test: the conflict notice says who changed the page and that publishing replaces it : https://github.com/SpecDriven/specdriven-app/blob/main/tests/publishParts.test.tsx#L68 ]
 
 ## S10: A failed publish shows what Confluence answered, and is logged @v1 [proposed]
 
@@ -277,14 +283,16 @@ who publishes from the repo.
 - and a failure the app finds before asking Confluence (no token, a url that
   names no page) stays a plain sentence with no detail box
 
-[test: answers the request, the status and Confluence's answer as details : https://github.com/SpecDriven/specdriven-app/blob/main/tests/confluencePublish.test.ts#L1145 ]
-[test: is recorded in the log under confluence, with what Confluence answered : https://github.com/SpecDriven/specdriven-app/blob/main/tests/confluencePublish.test.ts#L1164 ]
-[test: a refusal Confluence explains is logged as a warning : https://github.com/SpecDriven/specdriven-app/blob/main/tests/confluencePublish.test.ts#L1181 ]
-[test: an unreachable wiki is logged with the network error, and no status : https://github.com/SpecDriven/specdriven-app/blob/main/tests/confluencePublish.test.ts#L1190 ]
-[test: a long answer is cut to a readable length : https://github.com/SpecDriven/specdriven-app/blob/main/tests/confluencePublish.test.ts#L1204 ]
-[test: shows the error as a line that opens the details on click, and closes them again : https://github.com/SpecDriven/specdriven-app/blob/main/tests/confluenceFailureDetails.test.tsx#L93 ]
-[test: an unreachable wiki says there was no answer, and shows no body : https://github.com/SpecDriven/specdriven-app/blob/main/tests/confluenceFailureDetails.test.tsx#L120 ]
-[test: an error without details stays plain text : https://github.com/SpecDriven/specdriven-app/blob/main/tests/confluenceFailureDetails.test.tsx#L133 ]
+[test: answers the request, the status and Confluence's answer as details : https://github.com/SpecDriven/plugins/blob/main/plugins/confluence/test/confluencePublish.test.ts#L1124 ]
+[test: is recorded in the log under confluence, with what Confluence answered : https://github.com/SpecDriven/plugins/blob/main/plugins/confluence/test/confluencePublish.test.ts#L1143 ]
+[test: a refusal Confluence explains is logged as a warning : https://github.com/SpecDriven/plugins/blob/main/plugins/confluence/test/confluencePublish.test.ts#L1160 ]
+[test: an unreachable wiki is logged with the network error, and no status : https://github.com/SpecDriven/plugins/blob/main/plugins/confluence/test/confluencePublish.test.ts#L1169 ]
+[test: a long answer is cut to a readable length : https://github.com/SpecDriven/plugins/blob/main/plugins/confluence/test/confluencePublish.test.ts#L1183 ]
+[test: shows the error as a line that opens the details on click, and closes them again : https://github.com/SpecDriven/plugins/blob/main/plugins/confluence/test/confluenceFailureDetails.test.tsx#L93 ]
+[test: an unreachable wiki says there was no answer, and shows no body : https://github.com/SpecDriven/plugins/blob/main/plugins/confluence/test/confluenceFailureDetails.test.tsx#L120 ]
+[test: an error without details stays plain text : https://github.com/SpecDriven/plugins/blob/main/plugins/confluence/test/confluenceFailureDetails.test.tsx#L133 ]
+[test: a failed call's details show the request and the answer, or that there was none : https://github.com/SpecDriven/specdriven-app/blob/main/tests/publishParts.test.tsx#L158 ]
+[test: an error page is read as text, and a long answer is cut to a readable length : https://github.com/SpecDriven/specdriven-app/blob/main/tests/publishParts.test.tsx#L149 ]
 
 ## S11: Publish a folder's features to Confluence @v1 [proposed]
 
@@ -312,40 +320,36 @@ who publishes from the repo.
 - and the hosted app and the demo offer no such menu entry, and the server
   refuses the folder's Confluence route there
 
-[test: a folder lists its features, its subfolders' too, with the page each links and its last parent : https://github.com/SpecDriven/specdriven-app/blob/main/tests/confluencePublish.test.ts#L635 ]
-[test: the hosted app refuses Confluence altogether : https://github.com/SpecDriven/specdriven-app/blob/main/tests/confluencePublish.test.ts#L659 ]
-[test: the hosted app refuses its routes and reads no page; the demo reads none either : https://github.com/SpecDriven/specdriven-app/blob/main/tests/confluencePublish.test.ts#L850 ]
-[test: none of it in the demo or the hosted app : https://github.com/SpecDriven/specdriven-app/blob/main/tests/confluencePlugin.test.tsx#L134 ]
-[test: a modal dialog with the parent url, the two scopes and each feature checked : https://github.com/SpecDriven/specdriven-app/blob/main/tests/confluenceDialogs.test.tsx#L171 ]
-[test: waits for the folder's features, and says when there are none : https://github.com/SpecDriven/specdriven-app/blob/main/tests/confluenceDialogs.test.tsx#L188 ]
-[test: Publish waits for a page url on a wiki with a token : https://github.com/SpecDriven/specdriven-app/blob/main/tests/confluenceDialogs.test.tsx#L194 ]
-[test: offers the parent most of the folder's features were last published under : https://github.com/SpecDriven/specdriven-app/blob/main/tests/confluenceDialogs.test.tsx#L215 ]
-[test: publishes each feature in turn, forcing only the conflicts the user chose to replace : https://github.com/SpecDriven/specdriven-app/blob/main/tests/confluenceDialogs.test.tsx#L230 ]
-[test: stops at a failure every feature would meet, a refused token or a wiki with no answer : https://github.com/SpecDriven/specdriven-app/blob/main/tests/confluenceDialogs.test.tsx#L254 ]
-[test: Publish sends the checked features not yet published in this run : https://github.com/SpecDriven/specdriven-app/blob/main/tests/confluenceDialogs.test.tsx#L272 ]
-[test: opens at once and fills in with the pages the server says the features link, in the tree's order : https://github.com/SpecDriven/specdriven-app/blob/main/tests/confluencePlugin.test.tsx#L151 ]
-[test: without the server's answer every feature reads as a new page, and one closed meanwhile stays closed : https://github.com/SpecDriven/specdriven-app/blob/main/tests/confluencePlugin.test.tsx#L165 ]
-[test: a finished run says how many pages were published and how many updated : https://github.com/SpecDriven/specdriven-app/blob/main/tests/confluencePlugin.test.tsx#L177 ]
+[test: a folder lists its features, its subfolders' too, with the page each links and its last parent : https://github.com/SpecDriven/plugins/blob/main/plugins/confluence/test/confluencePublish.test.ts#L639 ]
+[test: the hosted app refuses Confluence altogether : https://github.com/SpecDriven/plugins/blob/main/plugins/confluence/test/confluencePublish.test.ts#L663 ]
+[test: the hosted app refuses its routes and reads no page; the demo reads none either : https://github.com/SpecDriven/plugins/blob/main/plugins/confluence/test/confluencePublish.test.ts#L829 ]
+[test: none of it in the demo or the hosted app : https://github.com/SpecDriven/plugins/blob/main/plugins/confluence/test/confluencePlugin.test.tsx#L123 ]
+[test: a modal dialog with the parent url, the two scopes and each feature checked : https://github.com/SpecDriven/plugins/blob/main/plugins/confluence/test/confluenceDialogs.test.tsx#L171 ]
+[test: waits for the folder's features, and says when there are none : https://github.com/SpecDriven/plugins/blob/main/plugins/confluence/test/confluenceDialogs.test.tsx#L188 ]
+[test: Publish waits for a page url on a wiki with a token : https://github.com/SpecDriven/plugins/blob/main/plugins/confluence/test/confluenceDialogs.test.tsx#L194 ]
+[test: offers the parent most of the folder's features were last published under : https://github.com/SpecDriven/plugins/blob/main/plugins/confluence/test/confluenceDialogs.test.tsx#L215 ]
+[test: publishes each feature in turn, forcing only the conflicts the user chose to replace : https://github.com/SpecDriven/plugins/blob/main/plugins/confluence/test/confluenceDialogs.test.tsx#L230 ]
+[test: stops at a failure every feature would meet, a refused token or a wiki with no answer : https://github.com/SpecDriven/plugins/blob/main/plugins/confluence/test/confluenceDialogs.test.tsx#L254 ]
+[test: Publish sends the checked features not yet published in this run : https://github.com/SpecDriven/plugins/blob/main/plugins/confluence/test/confluenceDialogs.test.tsx#L272 ]
+[test: opens at once and fills in with the pages the server says the features link, in the tree's order : https://github.com/SpecDriven/plugins/blob/main/plugins/confluence/test/confluencePlugin.test.tsx#L140 ]
+[test: without the server's answer every feature reads as a new page, and one closed meanwhile stays closed : https://github.com/SpecDriven/plugins/blob/main/plugins/confluence/test/confluencePlugin.test.tsx#L154 ]
+[test: a finished run says how many pages were published and how many updated : https://github.com/SpecDriven/plugins/blob/main/plugins/confluence/test/confluencePlugin.test.tsx#L166 ]
 
 ## S12: Confluence is on while the plugin is on @v1 [proposed]
 
-- Given: the Confluence plugin under Settings → Plugins, off on a fresh device
+- Given: the Confluence plugin, installed from the marketplace in Settings → Plugins
 - When: the user turns it on for the open folder
 - Then: "Publish to Confluence…" is in a feature's ⋯ menu and in a folder's, Settings → Confluence holds the tokens, the pause and the page's template, and the folder's ⋯ menu offers the import from Confluence
 - and turning it off removes them all, and the plugin's routes answer "not found", even with a token saved
 - and a token saved before counts again as soon as the plugin is back on: the switch gates the feature, never the tokens
-- and a settings file from before Confluence was a plugin, with Confluence switched on, has the plugin on, and its pause and tokens are kept
 - and an agent session is handed no Confluence server, on or off, even with a token saved
 
-[test: its routes and its reader are there while it is on, and gone while it is off : https://github.com/SpecDriven/specdriven-app/blob/main/tests/confluencePublish.test.ts#L782 ]
-[test: the tokens a wiki has are kept while it is off : https://github.com/SpecDriven/specdriven-app/blob/main/tests/confluencePublish.test.ts#L796 ]
-[test: the switch Settings → Confluence had is the plugin's, on or off, and never a key in the settings file : https://github.com/SpecDriven/specdriven-app/blob/main/tests/confluencePublish.test.ts#L804 ]
-[test: a settings file from before the plugin, with Confluence on, has the plugin on and its pause kept : https://github.com/SpecDriven/specdriven-app/blob/main/tests/confluencePublish.test.ts#L827 ]
-[test: a token saved while Confluence was built in is still listed : https://github.com/SpecDriven/specdriven-app/blob/main/tests/confluencePublish.test.ts#L836 ]
-[test: both menu items, the dialog, the section and its styles come with the plugin and go with it : https://github.com/SpecDriven/specdriven-app/blob/main/tests/confluencePlugin.test.tsx#L118 ]
-[test: the one the app loads is the plugin's, under the manifest's id : https://github.com/SpecDriven/specdriven-app/blob/main/tests/confluencePlugin.test.tsx#L110 ]
-[test: with Confluence on, a feature's menu and a folder's open its publish dialogs : https://github.com/SpecDriven/specdriven-app/blob/main/tests/confluencePlugin.test.tsx#L297 ]
-[test: with Confluence off, neither menu mentions it : https://github.com/SpecDriven/specdriven-app/blob/main/tests/confluencePlugin.test.tsx#L313 ]
+[test: its routes and its reader are there while it is on, and gone while it is off : https://github.com/SpecDriven/plugins/blob/main/plugins/confluence/test/confluencePublish.test.ts#L786 ]
+[test: the tokens a wiki has are kept while it is off : https://github.com/SpecDriven/plugins/blob/main/plugins/confluence/test/confluencePublish.test.ts#L800 ]
+[test: both menu items, the dialog, the section and its styles come with the plugin and go with it : https://github.com/SpecDriven/plugins/blob/main/plugins/confluence/test/confluencePlugin.test.tsx#L107 ]
+[test: a plugin's items in a feature's menu and a folder's open its dialog, the folder's with every feature under it : https://github.com/SpecDriven/specdriven-app/blob/main/tests/pluginMenus.test.tsx#L206 ]
+[test: with no such plugin, neither menu has the item : https://github.com/SpecDriven/specdriven-app/blob/main/tests/pluginMenus.test.tsx#L226 ]
+[test: the browser half goes by the id package.json names : https://github.com/SpecDriven/plugins/blob/main/plugins/confluence/test/confluencePlugin.test.tsx#L103 ]
 [test: Confluence on, with a wiki token saved, brings no server of its own : https://github.com/SpecDriven/specdriven-app/blob/main/tests/agentMcp.test.ts#L140 ]
 
 ## S13: Publish a feature to a file @v1 [proposed]
@@ -376,22 +380,24 @@ who publishes from the repo.
 - and the file's route is gone while the plugin is off, and refuses in the
   hosted app
 
-[test: a feature is answered as an HTML file of its page, with no token and nothing asked of Confluence : https://github.com/SpecDriven/specdriven-app/blob/main/tests/confluencePublish.test.ts#L926 ]
-[test: published only leaves the proposed scenarios out of the file : https://github.com/SpecDriven/specdriven-app/blob/main/tests/confluencePublish.test.ts#L947 ]
-[test: the images the app stores are embedded in the file, and one it has not is named : https://github.com/SpecDriven/specdriven-app/blob/main/tests/confluencePublish.test.ts#L955 ]
-[test: a code macro is a pre, its language kept and its text escaped : https://github.com/SpecDriven/specdriven-app/blob/main/tests/confluenceFile.test.ts#L30 ]
-[test: what a code block says is text, even when it reads as a macro : https://github.com/SpecDriven/specdriven-app/blob/main/tests/confluenceFile.test.ts#L38 ]
-[test: an image on the web keeps its url; one the app stores is embedded, or its alt text when not stored : https://github.com/SpecDriven/specdriven-app/blob/main/tests/confluenceFile.test.ts#L45 ]
-[test: a feature's page keeps its numbers, tables and lists, with no Confluence macro left : https://github.com/SpecDriven/specdriven-app/blob/main/tests/confluenceFile.test.ts#L58 ]
-[test: holds the title, how to bring the page into Confluence, and the body alone to copy : https://github.com/SpecDriven/specdriven-app/blob/main/tests/confluenceFile.test.ts#L90 ]
-[test: is named after the feature's own file : https://github.com/SpecDriven/specdriven-app/blob/main/tests/confluenceFile.test.ts#L104 ]
-[test: offers Confluence or a file to publish to, Confluence until a file was chosen : https://github.com/SpecDriven/specdriven-app/blob/main/tests/confluenceDialogs.test.tsx#L109 ]
-[test: a file asks for no parent page and no token, and Save file is ready : https://github.com/SpecDriven/specdriven-app/blob/main/tests/confluenceDialogs.test.tsx#L120 ]
-[test: the saved file takes the name the server gave it : https://github.com/SpecDriven/specdriven-app/blob/main/tests/confluenceDialogs.test.tsx#L143 ]
-[test: the dialog opens on the target chosen last on this device, Confluence until a file was chosen : https://github.com/SpecDriven/specdriven-app/blob/main/tests/confluenceFileSave.test.ts#L88 ]
-[test: the file the server answers is handed to the browser to save under its name : https://github.com/SpecDriven/specdriven-app/blob/main/tests/confluenceFileSave.test.ts#L99 ]
-[test: a file is saved through a link clicked for the user, gone again afterwards : https://github.com/SpecDriven/specdriven-app/blob/main/tests/confluenceFileSave.test.ts#L115 ]
-[test: a file the server refuses is said in its words, and nothing is saved : https://github.com/SpecDriven/specdriven-app/blob/main/tests/confluenceFileSave.test.ts#L138 ]
+[test: a feature is answered as an HTML file of its page, with no token and nothing asked of Confluence : https://github.com/SpecDriven/plugins/blob/main/plugins/confluence/test/confluencePublish.test.ts#L905 ]
+[test: published only leaves the proposed scenarios out of the file : https://github.com/SpecDriven/plugins/blob/main/plugins/confluence/test/confluencePublish.test.ts#L926 ]
+[test: the images the app stores are embedded in the file, and one it has not is named : https://github.com/SpecDriven/plugins/blob/main/plugins/confluence/test/confluencePublish.test.ts#L934 ]
+[test: a code macro is a pre, its language kept and its text escaped : https://github.com/SpecDriven/plugins/blob/main/plugins/confluence/test/confluenceFile.test.ts#L30 ]
+[test: what a code block says is text, even when it reads as a macro : https://github.com/SpecDriven/plugins/blob/main/plugins/confluence/test/confluenceFile.test.ts#L38 ]
+[test: an image on the web keeps its url; one the app stores is embedded, or its alt text when not stored : https://github.com/SpecDriven/plugins/blob/main/plugins/confluence/test/confluenceFile.test.ts#L45 ]
+[test: a feature's page keeps its numbers, tables and lists, with no Confluence macro left : https://github.com/SpecDriven/plugins/blob/main/plugins/confluence/test/confluenceFile.test.ts#L58 ]
+[test: holds the title, how to bring the page into Confluence, and the body alone to copy : https://github.com/SpecDriven/plugins/blob/main/plugins/confluence/test/confluenceFile.test.ts#L90 ]
+[test: is named after the feature's own file : https://github.com/SpecDriven/plugins/blob/main/plugins/confluence/test/confluenceFile.test.ts#L104 ]
+[test: offers Confluence or a file to publish to, Confluence until a file was chosen : https://github.com/SpecDriven/plugins/blob/main/plugins/confluence/test/confluenceDialogs.test.tsx#L109 ]
+[test: a file asks for no parent page and no token, and Save file is ready : https://github.com/SpecDriven/plugins/blob/main/plugins/confluence/test/confluenceDialogs.test.tsx#L120 ]
+[test: the saved file takes the name the server gave it : https://github.com/SpecDriven/plugins/blob/main/plugins/confluence/test/confluenceDialogs.test.tsx#L143 ]
+[test: the dialog opens on the target chosen last on this device, Confluence until a file was chosen : https://github.com/SpecDriven/plugins/blob/main/plugins/confluence/test/confluenceFileSave.test.ts#L88 ]
+[test: the file the server answers is handed to the browser to save under its name : https://github.com/SpecDriven/plugins/blob/main/plugins/confluence/test/confluenceFileSave.test.ts#L99 ]
+[test: a file is saved through a link clicked for the user, gone again afterwards : https://github.com/SpecDriven/plugins/blob/main/plugins/confluence/test/confluenceFileSave.test.ts#L115 ]
+[test: a file the server refuses is said in its words, and nothing is saved : https://github.com/SpecDriven/plugins/blob/main/plugins/confluence/test/confluenceFileSave.test.ts#L138 ]
+[test: is saved through a link clicked for the user, gone again afterwards : https://github.com/SpecDriven/specdriven-app/blob/main/tests/publishParts.test.tsx#L200 ]
+[test: is named by the header, the UTF-8 form first : https://github.com/SpecDriven/specdriven-app/blob/main/tests/publishParts.test.tsx#L193 ]
 
 ## S14: Publish a folder's features to files @v1 [proposed]
 
@@ -410,9 +416,9 @@ who publishes from the repo.
 - and the folder's file route is gone while the plugin is off, and refuses
   in the hosted app
 
-[test: a folder is answered as a zip, each feature its own file under its path in the folder : https://github.com/SpecDriven/specdriven-app/blob/main/tests/confluencePublish.test.ts#L969 ]
-[test: files ask for no parent page or token, each feature is checked, and Save says how many files : https://github.com/SpecDriven/specdriven-app/blob/main/tests/confluenceDialogs.test.tsx#L200 ]
-[test: a folder's zip is saved as a zip, and an image left out is said beside it : https://github.com/SpecDriven/specdriven-app/blob/main/tests/confluenceFileSave.test.ts#L121 ]
+[test: a folder is answered as a zip, each feature its own file under its path in the folder : https://github.com/SpecDriven/plugins/blob/main/plugins/confluence/test/confluencePublish.test.ts#L948 ]
+[test: files ask for no parent page or token, each feature is checked, and Save says how many files : https://github.com/SpecDriven/plugins/blob/main/plugins/confluence/test/confluenceDialogs.test.tsx#L200 ]
+[test: a folder's zip is saved as a zip, and an image left out is said beside it : https://github.com/SpecDriven/plugins/blob/main/plugins/confluence/test/confluenceFileSave.test.ts#L121 ]
 
 ## S15: Publishing pauses between its calls to the wiki @v1 [proposed]
 
@@ -442,17 +448,21 @@ who publishes from the repo.
   Confluence was a plugin is taken over there; the settings file view shows
   the earlier one under Integrations, in seconds, and 0 as Off
 
-[test: the pause is 1.5 seconds until it is set, and takes a fraction or 0 : https://github.com/SpecDriven/specdriven-app/blob/main/tests/confluencePublish.test.ts#L1231 ]
-[test: a pause that is no number from 0 to 60 seconds is refused and the last one kept : https://github.com/SpecDriven/specdriven-app/blob/main/tests/confluencePublish.test.ts#L1244 ]
-[test: a call waits what is left of the pause since the last one ended, and never longer than the pause : https://github.com/SpecDriven/specdriven-app/blob/main/tests/confluencePublish.test.ts#L1253 ]
-[test: each call of a publish after the first waits out the pause : https://github.com/SpecDriven/specdriven-app/blob/main/tests/confluencePublish.test.ts#L1264 ]
-[test: paced calls to one wiki go one at a time, and a pause of 0 or a call outside a publish waits for nothing : https://github.com/SpecDriven/specdriven-app/blob/main/tests/confluencePublish.test.ts#L1302 ]
-[test: a folder's publishes keep the pause set in Settings between every call to the wiki : https://github.com/SpecDriven/specdriven-app/blob/main/tests/confluencePublish.test.ts#L1312 ]
-[test: a number field holding the pause in seconds, from 0 to 60 : https://github.com/SpecDriven/specdriven-app/blob/main/tests/confluenceDialogs.test.tsx#L299 ]
-[test: what is typed is saved as seconds within the range, and an empty or unusable field keeps the pause : https://github.com/SpecDriven/specdriven-app/blob/main/tests/confluenceDialogs.test.tsx#L306 ]
+[test: the pause is 1.5 seconds until it is set, and takes a fraction or 0 : https://github.com/SpecDriven/plugins/blob/main/plugins/confluence/test/confluencePublish.test.ts#L1210 ]
+[test: a pause that is no number from 0 to 60 seconds is refused and the last one kept : https://github.com/SpecDriven/plugins/blob/main/plugins/confluence/test/confluencePublish.test.ts#L1223 ]
+[test: a call waits what is left of the pause since the last one ended, and never longer than the pause : https://github.com/SpecDriven/plugins/blob/main/plugins/confluence/test/confluencePublish.test.ts#L1232 ]
+[test: each call of a publish after the first waits out the pause : https://github.com/SpecDriven/plugins/blob/main/plugins/confluence/test/confluencePublish.test.ts#L1243 ]
+[test: paced calls to one wiki go one at a time, and a pause of 0 or a call outside a publish waits for nothing : https://github.com/SpecDriven/plugins/blob/main/plugins/confluence/test/confluencePublish.test.ts#L1281 ]
+[test: a folder's publishes keep the pause set in Settings between every call to the wiki : https://github.com/SpecDriven/plugins/blob/main/plugins/confluence/test/confluencePublish.test.ts#L1291 ]
+[test: a number field holding the pause in seconds, from 0 to 60 : https://github.com/SpecDriven/plugins/blob/main/plugins/confluence/test/confluenceDialogs.test.tsx#L299 ]
+[test: what is typed is saved as seconds within the range, and an empty or unusable field keeps the pause : https://github.com/SpecDriven/plugins/blob/main/plugins/confluence/test/confluenceDialogs.test.tsx#L306 ]
 [test: the pause between calls to Confluence reads in seconds, and 0 as Off : https://github.com/SpecDriven/specdriven-app/blob/main/tests/settingsFileView.test.ts#L55 ]
-[test: a pause in the settings file that is no number from 0 to 60 counts as the default : https://github.com/SpecDriven/specdriven-app/blob/main/tests/confluencePublish.test.ts#L1329 ]
-[test: the pause is read from the plugin and saved to it, and what it refuses is said : https://github.com/SpecDriven/specdriven-app/blob/main/tests/confluencePlugin.test.tsx#L200 ]
+[test: a pause in the settings file that is no number from 0 to 60 counts as the default : https://github.com/SpecDriven/plugins/blob/main/plugins/confluence/test/confluencePublish.test.ts#L1308 ]
+[test: the pause is read from the plugin and saved to it, and what it refuses is said : https://github.com/SpecDriven/plugins/blob/main/plugins/confluence/test/confluencePlugin.test.tsx#L189 ]
+[test: the pause set before Confluence was a plugin is taken over : https://github.com/SpecDriven/plugins/blob/main/plugins/confluence/test/confluencePublish.test.ts#L808 ]
+[test: is a number of seconds from 0 to 60 : https://github.com/SpecDriven/specdriven-app/blob/main/tests/publishParts.test.tsx#L123 ]
+[test: what is typed is held to the range and the millisecond, and an unusable field keeps the pause : https://github.com/SpecDriven/specdriven-app/blob/main/tests/publishParts.test.tsx#L128 ]
+[test: a call waits what is left of it since the last one ended, and never longer than the pause : https://github.com/SpecDriven/specdriven-app/blob/main/tests/publishParts.test.tsx#L132 ]
 
 ## S16: The page's layout is a template, edited in Settings @v1 [proposed]
 
@@ -507,49 +517,66 @@ who publishes from the repo.
 - and in a data repo the user cannot write the template is shown without
   "Save template" or "Reset to default"
 
-[test: the page follows the template, which may show a status and leave the tests out : https://github.com/SpecDriven/specdriven-app/blob/main/tests/confluenceStorage.test.ts#L258 ]
-[test: the scenarios come grouped by polarity only where the template asks for the groups : https://github.com/SpecDriven/specdriven-app/blob/main/tests/confluenceStorage.test.ts#L292 ]
-[test: whatever the template, what comes from the feature is escaped, in text and in an attribute : https://github.com/SpecDriven/specdriven-app/blob/main/tests/confluenceStorage.test.ts#L308 ]
-[test: a value is filled in as given, and one the view has nothing for is left out : https://github.com/SpecDriven/specdriven-app/blob/main/tests/confluenceTemplate.test.ts#L18 ]
-[test: a section repeats for each item of a list, and looks a name up innermost first : https://github.com/SpecDriven/specdriven-app/blob/main/tests/confluenceTemplate.test.ts#L23 ]
-[test: a section on a value shows once when it is not empty, and an inverted one when it is : https://github.com/SpecDriven/specdriven-app/blob/main/tests/confluenceTemplate.test.ts#L34 ]
-[test: line breaks and the indentation around them are layout, left out of the page : https://github.com/SpecDriven/specdriven-app/blob/main/tests/confluenceTemplate.test.ts#L44 ]
-[test: a CDATA section is kept as written, and nothing in it is a placeholder : https://github.com/SpecDriven/specdriven-app/blob/main/tests/confluenceTemplate.test.ts#L49 ]
-[test: a value's own line breaks and braces are kept, never read as template : https://github.com/SpecDriven/specdriven-app/blob/main/tests/confluenceTemplate.test.ts#L55 ]
-[test: passes its own check, and every placeholder it uses is listed : https://github.com/SpecDriven/specdriven-app/blob/main/tests/confluenceTemplate.test.ts#L61 ]
-[test: nothing, or the built-in text however its lines end, is the built-in template : https://github.com/SpecDriven/specdriven-app/blob/main/tests/confluenceTemplate.test.ts#L67 ]
-[test: a placeholder the app does not know is refused, with its line : https://github.com/SpecDriven/specdriven-app/blob/main/tests/confluenceTemplate.test.ts#L79 ]
-[test: a section left open, or closed out of turn, is refused : https://github.com/SpecDriven/specdriven-app/blob/main/tests/confluenceTemplate.test.ts#L85 ]
-[test: a placeholder outside the section that gives it is refused : https://github.com/SpecDriven/specdriven-app/blob/main/tests/confluenceTemplate.test.ts#L96 ]
-[test: markup that does not close is refused, with the line of the tag : https://github.com/SpecDriven/specdriven-app/blob/main/tests/confluenceTemplate.test.ts#L107 ]
-[test: a bare < or & is refused, in text and in an attribute : https://github.com/SpecDriven/specdriven-app/blob/main/tests/confluenceTemplate.test.ts#L118 ]
-[test: a section must hold whole tags : https://github.com/SpecDriven/specdriven-app/blob/main/tests/confluenceTemplate.test.ts#L126 ]
-[test: a placeholder that holds markup cannot sit inside a tag, one that holds text can : https://github.com/SpecDriven/specdriven-app/blob/main/tests/confluenceTemplate.test.ts#L137 ]
-[test: an attachment of the template's own is refused, an image by url is not : https://github.com/SpecDriven/specdriven-app/blob/main/tests/confluenceTemplate.test.ts#L144 ]
-[test: a Confluence macro of the template's own passes : https://github.com/SpecDriven/specdriven-app/blob/main/tests/confluenceTemplate.test.ts#L151 ]
-[test: a template longer than fits is refused : https://github.com/SpecDriven/specdriven-app/blob/main/tests/confluenceTemplate.test.ts#L159 ]
-[test: the template lives in the data repo's .specdriven folder : https://github.com/SpecDriven/specdriven-app/blob/main/tests/confluenceTemplateFile.test.ts#L32 ]
-[test: with no file, or an empty one, the data repo follows the built-in template : https://github.com/SpecDriven/specdriven-app/blob/main/tests/confluenceTemplateFile.test.ts#L36 ]
-[test: a template of the repo's own is written tidied, into a folder made for it, and read back : https://github.com/SpecDriven/specdriven-app/blob/main/tests/confluenceTemplateFile.test.ts#L45 ]
-[test: writing the built-in template removes the repo's own file, and a missing one is no error : https://github.com/SpecDriven/specdriven-app/blob/main/tests/confluenceTemplateFile.test.ts#L53 ]
-[test: a template with a problem is never written : https://github.com/SpecDriven/specdriven-app/blob/main/tests/confluenceTemplateFile.test.ts#L60 ]
-[test: a file edited by hand into a problem reads with it, and is no template to publish with : https://github.com/SpecDriven/specdriven-app/blob/main/tests/confluenceTemplateFile.test.ts#L66 ]
-[test: a data repo with no template of its own publishes with the built-in one : https://github.com/SpecDriven/specdriven-app/blob/main/tests/confluencePublish.test.ts#L1365 ]
-[test: a saved template is kept in the data repo, and answered from then on : https://github.com/SpecDriven/specdriven-app/blob/main/tests/confluencePublish.test.ts#L1372 ]
-[test: a template with a problem is refused and the one before it kept : https://github.com/SpecDriven/specdriven-app/blob/main/tests/confluencePublish.test.ts#L1380 ]
-[test: saving the built-in template, or none, takes the data repo's own away : https://github.com/SpecDriven/specdriven-app/blob/main/tests/confluencePublish.test.ts#L1390 ]
-[test: a page sent to the wiki is laid out by the data repo's template : https://github.com/SpecDriven/specdriven-app/blob/main/tests/confluencePublish.test.ts#L1400 ]
-[test: a page saved as a file follows the template, with none of its macros left : https://github.com/SpecDriven/specdriven-app/blob/main/tests/confluencePublish.test.ts#L1412 ]
-[test: a template file with a problem refuses a publish, to the wiki or to a file, before anything is sent : https://github.com/SpecDriven/specdriven-app/blob/main/tests/confluencePublish.test.ts#L1422 ]
-[test: a macro the page's template wrote is taken out, what a panel holds kept : https://github.com/SpecDriven/specdriven-app/blob/main/tests/confluenceFile.test.ts#L71 ]
-[test: the built-in template in a field, with nothing to save or reset yet : https://github.com/SpecDriven/specdriven-app/blob/main/tests/confluenceDialogs.test.tsx#L327 ]
-[test: a data folder's own template says where it is kept, and can be reset : https://github.com/SpecDriven/specdriven-app/blob/main/tests/confluenceDialogs.test.tsx#L336 ]
-[test: a template with a problem shows it in place of the note, and cannot be saved : https://github.com/SpecDriven/specdriven-app/blob/main/tests/confluenceDialogs.test.tsx#L343 ]
-[test: a folder the user cannot write shows the template without Save or Reset : https://github.com/SpecDriven/specdriven-app/blob/main/tests/confluenceDialogs.test.tsx#L350 ]
-[test: every placeholder is listed with what it holds and where it goes : https://github.com/SpecDriven/specdriven-app/blob/main/tests/confluenceDialogs.test.tsx#L357 ]
-[test: Save has something to save only for a changed template with no problem, and Reset only away from the built-in : https://github.com/SpecDriven/specdriven-app/blob/main/tests/confluenceDialogs.test.tsx#L365 ]
-[test: a page offers its template every placeholder Settings lists, each where it says, and no other : https://github.com/SpecDriven/specdriven-app/blob/main/tests/confluenceStorage.test.ts#L276 ]
-[test: the row reads the data folder's template, with what is wrong with it when something is : https://github.com/SpecDriven/specdriven-app/blob/main/tests/confluenceTemplateSetting.test.tsx#L29 ]
-[test: there is no template to show with no data folder open, Confluence off, or no server : https://github.com/SpecDriven/specdriven-app/blob/main/tests/confluenceTemplateSetting.test.tsx#L42 ]
-[test: saving sends what was typed and answers the template the folder now publishes with : https://github.com/SpecDriven/specdriven-app/blob/main/tests/confluenceTemplateSetting.test.tsx#L55 ]
-[test: a save the server refuses is said in its words, and one that never arrives says so : https://github.com/SpecDriven/specdriven-app/blob/main/tests/confluenceTemplateSetting.test.tsx#L62 ]
+[test: the page follows the template, which may show a status and leave the tests out : https://github.com/SpecDriven/plugins/blob/main/plugins/confluence/test/confluenceStorage.test.ts#L258 ]
+[test: the scenarios come grouped by polarity only where the template asks for the groups : https://github.com/SpecDriven/plugins/blob/main/plugins/confluence/test/confluenceStorage.test.ts#L292 ]
+[test: whatever the template, what comes from the feature is escaped, in text and in an attribute : https://github.com/SpecDriven/plugins/blob/main/plugins/confluence/test/confluenceStorage.test.ts#L308 ]
+[test: a value is filled in as given, and one the view has nothing for is left out : https://github.com/SpecDriven/plugins/blob/main/plugins/confluence/test/confluenceTemplate.test.ts#L18 ]
+[test: a section repeats for each item of a list, and looks a name up innermost first : https://github.com/SpecDriven/plugins/blob/main/plugins/confluence/test/confluenceTemplate.test.ts#L23 ]
+[test: a section on a value shows once when it is not empty, and an inverted one when it is : https://github.com/SpecDriven/plugins/blob/main/plugins/confluence/test/confluenceTemplate.test.ts#L34 ]
+[test: line breaks and the indentation around them are layout, left out of the page : https://github.com/SpecDriven/plugins/blob/main/plugins/confluence/test/confluenceTemplate.test.ts#L44 ]
+[test: a CDATA section is kept as written, and nothing in it is a placeholder : https://github.com/SpecDriven/plugins/blob/main/plugins/confluence/test/confluenceTemplate.test.ts#L49 ]
+[test: a value's own line breaks and braces are kept, never read as template : https://github.com/SpecDriven/plugins/blob/main/plugins/confluence/test/confluenceTemplate.test.ts#L55 ]
+[test: passes its own check, and every placeholder it uses is listed : https://github.com/SpecDriven/plugins/blob/main/plugins/confluence/test/confluenceTemplate.test.ts#L61 ]
+[test: nothing, or the built-in text however its lines end, is the built-in template : https://github.com/SpecDriven/plugins/blob/main/plugins/confluence/test/confluenceTemplate.test.ts#L67 ]
+[test: a placeholder the app does not know is refused, with its line : https://github.com/SpecDriven/plugins/blob/main/plugins/confluence/test/confluenceTemplate.test.ts#L79 ]
+[test: a section left open, or closed out of turn, is refused : https://github.com/SpecDriven/plugins/blob/main/plugins/confluence/test/confluenceTemplate.test.ts#L85 ]
+[test: a placeholder outside the section that gives it is refused : https://github.com/SpecDriven/plugins/blob/main/plugins/confluence/test/confluenceTemplate.test.ts#L96 ]
+[test: markup that does not close is refused, with the line of the tag : https://github.com/SpecDriven/plugins/blob/main/plugins/confluence/test/confluenceTemplate.test.ts#L107 ]
+[test: a bare < or & is refused, in text and in an attribute : https://github.com/SpecDriven/plugins/blob/main/plugins/confluence/test/confluenceTemplate.test.ts#L118 ]
+[test: a section must hold whole tags : https://github.com/SpecDriven/plugins/blob/main/plugins/confluence/test/confluenceTemplate.test.ts#L126 ]
+[test: a placeholder that holds markup cannot sit inside a tag, one that holds text can : https://github.com/SpecDriven/plugins/blob/main/plugins/confluence/test/confluenceTemplate.test.ts#L137 ]
+[test: an attachment of the template's own is refused, an image by url is not : https://github.com/SpecDriven/plugins/blob/main/plugins/confluence/test/confluenceTemplate.test.ts#L144 ]
+[test: a Confluence macro of the template's own passes : https://github.com/SpecDriven/plugins/blob/main/plugins/confluence/test/confluenceTemplate.test.ts#L151 ]
+[test: a template longer than fits is refused : https://github.com/SpecDriven/plugins/blob/main/plugins/confluence/test/confluenceTemplate.test.ts#L159 ]
+[test: the template lives in the data repo's .specdriven folder : https://github.com/SpecDriven/plugins/blob/main/plugins/confluence/test/confluenceTemplateFile.test.ts#L32 ]
+[test: with no file, or an empty one, the data repo follows the built-in template : https://github.com/SpecDriven/plugins/blob/main/plugins/confluence/test/confluenceTemplateFile.test.ts#L36 ]
+[test: a template of the repo's own is written tidied, into a folder made for it, and read back : https://github.com/SpecDriven/plugins/blob/main/plugins/confluence/test/confluenceTemplateFile.test.ts#L45 ]
+[test: writing the built-in template removes the repo's own file, and a missing one is no error : https://github.com/SpecDriven/plugins/blob/main/plugins/confluence/test/confluenceTemplateFile.test.ts#L53 ]
+[test: a template with a problem is never written : https://github.com/SpecDriven/plugins/blob/main/plugins/confluence/test/confluenceTemplateFile.test.ts#L60 ]
+[test: a file edited by hand into a problem reads with it, and is no template to publish with : https://github.com/SpecDriven/plugins/blob/main/plugins/confluence/test/confluenceTemplateFile.test.ts#L66 ]
+[test: a data repo with no template of its own publishes with the built-in one : https://github.com/SpecDriven/plugins/blob/main/plugins/confluence/test/confluencePublish.test.ts#L1344 ]
+[test: a saved template is kept in the data repo, and answered from then on : https://github.com/SpecDriven/plugins/blob/main/plugins/confluence/test/confluencePublish.test.ts#L1351 ]
+[test: a template with a problem is refused and the one before it kept : https://github.com/SpecDriven/plugins/blob/main/plugins/confluence/test/confluencePublish.test.ts#L1359 ]
+[test: saving the built-in template, or none, takes the data repo's own away : https://github.com/SpecDriven/plugins/blob/main/plugins/confluence/test/confluencePublish.test.ts#L1369 ]
+[test: a page sent to the wiki is laid out by the data repo's template : https://github.com/SpecDriven/plugins/blob/main/plugins/confluence/test/confluencePublish.test.ts#L1379 ]
+[test: a page saved as a file follows the template, with none of its macros left : https://github.com/SpecDriven/plugins/blob/main/plugins/confluence/test/confluencePublish.test.ts#L1391 ]
+[test: a template file with a problem refuses a publish, to the wiki or to a file, before anything is sent : https://github.com/SpecDriven/plugins/blob/main/plugins/confluence/test/confluencePublish.test.ts#L1401 ]
+[test: a macro the page's template wrote is taken out, what a panel holds kept : https://github.com/SpecDriven/plugins/blob/main/plugins/confluence/test/confluenceFile.test.ts#L71 ]
+[test: the built-in template in a field, with nothing to save or reset yet : https://github.com/SpecDriven/plugins/blob/main/plugins/confluence/test/confluenceDialogs.test.tsx#L327 ]
+[test: a data folder's own template says where it is kept, and can be reset : https://github.com/SpecDriven/plugins/blob/main/plugins/confluence/test/confluenceDialogs.test.tsx#L336 ]
+[test: a template with a problem shows it in place of the note, and cannot be saved : https://github.com/SpecDriven/plugins/blob/main/plugins/confluence/test/confluenceDialogs.test.tsx#L343 ]
+[test: a folder the user cannot write shows the template without Save or Reset : https://github.com/SpecDriven/plugins/blob/main/plugins/confluence/test/confluenceDialogs.test.tsx#L350 ]
+[test: every placeholder is listed with what it holds and where it goes : https://github.com/SpecDriven/plugins/blob/main/plugins/confluence/test/confluenceDialogs.test.tsx#L357 ]
+[test: Save has something to save only for a changed template with no problem, and Reset only away from the built-in : https://github.com/SpecDriven/plugins/blob/main/plugins/confluence/test/confluenceDialogs.test.tsx#L365 ]
+[test: a page offers its template every placeholder Settings lists, each where it says, and no other : https://github.com/SpecDriven/plugins/blob/main/plugins/confluence/test/confluenceStorage.test.ts#L276 ]
+[test: the row reads the data folder's template, with what is wrong with it when something is : https://github.com/SpecDriven/plugins/blob/main/plugins/confluence/test/confluenceTemplateSetting.test.tsx#L29 ]
+[test: there is no template to show with no data folder open, Confluence off, or no server : https://github.com/SpecDriven/plugins/blob/main/plugins/confluence/test/confluenceTemplateSetting.test.tsx#L42 ]
+[test: saving sends what was typed and answers the template the folder now publishes with : https://github.com/SpecDriven/plugins/blob/main/plugins/confluence/test/confluenceTemplateSetting.test.tsx#L55 ]
+[test: a save the server refuses is said in its words, and one that never arrives says so : https://github.com/SpecDriven/plugins/blob/main/plugins/confluence/test/confluenceTemplateSetting.test.tsx#L62 ]
+
+## S17: An app that had Confluence on installs it from the marketplace @v1 [proposed]
+
+- Given: Confluence was on — in a folder's plugins, or by the switch Settings → Confluence had before plugins — and the app no longer has Confluence built in (after 0.1.328)
+- When: the app starts and finds Confluence is not installed
+- Then: it installs Confluence from the SpecDriven marketplace, as Settings → Plugins would, and Confluence is on where it was
+- and the tokens, the pause between calls and the data repo's page template are the ones it had
+- and it does so once: a Confluence removed from Settings → Plugins stays removed
+- and a start that cannot reach the marketplace, or finds no Confluence in it, installs nothing, says so in the log, and tries again next start; until then a published feature still shows its Confluence link
+- and an app that never had Confluence on installs nothing: Confluence is there to install from the marketplace in Settings → Plugins
+- and neither the hosted app nor the demo installs anything this way
+
+[test: Confluence on from when it was built in — by its old switch, or on a folder's list — installs it, once : https://github.com/SpecDriven/specdriven-app/blob/main/tests/retiredAutoInstall.test.ts#L164 ]
+[test: a start with Confluence on from when it was built in installs it, mounts it and reads wiki pages for the import again : https://github.com/SpecDriven/specdriven-app/blob/main/tests/retiredAutoInstall.test.ts#L320 ]
+[test: an app that never had Confluence on installs nothing, and lists no Confluence plugin : https://github.com/SpecDriven/specdriven-app/blob/main/tests/retiredAutoInstall.test.ts#L364 ]
+[test: a marketplace that cannot be reached, or a failed install, means another try next start : https://github.com/SpecDriven/specdriven-app/blob/main/tests/retiredAutoInstall.test.ts#L114 ]
+[test: a token saved while Confluence was built in is still listed : https://github.com/SpecDriven/plugins/blob/main/plugins/confluence/test/confluencePublish.test.ts#L815 ]

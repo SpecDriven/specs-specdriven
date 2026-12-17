@@ -164,7 +164,7 @@ qTest never sees it.
 [test: offers only the url and token fields, the token as a password, and Save : https://github.com/SpecDriven/plugins/blob/main/plugins/qtest/test/qtestDialogs.test.tsx#L83 ]
 [test: is the site itself, or any portal url of it, normalized : https://github.com/SpecDriven/specdriven-app/blob/main/tests/qtestUrl.test.ts#L63 ]
 [test: two urls are the same site by origin and context path, whatever the case : https://github.com/SpecDriven/specdriven-app/blob/main/tests/qtestUrl.test.ts#L70 ]
-[test: each kind keeps its own file, and a kind gives the same store every time : https://github.com/SpecDriven/specdriven-app/blob/main/tests/persistence/siteTokens.test.ts#L118 ]
+[test: each kind keeps its own file, and a kind gives the same store every time : https://github.com/SpecDriven/specdriven-app/blob/main/tests/persistence/siteTokens.test.ts#L120 ]
 [test: shows the saved site and what its token reaches : https://github.com/SpecDriven/plugins/blob/main/plugins/qtest/test/qtestOverlay.test.tsx#L196 ]
 
 ## S9: Create qTest test cases from a feature @v1 [proposed]
@@ -431,10 +431,10 @@ qTest never sees it.
   installs it the same way
 - and neither the hosted app nor the demo installs anything this way
 
-[test: a start with qTest on from when it was built in installs it, mounts it and records it : https://github.com/SpecDriven/specdriven-app/blob/main/tests/retiredAutoInstall.test.ts#L221 ]
-[test: a folder's list with qTest on installs it, once, and remembers it : https://github.com/SpecDriven/specdriven-app/blob/main/tests/retiredAutoInstall.test.ts#L73 ]
-[test: a settings file from when qTest was built in, with its switch on, installs it : https://github.com/SpecDriven/specdriven-app/blob/main/tests/retiredAutoInstall.test.ts#L93 ]
-[test: an installed qTest is left as it is : https://github.com/SpecDriven/specdriven-app/blob/main/tests/retiredAutoInstall.test.ts#L104 ]
-[test: a marketplace that cannot be reached, or a failed install, means another try next start : https://github.com/SpecDriven/specdriven-app/blob/main/tests/retiredAutoInstall.test.ts#L110 ]
-[test: turning Settings → qTest on installs the plugin and mounts it : https://github.com/SpecDriven/specdriven-app/blob/main/tests/retiredAutoInstall.test.ts#L242 ]
-[test: a switch turned on installs it again, whatever was installed before : https://github.com/SpecDriven/specdriven-app/blob/main/tests/retiredAutoInstall.test.ts#L128 ]
+[test: a start with qTest on from when it was built in installs it, mounts it and records it : https://github.com/SpecDriven/specdriven-app/blob/main/tests/retiredAutoInstall.test.ts#L257 ]
+[test: a folder's list with qTest on installs it, once, and remembers it : https://github.com/SpecDriven/specdriven-app/blob/main/tests/retiredAutoInstall.test.ts#L77 ]
+[test: a settings file from when qTest was built in, with its switch on, installs it : https://github.com/SpecDriven/specdriven-app/blob/main/tests/retiredAutoInstall.test.ts#L97 ]
+[test: an installed qTest is left as it is : https://github.com/SpecDriven/specdriven-app/blob/main/tests/retiredAutoInstall.test.ts#L108 ]
+[test: a marketplace that cannot be reached, or a failed install, means another try next start : https://github.com/SpecDriven/specdriven-app/blob/main/tests/retiredAutoInstall.test.ts#L114 ]
+[test: turning Settings → qTest on installs the plugin and mounts it : https://github.com/SpecDriven/specdriven-app/blob/main/tests/retiredAutoInstall.test.ts#L278 ]
+[test: a switch turned on installs it again, whatever was installed before : https://github.com/SpecDriven/specdriven-app/blob/main/tests/retiredAutoInstall.test.ts#L132 ]

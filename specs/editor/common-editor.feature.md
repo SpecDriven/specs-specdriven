@@ -69,7 +69,7 @@ The Write tab shows colored text in its color too, not as the span that carries 
 [test: offers colors every one of which is a color the preview accepts : https://github.com/SpecDriven/specdriven-app/blob/main/tests/commonEditor.test.tsx#L473 ]
 [test: shows a colored span in its color, with the markdown inside it read : https://github.com/SpecDriven/specdriven-app/blob/main/tests/commonEditor.test.tsx#L519 ]
 [test: reads no other style, and no color that could break out of one : https://github.com/SpecDriven/specdriven-app/blob/main/tests/commonEditor.test.tsx#L537 ]
-[test: colored text keeps its color, the way Confluence stores one : https://github.com/SpecDriven/specdriven-app/blob/main/tests/confluenceStorage.test.ts#L54 ]
+[test: colored text keeps its color, the way Confluence stores one : https://github.com/SpecDriven/plugins/blob/main/plugins/confluence/test/confluenceStorage.test.ts#L54 ]
 
 ## S5: Highlight @v1 [proposed]
 
@@ -86,7 +86,7 @@ A Highlight button sits next to Font color. It opens a menu of highlights — tr
 [test: No highlight takes the highlight off, and the span with it once nothing is left : https://github.com/SpecDriven/specdriven-app/blob/main/tests/commonEditor.test.tsx#L502 ]
 [test: offers highlights every one of which is a color the preview accepts : https://github.com/SpecDriven/specdriven-app/blob/main/tests/commonEditor.test.tsx#L512 ]
 [test: shows a highlighted span with its color behind the text, and both together : https://github.com/SpecDriven/specdriven-app/blob/main/tests/commonEditor.test.tsx#L528 ]
-[test: highlighted text keeps its highlight, beside its color : https://github.com/SpecDriven/specdriven-app/blob/main/tests/confluenceStorage.test.ts#L61 ]
+[test: highlighted text keeps its highlight, beside its color : https://github.com/SpecDriven/plugins/blob/main/plugins/confluence/test/confluenceStorage.test.ts#L61 ]
 
 ## S6: Undo and redo @v1 [proposed]
 

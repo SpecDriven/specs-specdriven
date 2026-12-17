@@ -110,7 +110,7 @@ again into the feature they made.
 [test: names are cleaned and repeats told apart; a body keeps nothing the parser would lift out : https://github.com/SpecDriven/specdriven-app/blob/main/tests/jiraWikiImportPlan.test.ts#L188 ]
 [test: the title, each scenario kept or dropped with its body on show, and Create with the count : https://github.com/SpecDriven/specdriven-app/blob/main/tests/jiraWikiDialog.test.tsx#L233 ]
 [test: Create waits for a title and a kept scenario : https://github.com/SpecDriven/specdriven-app/blob/main/tests/jiraWikiDialog.test.tsx#L255 ]
-[test: writes the kept scenarios as proposed into the folder, naming the sources : https://github.com/SpecDriven/specdriven-app/blob/main/tests/jiraImport.test.ts#L432 ]
+[test: writes the kept scenarios as proposed into the folder, naming the sources : https://github.com/SpecDriven/specdriven-app/blob/main/tests/jiraImport.test.ts#L429 ]
 
 ## S4: More than fifteen is asked about before continuing @v1 [proposed]
 
@@ -139,7 +139,7 @@ again into the feature they made.
 
 [test: what Jira or Confluence refuses says which url : https://github.com/SpecDriven/specdriven-app/blob/main/tests/jiraImport.test.ts#L276 ]
 [test: a text-only JSON answer parses too; a failed turn or an odd answer says who could not : https://github.com/SpecDriven/specdriven-app/blob/main/tests/jiraImport.test.ts#L258 ]
-[test: a feature already there is reported, not replaced; a title or scenarios are needed : https://github.com/SpecDriven/specdriven-app/blob/main/tests/jiraImport.test.ts#L442 ]
+[test: a feature already there is reported, not replaced; a title or scenarios are needed : https://github.com/SpecDriven/specdriven-app/blob/main/tests/jiraImport.test.ts#L439 ]
 
 ## S6: Off in the demo and the hosted app @v1 [proposed]
 
@@ -149,8 +149,8 @@ again into the feature they made.
   the server refuses the Jira and import routes — the demo has no token and
   no agent, the hosted app keeps no device secrets
 
-[test: the hosted app refuses the import altogether : https://github.com/SpecDriven/specdriven-app/blob/main/tests/jiraImport.test.ts#L456 ]
-[test: demo mode refuses the import : https://github.com/SpecDriven/specdriven-app/blob/main/tests/jiraImport.test.ts#L469 ]
+[test: the hosted app refuses the import altogether : https://github.com/SpecDriven/specdriven-app/blob/main/tests/jiraImport.test.ts#L453 ]
+[test: demo mode refuses the import : https://github.com/SpecDriven/specdriven-app/blob/main/tests/jiraImport.test.ts#L466 ]
 
 ## S7: The model the agent answers with @v1 [proposed]
 
@@ -193,14 +193,14 @@ again into the feature they made.
   for when it is turned back on
 
 [test: off by default, a fresh device refuses both sides : https://github.com/SpecDriven/specdriven-app/blob/main/tests/jiraImport.test.ts#L324 ]
-[test: a jira-only import rejects a Confluence url with 400 before any read : https://github.com/SpecDriven/specdriven-app/blob/main/tests/jiraImport.test.ts#L396 ]
-[test: a wiki-only import rejects a Jira url with 400 before any read : https://github.com/SpecDriven/specdriven-app/blob/main/tests/jiraImport.test.ts#L405 ]
-[test: a jira-only import proposes from Jira urls : https://github.com/SpecDriven/specdriven-app/blob/main/tests/jiraImport.test.ts#L414 ]
+[test: a jira-only import rejects a Confluence url with 400 before any read : https://github.com/SpecDriven/specdriven-app/blob/main/tests/jiraImport.test.ts#L393 ]
+[test: a wiki-only import rejects a Jira url with 400 before any read : https://github.com/SpecDriven/specdriven-app/blob/main/tests/jiraImport.test.ts#L402 ]
+[test: a jira-only import proposes from Jira urls : https://github.com/SpecDriven/specdriven-app/blob/main/tests/jiraImport.test.ts#L411 ]
 [test: both on shows the combined heading, field and placeholder (the default) : https://github.com/SpecDriven/specdriven-app/blob/main/tests/jiraWikiDialog.test.tsx#L183 ]
 [test: Jira only shows the Jira heading and field, and a Confluence url is refused : https://github.com/SpecDriven/specdriven-app/blob/main/tests/jiraWikiDialog.test.tsx#L191 ]
 [test: Confluence only shows the Confluence heading and field, and a Jira url is refused : https://github.com/SpecDriven/specdriven-app/blob/main/tests/jiraWikiDialog.test.tsx#L207 ]
-[test: a start with Jira on from when it was built in installs it, mounts it and reads Jira for the import again : https://github.com/SpecDriven/specdriven-app/blob/main/tests/retiredAutoInstall.test.ts#L265 ]
+[test: a start with Jira on from when it was built in installs it, mounts it and reads Jira for the import again : https://github.com/SpecDriven/specdriven-app/blob/main/tests/retiredAutoInstall.test.ts#L301 ]
 [test: Jira off refuses a Jira url and a combined set; Confluence still works : https://github.com/SpecDriven/specdriven-app/blob/main/tests/jiraImport.test.ts#L338 ]
 [test: Confluence off refuses a page url and a combined set; Jira still works : https://github.com/SpecDriven/specdriven-app/blob/main/tests/jiraImport.test.ts#L348 ]
 [test: create refuses the off side : https://github.com/SpecDriven/specdriven-app/blob/main/tests/jiraImport.test.ts#L358 ]
-[test: the switch Settings → Confluence had is the plugin's, on or off, and never a key in the settings file : https://github.com/SpecDriven/specdriven-app/blob/main/tests/confluencePublish.test.ts#L804 ]
+[test: a start with Confluence on from when it was built in installs it, mounts it and reads wiki pages for the import again : https://github.com/SpecDriven/specdriven-app/blob/main/tests/retiredAutoInstall.test.ts#L320 ]
