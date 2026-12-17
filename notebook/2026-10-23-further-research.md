@@ -28,3 +28,5 @@ https://agentsinthecloud.com/
 https://mrjeffpatton.github.io/Story-Mapping-Plugin-Resources/
 
 https://www.blog.ajabbi.com/p/pipi.html
+
+https://medium.com/@olivercecilspann/elephant-carpaccio-exercise-an-experience-report-207f0cc79c34
