@@ -6,13 +6,14 @@
 
 Not all code should be written by AI agents.
 
-The Pomodoro technique times the work of the person at the keyboard. It is a
-feature of the app, not a kind of session: one timer belongs to the person,
-however many AI sessions are running in parallel.
+The Pomodoro technique times the work of the person at the keyboard. It is
+not a kind of session: one timer belongs to the person, however many AI
+sessions are running in parallel. It is a plugin of the marketplace
+(`pomodoro` in SpecDriven/plugins), built into the app until 0.1.328.
 
-- The timer is **off until asked for**: a switch in Settings, device-local
-  like the theme. Off, there is no bar, no `p` key and no
-  entries in the command palette.
+- The timer is **there only once installed**, from Settings → Plugins →
+  Browse, and goes when the plugin is switched off or removed. Without it
+  there is no bar, no `p` key and no entries in the command palette.
 - It is started in **one click** — the **Start a pomodoro** button at the foot
   of the sidebar, the `p` key, the rail's timer chip, or the command palette.
   No name, no dialog.
@@ -35,8 +36,8 @@ however many AI sessions are running in parallel.
   right number.
 - One timer for the person: starting a pomodoro while one runs changes
   nothing.
-- The interval lengths, the sound and the tick are device-local preferences,
-  reached from the bar's ⋯ menu. Changing them affects the **next** interval;
+- The interval lengths, the sound and the tick are device-local preferences
+  in Settings → Pomodoro, reached also from the bar's ⋯ menu. Changing them affects the **next** interval;
   the running one keeps what it started with.
 - The bar is a lot of a narrow sidebar, so it is a pane rather than furniture:
   a **timer icon in the sidebar's header**, left of the coding agent's robot,
@@ -54,9 +55,9 @@ however many AI sessions are running in parallel.
   pomodoro again
 - Otherwise: there is no pause control — a pomodoro is indivisible
 
-[test: abandon voids a pomodoro, skip cuts a break, and each refuses the other : https://github.com/SpecDriven/specdriven-app/blob/main/tests/pomodoro.test.ts#L231 ]
-[test: work to begin with, and again after a voided pomodoro : https://github.com/SpecDriven/specdriven-app/blob/main/tests/pomodoroRules.test.ts#L47 ]
-[test: splits work from breaks, counts abandoned time, and only completed pomodoros : https://github.com/SpecDriven/specdriven-app/blob/main/tests/pomodoroRules.test.ts#L87 ]
+[test: abandon voids a pomodoro, skip cuts a break, and each refuses the other : https://github.com/SpecDriven/plugins/blob/main/plugins/pomodoro/test/store.test.ts#L231 ]
+[test: work to begin with, and again after a voided pomodoro : https://github.com/SpecDriven/plugins/blob/main/plugins/pomodoro/test/rules.test.ts#L47 ]
+[test: splits work from breaks, counts abandoned time, and only completed pomodoros : https://github.com/SpecDriven/plugins/blob/main/plugins/pomodoro/test/rules.test.ts#L87 ]
 
 ## S2: a pomodoro runs out and a break is offered @v1 [proposed]
 
@@ -69,9 +70,9 @@ however many AI sessions are running in parallel.
   moment the app noticed, the chosen sound plays, the bar flashes, and a
   notice offers "Start break" — the button that begins the next interval
 
-[test: a tick before the end only moves the clock; at the end the pomodoro completes at its planned end : https://github.com/SpecDriven/specdriven-app/blob/main/tests/pomodoro.test.ts#L178 ]
-[test: closeInterval ends the open one at now or at the planned end : https://github.com/SpecDriven/specdriven-app/blob/main/tests/pomodoroRules.test.ts#L120 ]
-[test: flashes when told to, and the menu offers the settings and to stop : https://github.com/SpecDriven/specdriven-app/blob/main/tests/pomodoroBar.test.tsx#L58 ]
+[test: a tick before the end only moves the clock; at the end the pomodoro completes at its planned end : https://github.com/SpecDriven/plugins/blob/main/plugins/pomodoro/test/store.test.ts#L178 ]
+[test: closeInterval ends the open one at now or at the planned end : https://github.com/SpecDriven/plugins/blob/main/plugins/pomodoro/test/rules.test.ts#L120 ]
+[test: flashes when told to, and the menu offers the settings and to stop : https://github.com/SpecDriven/plugins/blob/main/plugins/pomodoro/test/bar.test.tsx#L58 ]
 
 ## S3: interval lengths are remembered on this machine @v1 [proposed]
 
@@ -80,16 +81,16 @@ however many AI sessions are running in parallel.
 **Updated by:** vydra
 
 - When: the user changes Focus, Short break, Long break or "Long break every"
-  in the settings dialog and saves
-- Then: the next time the dialog opens it holds those numbers, and the next
-  interval runs on them
+  in Settings → Pomodoro and saves
+- Then: the section holds those numbers from then on, and the next interval
+  runs on them
 - Otherwise: a value is out of range or not a number, and it is clamped to
   1–180 minutes (1–12 for "Long break every") rather than lost
 
-[test: defaults when nothing or junk is stored; each field clamps on its own : https://github.com/SpecDriven/specdriven-app/blob/main/tests/pomodoro.test.ts#L99 ]
-[test: load takes the stored preferences, and savePrefs keeps them for the next timer : https://github.com/SpecDriven/specdriven-app/blob/main/tests/pomodoro.test.ts#L110 ]
-[test: the form's text becomes clamped preferences : https://github.com/SpecDriven/specdriven-app/blob/main/tests/pomodoroSettings.test.tsx#L55 ]
-[test: shows the stored preferences, and no preview for silence : https://github.com/SpecDriven/specdriven-app/blob/main/tests/pomodoroSettings.test.tsx#L39 ]
+[test: defaults when nothing or junk is stored; each field clamps on its own : https://github.com/SpecDriven/plugins/blob/main/plugins/pomodoro/test/store.test.ts#L99 ]
+[test: load takes the stored preferences, and savePrefs keeps them for the next timer : https://github.com/SpecDriven/plugins/blob/main/plugins/pomodoro/test/store.test.ts#L110 ]
+[test: the form's text becomes clamped preferences : https://github.com/SpecDriven/plugins/blob/main/plugins/pomodoro/test/settings.test.tsx#L53 ]
+[test: shows the stored preferences, and no preview for silence : https://github.com/SpecDriven/plugins/blob/main/plugins/pomodoro/test/settings.test.tsx#L37 ]
 
 ## S4: one timer, however many sessions @v1 [proposed]
 
@@ -105,9 +106,9 @@ however many AI sessions are running in parallel.
 - Otherwise: the running interval is what the person is doing; the AI sessions
   going in parallel have no timer of their own
 
-[test: starting while one runs changes nothing : https://github.com/SpecDriven/specdriven-app/blob/main/tests/pomodoro.test.ts#L170 ]
-[test: appendInterval opens one, and refuses a second while it runs : https://github.com/SpecDriven/specdriven-app/blob/main/tests/pomodoroRules.test.ts#L114 ]
-[test: only the last interval can be open : https://github.com/SpecDriven/specdriven-app/blob/main/tests/pomodoroRules.test.ts#L104 ]
+[test: starting while one runs changes nothing : https://github.com/SpecDriven/plugins/blob/main/plugins/pomodoro/test/store.test.ts#L170 ]
+[test: appendInterval opens one, and refuses a second while it runs : https://github.com/SpecDriven/plugins/blob/main/plugins/pomodoro/test/rules.test.ts#L114 ]
+[test: only the last interval can be open : https://github.com/SpecDriven/plugins/blob/main/plugins/pomodoro/test/rules.test.ts#L104 ]
 
 ## S5: preview the sound that announces a break @v1 [proposed]
 
@@ -115,12 +116,12 @@ however many AI sessions are running in parallel.
 
 **Updated by:** vydra
 
-- When: the user picks a sound in the settings dialog and presses the ▶ button
+- When: the user picks a sound in Settings → Pomodoro and presses the ▶ button
 - Then: that sound plays at once
 - Otherwise: the sound is "None", and the ▶ button is disabled
 
-[test: offers the four lengths, the sounds with a preview, the tick, and Save : https://github.com/SpecDriven/specdriven-app/blob/main/tests/pomodoroSettings.test.tsx#L20 ]
-[test: shows the stored preferences, and no preview for silence : https://github.com/SpecDriven/specdriven-app/blob/main/tests/pomodoroSettings.test.tsx#L39 ]
+[test: offers the four lengths, the sounds with a preview, the tick, and Save : https://github.com/SpecDriven/plugins/blob/main/plugins/pomodoro/test/settings.test.tsx#L19 ]
+[test: shows the stored preferences, and no preview for silence : https://github.com/SpecDriven/plugins/blob/main/plugins/pomodoro/test/settings.test.tsx#L37 ]
 
 ## S6: settings saved mid-pomodoro land on the next interval @v1 [proposed]
 
@@ -129,16 +130,16 @@ however many AI sessions are running in parallel.
 **Updated by:** vydra
 
 - Given: a pomodoro is running
-- When: the user opens "Pomodoro settings…" from the bar's ⋯ menu and saves
-  new lengths
-- Then: the dialog says so, the running interval keeps the length it started
+- When: the user opens "Pomodoro settings…" from the bar's ⋯ menu, which
+  goes to Settings → Pomodoro, and saves new lengths
+- Then: Settings → Pomodoro says so, the running interval keeps the length it started
   with, and the change takes effect from the next interval
 - Otherwise: no timer is running, and the next pomodoro simply starts on the
   new lengths
 
-[test: while a pomodoro runs, says the change lands on the next one : https://github.com/SpecDriven/specdriven-app/blob/main/tests/pomodoroSettings.test.tsx#L47 ]
-[test: load takes the stored preferences, and savePrefs keeps them for the next timer : https://github.com/SpecDriven/specdriven-app/blob/main/tests/pomodoro.test.ts#L110 ]
-[test: come from the timer's settings : https://github.com/SpecDriven/specdriven-app/blob/main/tests/pomodoroRules.test.ts#L38 ]
+[test: while a pomodoro runs, says the change lands on the next one : https://github.com/SpecDriven/plugins/blob/main/plugins/pomodoro/test/settings.test.tsx#L45 ]
+[test: load takes the stored preferences, and savePrefs keeps them for the next timer : https://github.com/SpecDriven/plugins/blob/main/plugins/pomodoro/test/store.test.ts#L110 ]
+[test: come from the timer's settings : https://github.com/SpecDriven/plugins/blob/main/plugins/pomodoro/test/rules.test.ts#L38 ]
 
 ## S7: skip a break @v1 [proposed]
 
@@ -151,9 +152,9 @@ however many AI sessions are running in parallel.
 - Otherwise: the interval is a pomodoro, and "Skip" is not offered — as
   "Abandon" is not offered during a break
 
-[test: abandon voids a pomodoro, skip cuts a break, and each refuses the other : https://github.com/SpecDriven/specdriven-app/blob/main/tests/pomodoro.test.ts#L231 ]
-[test: during a break — Skip, the break class, and a coffee : https://github.com/SpecDriven/specdriven-app/blob/main/tests/pomodoroBar.test.tsx#L39 ]
-[test: work after any break, and the cycle restarts after a long break of any outcome : https://github.com/SpecDriven/specdriven-app/blob/main/tests/pomodoroRules.test.ts#L60 ]
+[test: abandon voids a pomodoro, skip cuts a break, and each refuses the other : https://github.com/SpecDriven/plugins/blob/main/plugins/pomodoro/test/store.test.ts#L231 ]
+[test: during a break — Skip, the break class, and a coffee : https://github.com/SpecDriven/plugins/blob/main/plugins/pomodoro/test/bar.test.tsx#L39 ]
+[test: work after any break, and the cycle restarts after a long break of any outcome : https://github.com/SpecDriven/plugins/blob/main/plugins/pomodoro/test/rules.test.ts#L60 ]
 
 ## S8: start a pomodoro @v1 [proposed]
 
@@ -170,9 +171,9 @@ however many AI sessions are running in parallel.
 - Otherwise: there is nothing to fill in — no name and no dialog; a pomodoro
   is something started in the second the person decides to focus
 
-[test: start unlocks audio, keeps the prefs, and opens the first pomodoro at once : https://github.com/SpecDriven/specdriven-app/blob/main/tests/pomodoro.test.ts#L155 ]
-[test: with no timer running, one button starts a pomodoro — no name, no dialog : https://github.com/SpecDriven/specdriven-app/blob/main/tests/pomodoroBar.test.tsx#L86 ]
-[test: the rail's idle chip is a timer icon that starts one : https://github.com/SpecDriven/specdriven-app/blob/main/tests/pomodoroBar.test.tsx#L104 ]
+[test: start unlocks audio, keeps the prefs, and opens the first pomodoro at once : https://github.com/SpecDriven/plugins/blob/main/plugins/pomodoro/test/store.test.ts#L155 ]
+[test: with no timer running, one button starts a pomodoro — no name, no dialog : https://github.com/SpecDriven/plugins/blob/main/plugins/pomodoro/test/bar.test.tsx#L86 ]
+[test: the rail's idle chip is a timer icon that starts one : https://github.com/SpecDriven/plugins/blob/main/plugins/pomodoro/test/bar.test.tsx#L104 ]
 
 ## S9: stop the timer @v1 [proposed]
 
@@ -186,9 +187,9 @@ however many AI sessions are running in parallel.
   title's prefix goes, and the bar becomes the invitation to start one again
 - Otherwise: no timer is running, and stopping changes nothing
 
-[test: stop switches the timer off, and the title prefix goes with it : https://github.com/SpecDriven/specdriven-app/blob/main/tests/pomodoro.test.ts#L250 ]
-[test: nothing happens without a timer : https://github.com/SpecDriven/specdriven-app/blob/main/tests/pomodoro.test.ts#L261 ]
-[test: flashes when told to, and the menu offers the settings and to stop : https://github.com/SpecDriven/specdriven-app/blob/main/tests/pomodoroBar.test.tsx#L58 ]
+[test: stop switches the timer off, and the title prefix goes with it : https://github.com/SpecDriven/plugins/blob/main/plugins/pomodoro/test/store.test.ts#L250 ]
+[test: nothing happens without a timer : https://github.com/SpecDriven/plugins/blob/main/plugins/pomodoro/test/store.test.ts#L261 ]
+[test: flashes when told to, and the menu offers the settings and to stop : https://github.com/SpecDriven/plugins/blob/main/plugins/pomodoro/test/bar.test.tsx#L58 ]
 
 ## S10: the bar shows where the timer stands @v1 [proposed]
 
@@ -202,10 +203,10 @@ however many AI sessions are running in parallel.
 - Otherwise: the sidebar is collapsed, and the rail shows the clock alone as a
   chip that brings the sidebar back when clicked
 
-[test: during focus — the phase, the clock, progress, dots, total, and Abandon : https://github.com/SpecDriven/specdriven-app/blob/main/tests/pomodoroBar.test.tsx#L25 ]
-[test: the rail chip is the clock alone, and a timer icon between intervals : https://github.com/SpecDriven/specdriven-app/blob/main/tests/pomodoroBar.test.tsx#L74 ]
-[test: fills one dot per completed pomodoro, capped at the cycle length : https://github.com/SpecDriven/specdriven-app/blob/main/tests/pomodoroRules.test.ts#L78 ]
-[test: between intervals — no clock, and the button that starts what comes next : https://github.com/SpecDriven/specdriven-app/blob/main/tests/pomodoroBar.test.tsx#L48 ]
+[test: during focus — the phase, the clock, progress, dots, total, and Abandon : https://github.com/SpecDriven/plugins/blob/main/plugins/pomodoro/test/bar.test.tsx#L25 ]
+[test: the rail chip is the clock alone, and a timer icon between intervals : https://github.com/SpecDriven/plugins/blob/main/plugins/pomodoro/test/bar.test.tsx#L74 ]
+[test: fills one dot per completed pomodoro, capped at the cycle length : https://github.com/SpecDriven/plugins/blob/main/plugins/pomodoro/test/rules.test.ts#L78 ]
+[test: between intervals — no clock, and the button that starts what comes next : https://github.com/SpecDriven/plugins/blob/main/plugins/pomodoro/test/bar.test.tsx#L48 ]
 
 ## S11: the header's icon opens and closes the bar @v1 [proposed]
 
@@ -213,7 +214,7 @@ however many AI sessions are running in parallel.
 
 **Updated by:** vydra
 
-- Given: the Pomodoro is switched on
+- Given: the Pomodoro plugin is on
 - Then: a timer icon sits in the sidebar's header, left of the coding agent's
   robot, and the bar opens directly beneath the header
 - When: the user presses that icon, or the bar's own close button
@@ -226,13 +227,12 @@ however many AI sessions are running in parallel.
 - Otherwise: the sidebar is collapsed to the rail, which shows its chip
   either way
 
-[test: closed and idle — a bare timer icon that opens the bar : https://github.com/SpecDriven/specdriven-app/blob/main/tests/pomodoroBar.test.tsx#L122 ]
-[test: open, the same icon closes the bar again : https://github.com/SpecDriven/specdriven-app/blob/main/tests/pomodoroBar.test.tsx#L135 ]
-[test: while a pomodoro runs, the icon carries its clock : https://github.com/SpecDriven/specdriven-app/blob/main/tests/pomodoroBar.test.tsx#L142 ]
-[test: a break reads as one, and the flash carries over : https://github.com/SpecDriven/specdriven-app/blob/main/tests/pomodoroBar.test.tsx#L148 ]
-[test: the bar can be closed without stopping the timer : https://github.com/SpecDriven/specdriven-app/blob/main/tests/pomodoroBar.test.tsx#L66 ]
-[test: closes and stays closed : https://github.com/SpecDriven/specdriven-app/blob/main/tests/pomodoroPref.test.tsx#L74 ]
-[test: is its own question — closing the bar leaves the feature on : https://github.com/SpecDriven/specdriven-app/blob/main/tests/pomodoroPref.test.tsx#L87 ]
+[test: closed and idle — a bare timer icon that opens the bar : https://github.com/SpecDriven/plugins/blob/main/plugins/pomodoro/test/bar.test.tsx#L122 ]
+[test: open, the same icon closes the bar again : https://github.com/SpecDriven/plugins/blob/main/plugins/pomodoro/test/bar.test.tsx#L135 ]
+[test: while a pomodoro runs, the icon carries its clock : https://github.com/SpecDriven/plugins/blob/main/plugins/pomodoro/test/bar.test.tsx#L142 ]
+[test: a break reads as one, and the flash carries over : https://github.com/SpecDriven/plugins/blob/main/plugins/pomodoro/test/bar.test.tsx#L148 ]
+[test: the bar can be closed without stopping the timer : https://github.com/SpecDriven/plugins/blob/main/plugins/pomodoro/test/bar.test.tsx#L66 ]
+[test: closes and stays closed : https://github.com/SpecDriven/plugins/blob/main/plugins/pomodoro/test/shown.test.ts#L49 ]
 
 ## S12: the long break comes when the cycle is full @v1 [proposed]
 
@@ -246,32 +246,32 @@ however many AI sessions are running in parallel.
 - Then: the break offered is the long one, and the cycle's dots start again
   after it, whether it ran out or was skipped
 
-[test: a short break after a pomodoro, the long one when the cycle is full : https://github.com/SpecDriven/specdriven-app/blob/main/tests/pomodoroRules.test.ts#L52 ]
-[test: work after any break, and the cycle restarts after a long break of any outcome : https://github.com/SpecDriven/specdriven-app/blob/main/tests/pomodoroRules.test.ts#L60 ]
-[test: honours the timer's own cycle length : https://github.com/SpecDriven/specdriven-app/blob/main/tests/pomodoroRules.test.ts#L69 ]
-[test: the next interval follows the rules, and the tick sounds only during focus when asked : https://github.com/SpecDriven/specdriven-app/blob/main/tests/pomodoro.test.ts#L204 ]
+[test: a short break after a pomodoro, the long one when the cycle is full : https://github.com/SpecDriven/plugins/blob/main/plugins/pomodoro/test/rules.test.ts#L52 ]
+[test: work after any break, and the cycle restarts after a long break of any outcome : https://github.com/SpecDriven/plugins/blob/main/plugins/pomodoro/test/rules.test.ts#L60 ]
+[test: honours the timer's own cycle length : https://github.com/SpecDriven/plugins/blob/main/plugins/pomodoro/test/rules.test.ts#L69 ]
+[test: the next interval follows the rules, and the tick sounds only during focus when asked : https://github.com/SpecDriven/plugins/blob/main/plugins/pomodoro/test/store.test.ts#L204 ]
 
-## S13: the Pomodoro is controlled by a switch in user settings @v1 [proposed]
+## S13: the Pomodoro is a plugin from the marketplace @v1 [proposed]
 
 **Created by:** vydra
 
-**Updated by:** vydra
+**Updated by:** David Vydra
 
-- Given: a device that has never chosen
-- Then: the Pomodoro is **off**: no timer icon in the sidebar's header, no
-  bar, no `p` key, and no "Start a pomodoro" or "Pomodoro settings…" in the
-  command palette — a timer nobody asked for is a row of sidebar taken from
-  the work
-- When: the user turns "Pomodoro timer" on in Settings
-- Then: the header's timer icon appears and the bar opens beneath it, so the
-  switch shows what it just switched on
-- and the choice is remembered on this device, like the theme, rather
-  than in the settings file — it is a habit of the person at this
-  keyboard, not a property of the project
+- Given: an app without the `pomodoro` plugin, an app from before it that
+  had the built-in timer on included
+- Then: there is no Pomodoro: no timer icon in the sidebar's header, no bar,
+  no `p` key, no clock in the window title, and no "Start a pomodoro" or
+  "Pomodoro settings…" in the command palette or Settings → Pomodoro — a
+  timer nobody asked for is a row of sidebar taken from the work
+- When: the user installs it from Settings → Plugins → Browse
+- Then: it is on in every folder: the header's timer icon appears and the bar
+  opens beneath it, so installing it shows what just arrived
+- When: the user switches it off in Settings → Plugins
+- Then: all of it goes, and a running pomodoro stops with it
 
-[test: is off until switched on — a timer nobody asked for costs sidebar : https://github.com/SpecDriven/specdriven-app/blob/main/tests/pomodoroPref.test.tsx#L50 ]
-[test: is remembered on the device, and off is stored as a decision : https://github.com/SpecDriven/specdriven-app/blob/main/tests/pomodoroPref.test.tsx#L54 ]
-[test: reads off when storage is unavailable : https://github.com/SpecDriven/specdriven-app/blob/main/tests/pomodoroPref.test.tsx#L63 ]
+[test: mounted, it puts its parts in the shell, its commands, its clock and its Settings section : https://github.com/SpecDriven/plugins/blob/main/plugins/pomodoro/test/plugin.test.tsx#L57 ]
+[test: switched off, all of it goes, and a running timer stops : https://github.com/SpecDriven/plugins/blob/main/plugins/pomodoro/test/plugin.test.tsx#L91 ]
+[test: starts out, so installing the plugin shows what arrived : https://github.com/SpecDriven/plugins/blob/main/plugins/pomodoro/test/shown.test.ts#L45 ]
 
 ## S14: the window title carries the clock @v1 [proposed]
 
@@ -284,6 +284,6 @@ however many AI sessions are running in parallel.
   "24:59 · Focus"
 - Otherwise: no interval is running, and the prefix goes
 
-[test: the clock rounds up, the title carries the phase, durations read as minutes : https://github.com/SpecDriven/specdriven-app/blob/main/tests/pomodoro.test.ts#L123 ]
-[test: stop switches the timer off, and the title prefix goes with it : https://github.com/SpecDriven/specdriven-app/blob/main/tests/pomodoro.test.ts#L250 ]
-[test: derive from the open interval's planned end : https://github.com/SpecDriven/specdriven-app/blob/main/tests/pomodoro.test.ts#L136 ]
+[test: the clock rounds up, the title carries the phase, durations read as minutes : https://github.com/SpecDriven/plugins/blob/main/plugins/pomodoro/test/store.test.ts#L123 ]
+[test: stop switches the timer off, and the title prefix goes with it : https://github.com/SpecDriven/plugins/blob/main/plugins/pomodoro/test/store.test.ts#L250 ]
+[test: derive from the open interval's planned end : https://github.com/SpecDriven/plugins/blob/main/plugins/pomodoro/test/store.test.ts#L136 ]

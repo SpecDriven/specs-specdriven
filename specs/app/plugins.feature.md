@@ -800,3 +800,36 @@ one by hand.
 [test: a plugin's folder actions come with it, in order, offered as `when` says, and go with it : https://github.com/SpecDriven/specdriven-app/blob/main/tests/folderActions.test.ts#L49 ]
 [test: a plugin's items in a feature's menu and a folder's open its dialog, the folder's with every feature under it : https://github.com/SpecDriven/specdriven-app/blob/main/tests/pluginMenus.test.tsx#L206 ]
 [test: with no such plugin, neither menu has the item : https://github.com/SpecDriven/specdriven-app/blob/main/tests/pluginMenus.test.tsx#L226 ]
+
+## S31: A plugin puts a widget in the sidebar @v1 [proposed]
+
+- Given: a plugin with no tab of its own is on — the Pomodoro (pomodoro.feature.md), which times the person's own work
+- Then: its parts stand in the shell's own places whatever tab the sidebar shows: an icon in the sidebar's header left of the pane toggles, a panel under the search box, a chip at the foot of the collapsed rail
+- and each part is optional, in the plugins' order
+- and switching the plugin off takes its parts away
+
+[test: a plugin's widgets come with it, each part in its place and order, and go with it : https://github.com/SpecDriven/specdriven-app/blob/main/tests/shellExtensions.test.tsx#L101 ]
+[test: mounted, it puts its parts in the shell, its commands, its clock and its Settings section : https://github.com/SpecDriven/plugins/blob/main/plugins/pomodoro/test/plugin.test.tsx#L57 ]
+
+## S32: A plugin adds a command @v1 [proposed]
+
+- Given: a plugin with no tab of its own is on — the Pomodoro, with `p` and "Stop Pomodoro"
+- Then: its keys work like the shell's own single keys, quiet behind a dialog, while typing and while a scenario is edited
+- and the command palette lists its commands, each only while the plugin says it applies
+- and a command with no key is in the palette and not in the keyboard cheat sheet
+- and switching the plugin off takes its keys and commands away
+
+[test: become the shell's shortcuts, a palette-only one kept out of the cheat sheet : https://github.com/SpecDriven/specdriven-app/blob/main/tests/shellExtensions.test.tsx#L121 ]
+[test: follow the shell's gate and their own when : https://github.com/SpecDriven/specdriven-app/blob/main/tests/shellExtensions.test.tsx#L133 ]
+[test: go when the plugin goes : https://github.com/SpecDriven/specdriven-app/blob/main/tests/shellExtensions.test.tsx#L144 ]
+[test: p starts a pomodoro, the title carries its clock, and Stop is offered in its place : https://github.com/SpecDriven/plugins/blob/main/plugins/pomodoro/test/plugin.test.tsx#L70 ]
+
+## S33: A plugin puts text in front of the window title @v1 [proposed]
+
+- Given: a plugin with text for the title is on — the Pomodoro, with the running interval's clock
+- Then: the window title starts with that text, "24:59 · Focus · SpecDriven — Checkout", and follows it as it changes
+- and the desktop window keeps it in front of the folder's name
+- Otherwise: the plugin has no text right now, or is switched off, and the title is the page's alone
+
+[test: joins every prefix that has text, in order : https://github.com/SpecDriven/specdriven-app/blob/main/tests/shellExtensions.test.tsx#L154 ]
+[test: follows the prefix as it changes, and is gone with the plugin : https://github.com/SpecDriven/specdriven-app/blob/main/tests/shellExtensions.test.tsx#L195 ]
