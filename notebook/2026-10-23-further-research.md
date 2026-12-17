@@ -30,3 +30,5 @@ https://mrjeffpatton.github.io/Story-Mapping-Plugin-Resources/
 https://www.blog.ajabbi.com/p/pipi.html
 
 https://medium.com/@olivercecilspann/elephant-carpaccio-exercise-an-experience-report-207f0cc79c34
+
+https://arxiv.org/html/2608.23642v4
