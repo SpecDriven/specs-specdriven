@@ -25,13 +25,13 @@ The coding agent pane drives whatever coding agent a plugin supplies. The core d
 [test: the default is the lowest-ranked provider whose CLI is there : https://github.com/SpecDriven/specdriven-app/blob/main/tests/agentRegistry.test.ts#L35 ]
 [test: oneShot picks the preferred provider when it answers, else the first by rank that does : https://github.com/SpecDriven/specdriven-app/blob/main/tests/agentRegistry.test.ts#L50 ]
 [test: registering an id again replaces the provider, and a disposer removes only its own : https://github.com/SpecDriven/specdriven-app/blob/main/tests/agentRegistry.test.ts#L65 ]
-[test: a plugin's provider drives a session from start to end : https://github.com/SpecDriven/specdriven-app/blob/main/tests/agentEngine.test.ts#L102 ]
-[test: the pane's permission card answers the provider, and a withdrawn or ended question is denied : https://github.com/SpecDriven/specdriven-app/blob/main/tests/agentEngine.test.ts#L158 ]
-[test: Stop and the mode go to the provider, and are refused where it declares neither : https://github.com/SpecDriven/specdriven-app/blob/main/tests/agentEngine.test.ts#L237 ]
-[test: a turn the provider refuses is noted and the composer freed; a provider that dies ends the session : https://github.com/SpecDriven/specdriven-app/blob/main/tests/agentEngine.test.ts#L375 ]
-[test: a provider that fails before start() returns has its session closed : https://github.com/SpecDriven/specdriven-app/blob/main/tests/agentEngine.test.ts#L395 ]
-[test: the provider's facts reach the pane through ready and update, and quiet keeps them off the log : https://github.com/SpecDriven/specdriven-app/blob/main/tests/agentEngine.test.ts#L444 ]
-[test: switching a plugin off ends the sessions its provider was driving : https://github.com/SpecDriven/specdriven-app/blob/main/tests/agentEngine.test.ts#L833 ]
+[test: a plugin's provider drives a session from start to end : https://github.com/SpecDriven/specdriven-app/blob/main/tests/agentEngine.test.ts#L101 ]
+[test: the pane's permission card answers the provider, and a withdrawn or ended question is denied : https://github.com/SpecDriven/specdriven-app/blob/main/tests/agentEngine.test.ts#L157 ]
+[test: Stop and the mode go to the provider, and are refused where it declares neither : https://github.com/SpecDriven/specdriven-app/blob/main/tests/agentEngine.test.ts#L236 ]
+[test: a turn the provider refuses is noted and the composer freed; a provider that dies ends the session : https://github.com/SpecDriven/specdriven-app/blob/main/tests/agentEngine.test.ts#L374 ]
+[test: a provider that fails before start() returns has its session closed : https://github.com/SpecDriven/specdriven-app/blob/main/tests/agentEngine.test.ts#L394 ]
+[test: the provider's facts reach the pane through ready and update, and quiet keeps them off the log : https://github.com/SpecDriven/specdriven-app/blob/main/tests/agentEngine.test.ts#L443 ]
+[test: switching a plugin off ends the sessions its provider was driving : https://github.com/SpecDriven/specdriven-app/blob/main/tests/agentEngine.test.ts#L832 ]
 [test: a Claude plugin switched off takes its routes and its provider away : https://github.com/SpecDriven/plugins/blob/main/plugins/agent-claude/test/auth.test.ts#L868 ]
 [test: an installed plugin whose manifest says autoEnable switches itself on in the open folder : https://github.com/SpecDriven/specdriven-app/blob/main/tests/pluginSources.test.ts#L238 ]
 [test: an agent plugin that arrives while the window is open offers the pane : https://github.com/SpecDriven/specdriven-app/blob/main/tests/agentDescriptors.test.tsx#L60 ]
@@ -77,7 +77,7 @@ The coding agent pane drives whatever coding agent a plugin supplies. The core d
   the first one whose command is on PATH, by rank; the "Run in" choice of the
   session dialog lists the agents the plugins supply, by rank
 
-[test: no plugin, the wrong plugin, or a missing CLI is a clear refusal, and the default is the first by rank : https://github.com/SpecDriven/specdriven-app/blob/main/tests/agentEngine.test.ts#L766 ]
+[test: no plugin, the wrong plugin, or a missing CLI is a clear refusal, and the default is the first by rank : https://github.com/SpecDriven/specdriven-app/blob/main/tests/agentEngine.test.ts#L765 ]
 [test: a session's agent is read off the descriptors, or a fallback when its plugin is gone : https://github.com/SpecDriven/specdriven-app/blob/main/tests/agentDescriptors.test.tsx#L26 ]
 [test: only agents whose CLI is there are usable, in rank order : https://github.com/SpecDriven/specdriven-app/blob/main/tests/agentDescriptors.test.tsx#L42 ]
 [test: the state's agents list is what the pane reads, and nothing stands in for it : https://github.com/SpecDriven/specdriven-app/blob/main/tests/agentDescriptors.test.tsx#L49 ]
@@ -191,18 +191,16 @@ The coding agent pane drives whatever coding agent a plugin supplies. The core d
 - When: the core starts a session on it
 - Then: the start options carry `mcpServers` — each a name, a command, its
   arguments and the environment it needs: a server over stdio — when the app
-  has any to offer: the Confluence server while a wiki token is saved
-  (external-links/confluence-wiki.feature.md); none, and the field absent,
-  otherwise
+  has any to offer: the specs server while it is switched on and the session
+  has a spec folder (agents/mcp-server-for-specs.feature.md); none, and the
+  field absent, otherwise
 - and the provider hands them to its agent the way that agent takes MCP
   servers — Claude as the Agent SDK's stdio server configs under the
   server's name, Codex as `-c mcp_servers.<name>=…` overrides on
   `codex app-server`, the user's own config untouched — and a provider whose
   agent takes none ignores the field
-- and no token travels in the options: the environment names the file the
-  server reads
 
-[test: a saved wiki token hands the provider the Confluence MCP server; none, nothing : https://github.com/SpecDriven/specdriven-app/blob/main/tests/agentEngine.test.ts#L944 ]
+[test: a session started in a spec folder is handed the specs MCP server over that folder : https://github.com/SpecDriven/specdriven-app/blob/main/tests/agentEngine.test.ts#L1112 ]
 [test: mcpServerConfigs keys the SDK's stdio configs by server name : https://github.com/SpecDriven/plugins/blob/main/plugins/agent-claude/test/pane.test.ts#L1647 ]
 [test: strings are quoted with their quotes, backslashes and control characters escaped : https://github.com/SpecDriven/plugins/blob/main/plugins/agent-codex/test/codexChat.test.ts#L981 ]
 [test: a server is one inline table under its name, and an odd name is made a bare key : https://github.com/SpecDriven/plugins/blob/main/plugins/agent-codex/test/codexChat.test.ts#L987 ]
@@ -323,4 +321,4 @@ Warn the user, and give her the option to start the session anyway.
 - and an app from before thinking ignores both the delta and the block, so
   a plugin that sends them still runs there
 
-[test: a provider's thinking reaches the log, and the settled block replaces its deltas : https://github.com/SpecDriven/specdriven-app/blob/main/tests/agentEngine.test.ts#L410 ]
+[test: a provider's thinking reaches the log, and the settled block replaces its deltas : https://github.com/SpecDriven/specdriven-app/blob/main/tests/agentEngine.test.ts#L409 ]
