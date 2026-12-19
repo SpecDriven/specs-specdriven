@@ -93,7 +93,7 @@ The import writes nothing to Jira. The plugin's Jira tab (jira-pane.feature.md) 
 - When: the user turns the plugin on
 - Then: Settings → Jira and the Jira tab appear, and the folder's ⋯ menu offers the Jira import
 - and turning it off removes them, and the plugin's routes answer "not found"
-- and the sites, their sign-ins, the saved models and the conversation are kept while the plugin is off
+- and the sites, their sign-ins and the conversation are kept while the plugin is off; the model the chat asks is kept by the app's AI service
 - and the plugin has no route for a Jira token or a pause between calls
 
 [test: the browser half goes by the id package.json names : https://github.com/SpecDriven/plugins/blob/main/plugins/jira/test/jiraPluginSettings.test.tsx#L33 ]
@@ -157,5 +157,5 @@ The import writes nothing to Jira. The plugin's Jira tab (jira-pane.feature.md) 
 - and an app that never had Jira on installs nothing: Jira is there to install from the marketplace in Settings → Plugins
 - and neither the hosted app nor the demo installs anything this way
 
-[test: Jira on from when it was built in — by its old switch, or on a folder's list — installs it, once : https://github.com/SpecDriven/specdriven-app/blob/main/tests/retiredAutoInstall.test.ts#L139 ]
-[test: an app that never had Jira on installs nothing, and lists no Jira plugin : https://github.com/SpecDriven/specdriven-app/blob/main/tests/retiredAutoInstall.test.ts#L360 ]
+[test: Jira on from when it was built in — by its old switch, or on a folder's list — installs it, once : https://github.com/SpecDriven/specdriven-app/blob/main/tests/retiredAutoInstall.test.ts#L140 ]
+[test: an app that never had Jira on installs nothing, and lists no Jira plugin : https://github.com/SpecDriven/specdriven-app/blob/main/tests/retiredAutoInstall.test.ts#L361 ]

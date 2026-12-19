@@ -14,9 +14,15 @@ before fetching the rest.
 
 Jira and Confluence are each switched on in Settings, off until then: Jira by turning on the Jira plugin under Settings → Plugins (jira-integration/jira-plugin.feature.md "Jira is on while the plugin is on"), Confluence by turning on the Confluence plugin there (external-links/confluence-wiki.feature.md "Confluence is on while the plugin is on"). With
 both on the importer reads either kind in one dialog; with only one on it
-reads only that kind, and the ⋯ menu item names it ("Import from Jira
-here…" / "Import from Confluence here…"); with neither on there is no import
-item at all.
+reads only that kind, and the dialog's heading names it; with neither on
+there is no "Import here…" in the folder's ⋯ menu at all.
+
+The import is a plugin of its own, Import specs, built into the app and
+listed under Settings → Plugins. It switches itself on in every data folder
+once, a folder from before it included, so nobody has to find it; switched
+off there it stays off, and its menu item, palette command, dialogs, Settings
+section and routes are gone. Jira's and Confluence's readers and tokens stay
+with their own plugins.
 
 Jira issues are read by the Jira plugin (jira-integration/jira-plugin.feature.md), which also keeps the Jira tokens. Wiki pages are read by the Confluence plugin, which keeps the wiki tokens. Jira is Server / Data Center (REST API 2), reached with a personal access token kept per site on this device like the Confluence token (external-links/confluence-wiki.feature.md) — never in settings.yaml or the data repo. Nothing is written to Jira or Confluence.
 
@@ -26,7 +32,8 @@ again into the feature they made.
 
 ## S1: The sources: up to five issues and five pages @v1 [proposed]
 
-- Given: a folder's ⋯ menu, with "Import from Jira/Wiki here…"
+- Given: a folder's ⋯ menu, with "Import here…" — or "Import…" in the
+  command palette, for the folder selected in the tree
 - When: the user pastes a Jira issue url — `https://jira.acme.com/browse/ABC-123`,
   the project's issue page, or a board's selected issue — or a Confluence
   page url, and presses Add
@@ -50,7 +57,7 @@ again into the feature they made.
 [test: a url is a Jira issue or a Confluence page row : https://github.com/SpecDriven/specdriven-app/blob/main/tests/jiraWikiDialog.test.tsx#L147 ]
 [test: Add waits for an issue or page url on a site with a token, within the limits : https://github.com/SpecDriven/specdriven-app/blob/main/tests/jiraWikiDialog.test.tsx#L162 ]
 [test: refuses more than five of a kind, an unknown url, and a site without a token : https://github.com/SpecDriven/specdriven-app/blob/main/tests/jiraImport.test.ts#L171 ]
-[test: the sites an import can read from are the readers' : https://github.com/SpecDriven/specdriven-app/blob/main/tests/jiraImport.test.ts#L313 ]
+[test: the sites an import can read from are the readers' : https://github.com/SpecDriven/specdriven-app/blob/main/tests/jiraImport.test.ts#L351 ]
 [test: reads the issues and the page as markdown into one turn, and answers the proposal : https://github.com/SpecDriven/specdriven-app/blob/main/tests/jiraImport.test.ts#L197 ]
 
 ## S2: The agent that reads them @v1 [proposed]
@@ -110,7 +117,7 @@ again into the feature they made.
 [test: names are cleaned and repeats told apart; a body keeps nothing the parser would lift out : https://github.com/SpecDriven/specdriven-app/blob/main/tests/jiraWikiImportPlan.test.ts#L188 ]
 [test: the title, each scenario kept or dropped with its body on show, and Create with the count : https://github.com/SpecDriven/specdriven-app/blob/main/tests/jiraWikiDialog.test.tsx#L233 ]
 [test: Create waits for a title and a kept scenario : https://github.com/SpecDriven/specdriven-app/blob/main/tests/jiraWikiDialog.test.tsx#L255 ]
-[test: writes the kept scenarios as proposed into the folder, naming the sources : https://github.com/SpecDriven/specdriven-app/blob/main/tests/jiraImport.test.ts#L429 ]
+[test: writes the kept scenarios as proposed into the folder, naming the sources : https://github.com/SpecDriven/specdriven-app/blob/main/tests/jiraImport.test.ts#L467 ]
 
 ## S4: More than fifteen is asked about before continuing @v1 [proposed]
 
@@ -137,20 +144,21 @@ again into the feature they made.
   the agent that could not, the file already there by its name — and
   nothing is written
 
-[test: what Jira or Confluence refuses says which url : https://github.com/SpecDriven/specdriven-app/blob/main/tests/jiraImport.test.ts#L276 ]
-[test: a text-only JSON answer parses too; a failed turn or an odd answer says who could not : https://github.com/SpecDriven/specdriven-app/blob/main/tests/jiraImport.test.ts#L258 ]
-[test: a feature already there is reported, not replaced; a title or scenarios are needed : https://github.com/SpecDriven/specdriven-app/blob/main/tests/jiraImport.test.ts#L439 ]
+[test: what Jira or Confluence refuses says which url : https://github.com/SpecDriven/specdriven-app/blob/main/tests/jiraImport.test.ts#L314 ]
+[test: a text-only JSON answer parses too; a failed turn or an odd answer says who could not : https://github.com/SpecDriven/specdriven-app/blob/main/tests/jiraImport.test.ts#L296 ]
+[test: a feature already there is reported, not replaced; a title or scenarios are needed : https://github.com/SpecDriven/specdriven-app/blob/main/tests/jiraImport.test.ts#L477 ]
 
 ## S6: Off in the demo and the hosted app @v1 [proposed]
 
 - Given: the demo, or the hosted app
 - When: the user opens a folder's ⋯ menu or Settings
-- Then: there is no "Import from Jira/Wiki here…" and no Jira section, and
+- Then: there is no "Import here…" and no Import specs section, and
   the server refuses the Jira and import routes — the demo has no token and
   no agent, the hosted app keeps no device secrets
 
-[test: the hosted app refuses the import altogether : https://github.com/SpecDriven/specdriven-app/blob/main/tests/jiraImport.test.ts#L453 ]
-[test: demo mode refuses the import : https://github.com/SpecDriven/specdriven-app/blob/main/tests/jiraImport.test.ts#L466 ]
+[test: the hosted app refuses the import altogether : https://github.com/SpecDriven/specdriven-app/blob/main/tests/jiraImport.test.ts#L491 ]
+[test: demo mode refuses the import : https://github.com/SpecDriven/specdriven-app/blob/main/tests/jiraImport.test.ts#L504 ]
+[test: none of it in the demo or the hosted app : https://github.com/SpecDriven/specdriven-app/blob/main/tests/importSpecsClient.test.tsx#L101 ]
 
 ## S7: The model the agent answers with @v1 [proposed]
 
@@ -171,20 +179,19 @@ again into the feature they made.
 
 [test: a Model field of the models the agent offers, its default chosen : https://github.com/SpecDriven/specdriven-app/blob/main/tests/jiraWikiDialog.test.tsx#L102 ]
 [test: a model name is a CLI's name for one; anything else is said : https://github.com/SpecDriven/specdriven-app/blob/main/tests/jiraWikiDialog.test.tsx#L133 ]
-[test: the model asked for reaches the agent; none leaves the agent's own; an odd name is refused : https://github.com/SpecDriven/specdriven-app/blob/main/tests/jiraImport.test.ts#L245 ]
-[test: a model asked for is the query's model : https://github.com/SpecDriven/plugins/blob/main/plugins/agent-claude/test/oneShot.test.ts#L60 ]
-[test: no model asked for and none in Settings leaves Claude Code's own default : https://github.com/SpecDriven/plugins/blob/main/plugins/agent-claude/test/oneShot.test.ts#L79 ]
-[test: no model asked for and none in Settings is the first the data repo lists for Claude : https://github.com/SpecDriven/plugins/blob/main/plugins/agent-claude/test/oneShot.test.ts#L85 ]
+[test: the model asked for reaches the agent; none leaves the agent's own; an odd name is refused : https://github.com/SpecDriven/specdriven-app/blob/main/tests/jiraImport.test.ts#L283 ]
+[test: a model asked for is the query's model : https://github.com/SpecDriven/plugins/blob/main/plugins/agent-claude/test/oneShot.test.ts#L64 ]
+[test: no model asked for and none in Settings leaves Claude Code's own default : https://github.com/SpecDriven/plugins/blob/main/plugins/agent-claude/test/oneShot.test.ts#L83 ]
+[test: no model asked for and none in Settings is the first the data repo lists for Claude : https://github.com/SpecDriven/plugins/blob/main/plugins/agent-claude/test/oneShot.test.ts#L89 ]
 [test: a model asked for goes to codex exec as -m; none asked for leaves Codex's own default : https://github.com/SpecDriven/plugins/blob/main/plugins/agent-codex/test/oneShot.test.ts#L144 ]
 
 ## S8: Jira and Confluence imports are on while their plugins are @v1 [proposed]
 
 - Given: the Jira plugin and the Confluence plugin under Settings → Plugins (jira-integration/jira-plugin.feature.md "Jira is on while the plugin is on", external-links/confluence-wiki.feature.md "Confluence is on while the plugin is on"), each off on a fresh device
 - When: the user turns one on or off
-- Then: the folder's ⋯ menu shows one import item only while a switch is on:
-  "Import from Jira/Wiki here…" with both, "Import from Jira here…" with
-  only Jira, "Import from Confluence here…" with only Confluence, and none
-  with neither
+- Then: the folder's ⋯ menu shows "Import here…" only while a switch is on,
+  and the palette "Import…" likewise; the dialog's heading says "Jira/Wiki"
+  with both, "Jira" with only Jira, "Confluence" with only Confluence
 - and the one-kind dialog takes only that kind's urls — a Jira-only import
   refuses a Confluence page url, and the other way round — and the propose
   and create routes refuse the kind whose switch is off, so a stale combined
@@ -192,15 +199,41 @@ again into the feature they made.
 - and the tokens a site already has are kept while its switch is off, ready
   for when it is turned back on
 
-[test: off by default, a fresh device refuses both sides : https://github.com/SpecDriven/specdriven-app/blob/main/tests/jiraImport.test.ts#L324 ]
-[test: a jira-only import rejects a Confluence url with 400 before any read : https://github.com/SpecDriven/specdriven-app/blob/main/tests/jiraImport.test.ts#L393 ]
-[test: a wiki-only import rejects a Jira url with 400 before any read : https://github.com/SpecDriven/specdriven-app/blob/main/tests/jiraImport.test.ts#L402 ]
-[test: a jira-only import proposes from Jira urls : https://github.com/SpecDriven/specdriven-app/blob/main/tests/jiraImport.test.ts#L411 ]
+[test: off by default, a fresh device refuses both sides : https://github.com/SpecDriven/specdriven-app/blob/main/tests/jiraImport.test.ts#L362 ]
+[test: a jira-only import rejects a Confluence url with 400 before any read : https://github.com/SpecDriven/specdriven-app/blob/main/tests/jiraImport.test.ts#L431 ]
+[test: a wiki-only import rejects a Jira url with 400 before any read : https://github.com/SpecDriven/specdriven-app/blob/main/tests/jiraImport.test.ts#L440 ]
+[test: a jira-only import proposes from Jira urls : https://github.com/SpecDriven/specdriven-app/blob/main/tests/jiraImport.test.ts#L449 ]
+[test: nothing is offered while no plugin reads a source and Aha! is off : https://github.com/SpecDriven/specdriven-app/blob/main/tests/importSpecsClient.test.tsx#L69 ]
+[test: a settings change is followed; Aha! switched on adds its item, the readers gone take Import away : https://github.com/SpecDriven/specdriven-app/blob/main/tests/importSpecsClient.test.tsx#L91 ]
+[test: the dialog's mode follows the kinds the plugins read : https://github.com/SpecDriven/specdriven-app/blob/main/tests/importSpecsClient.test.tsx#L132 ]
 [test: both on shows the combined heading, field and placeholder (the default) : https://github.com/SpecDriven/specdriven-app/blob/main/tests/jiraWikiDialog.test.tsx#L183 ]
 [test: Jira only shows the Jira heading and field, and a Confluence url is refused : https://github.com/SpecDriven/specdriven-app/blob/main/tests/jiraWikiDialog.test.tsx#L191 ]
 [test: Confluence only shows the Confluence heading and field, and a Jira url is refused : https://github.com/SpecDriven/specdriven-app/blob/main/tests/jiraWikiDialog.test.tsx#L207 ]
-[test: a start with Jira on from when it was built in installs it, mounts it and reads Jira for the import again : https://github.com/SpecDriven/specdriven-app/blob/main/tests/retiredAutoInstall.test.ts#L301 ]
-[test: Jira off refuses a Jira url and a combined set; Confluence still works : https://github.com/SpecDriven/specdriven-app/blob/main/tests/jiraImport.test.ts#L338 ]
-[test: Confluence off refuses a page url and a combined set; Jira still works : https://github.com/SpecDriven/specdriven-app/blob/main/tests/jiraImport.test.ts#L348 ]
-[test: create refuses the off side : https://github.com/SpecDriven/specdriven-app/blob/main/tests/jiraImport.test.ts#L358 ]
-[test: a start with Confluence on from when it was built in installs it, mounts it and reads wiki pages for the import again : https://github.com/SpecDriven/specdriven-app/blob/main/tests/retiredAutoInstall.test.ts#L320 ]
+[test: a start with Jira on from when it was built in installs it, mounts it and reads Jira for the import again : https://github.com/SpecDriven/specdriven-app/blob/main/tests/retiredAutoInstall.test.ts#L302 ]
+[test: Jira off refuses a Jira url and a combined set; Confluence still works : https://github.com/SpecDriven/specdriven-app/blob/main/tests/jiraImport.test.ts#L376 ]
+[test: Confluence off refuses a page url and a combined set; Jira still works : https://github.com/SpecDriven/specdriven-app/blob/main/tests/jiraImport.test.ts#L386 ]
+[test: create refuses the off side : https://github.com/SpecDriven/specdriven-app/blob/main/tests/jiraImport.test.ts#L396 ]
+[test: a start with Confluence on from when it was built in installs it, mounts it and reads wiki pages for the import again : https://github.com/SpecDriven/specdriven-app/blob/main/tests/retiredAutoInstall.test.ts#L321 ]
+
+## S9: The import is a plugin that switches itself on @v1 [proposed]
+
+- Given: the Import specs plugin, built into the app
+- When: a data folder opens — a new one, or one whose plugin list was made
+  before the plugin existed
+- Then: the plugin is switched on in that folder, once, and the folder
+  remembers it was
+- and switched off under Settings → Plugins it stays off in that folder,
+  after a restart too
+- and while it is off there is no "Import here…" or "Import from Aha!
+  here…" in the folder's ⋯ menu, no "Import…" or "Import from Aha!…" in the
+  palette, no Settings → Import specs, and the server answers none of the
+  import's routes
+- and the palette's import commands are offered only while the Specs tab is
+  on, which shows the dialogs
+
+[test: switched off, none of its routes is there : https://github.com/SpecDriven/specdriven-app/blob/main/tests/jiraImport.test.ts#L527 ]
+[test: a folder whose list is from before the plugin gets it on, and a later switch-off holds : https://github.com/SpecDriven/specdriven-app/blob/main/tests/jiraImport.test.ts#L534 ]
+[test: Import here… is offered while a plugin reads Jira issues or Confluence pages, and opens on the folder : https://github.com/SpecDriven/specdriven-app/blob/main/tests/importSpecsClient.test.tsx#L75 ]
+[test: unmounted, its items, commands and section go, and what it knew is forgotten : https://github.com/SpecDriven/specdriven-app/blob/main/tests/importSpecsClient.test.tsx#L112 ]
+[test: the palette offers them only while the Specs tab, which draws the dialogs, is on : https://github.com/SpecDriven/specdriven-app/blob/main/tests/importSpecsClient.test.tsx#L124 ]
+[test: each data folder keeps its own plugins, and a new one shows Specs alone : https://github.com/SpecDriven/specdriven-app/blob/main/tests/pluginProfile.test.ts#L118 ]

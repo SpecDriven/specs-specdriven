@@ -32,7 +32,7 @@ The coding agent pane drives whatever coding agent a plugin supplies. The core d
 [test: a provider that fails before start() returns has its session closed : https://github.com/SpecDriven/specdriven-app/blob/main/tests/agentEngine.test.ts#L394 ]
 [test: the provider's facts reach the pane through ready and update, and quiet keeps them off the log : https://github.com/SpecDriven/specdriven-app/blob/main/tests/agentEngine.test.ts#L443 ]
 [test: switching a plugin off ends the sessions its provider was driving : https://github.com/SpecDriven/specdriven-app/blob/main/tests/agentEngine.test.ts#L832 ]
-[test: a Claude plugin switched off takes its routes and its provider away : https://github.com/SpecDriven/plugins/blob/main/plugins/agent-claude/test/auth.test.ts#L868 ]
+[test: a Claude plugin switched off takes its routes, its provider and its use away : https://github.com/SpecDriven/plugins/blob/main/plugins/agent-claude/test/auth.test.ts#L620 ]
 [test: an installed plugin whose manifest says autoEnable switches itself on in the open folder : https://github.com/SpecDriven/specdriven-app/blob/main/tests/pluginSources.test.ts#L238 ]
 [test: an agent plugin that arrives while the window is open offers the pane : https://github.com/SpecDriven/specdriven-app/blob/main/tests/agentDescriptors.test.tsx#L60 ]
 [test: an agent that comes or goes has every open page re-read the agents, once per change : https://github.com/SpecDriven/specdriven-app/blob/main/tests/agentRegistry.test.ts#L120 ]
@@ -116,7 +116,7 @@ The coding agent pane drives whatever coding agent a plugin supplies. The core d
 [test: the shape is checked, never the keys : https://github.com/SpecDriven/specdriven-app/blob/main/tests/pluginSettings.test.ts#L74 ]
 [test: the service a host half gets reads, writes and adopts its section of the settings file : https://github.com/SpecDriven/specdriven-app/blob/main/tests/pluginSettings.test.ts#L85 ]
 [test: PUT /api/state takes a patch per plugin id, GET reports the sections, and the hosted app refuses : https://github.com/SpecDriven/specdriven-app/blob/main/tests/pluginSettings.test.ts#L115 ]
-[test: the plugin adopts the old top-level keys once, and PUT /api/claude/settings changes its own section : https://github.com/SpecDriven/plugins/blob/main/plugins/agent-claude/test/auth.test.ts#L811 ]
+[test: the plugin adopts the old top-level keys once, and PUT /api/claude/settings changes only the model and effort : https://github.com/SpecDriven/plugins/blob/main/plugins/agent-claude/test/auth.test.ts#L580 ]
 [test: a store round-trips through an owner-only file under the app's home, and is cached : https://github.com/SpecDriven/specdriven-app/blob/main/tests/secrets.test.ts#L39 ]
 [test: a corrupt or empty file reads as no secret : https://github.com/SpecDriven/specdriven-app/blob/main/tests/secrets.test.ts#L58 ]
 [test: the Claude token keeps its old file, through the store the Claude plugin owns : https://github.com/SpecDriven/specdriven-app/blob/main/tests/secrets.test.ts#L70 ]
@@ -178,8 +178,8 @@ The coding agent pane drives whatever coding agent a plugin supplies. The core d
 [test: an agent whose plugin adds no Settings section gets one of its own for its list : https://github.com/SpecDriven/specdriven-app/blob/main/tests/agentModelsSettings.test.tsx#L158 ]
 [test: the lists come from the state payload; anything else is none : https://github.com/SpecDriven/specdriven-app/blob/main/tests/agentModelsSettings.test.tsx#L174 ]
 [test: a Model field of the models the agent offers, its default chosen : https://github.com/SpecDriven/specdriven-app/blob/main/tests/jiraWikiDialog.test.tsx#L102 ]
-[test: the names Settings → Claude lists narrow the offered models, in the list's order, the first chosen until another is : https://github.com/SpecDriven/plugins/blob/main/plugins/agent-claude/test/defaultModel.test.tsx#L111 ]
-[test: the pane's choices are the models the sign-in offers, else Claude Code's aliases, narrowed to the data repo's list : https://github.com/SpecDriven/plugins/blob/main/plugins/agent-claude/test/pane.test.ts#L1525 ]
+[test: the names Settings → Claude lists narrow the offered models, in the list's order, the first chosen until another is : https://github.com/SpecDriven/plugins/blob/main/plugins/agent-claude/test/defaultModel.test.tsx#L116 ]
+[test: the pane's choices are the models the sign-in offers, else Claude Code's aliases, narrowed to the data repo's list : https://github.com/SpecDriven/plugins/blob/main/plugins/agent-claude/test/pane.test.ts#L1517 ]
 [test: the default model is a dropdown of only the models the app lists for Claude, the first until another is chosen : https://github.com/SpecDriven/plugins/blob/main/plugins/agent-claude/test/defaultModel.test.tsx#L44 ]
 [test: an app that keeps no model lists leaves the default model a free field : https://github.com/SpecDriven/plugins/blob/main/plugins/agent-claude/test/defaultModel.test.tsx#L61 ]
 [test: Claude's list comes from the app's state payload, keyed by agent : https://github.com/SpecDriven/plugins/blob/main/plugins/agent-claude/test/defaultModel.test.tsx#L67 ]
@@ -201,7 +201,7 @@ The coding agent pane drives whatever coding agent a plugin supplies. The core d
   agent takes none ignores the field
 
 [test: a session started in a spec folder is handed the specs MCP server over that folder : https://github.com/SpecDriven/specdriven-app/blob/main/tests/agentEngine.test.ts#L1112 ]
-[test: mcpServerConfigs keys the SDK's stdio configs by server name : https://github.com/SpecDriven/plugins/blob/main/plugins/agent-claude/test/pane.test.ts#L1647 ]
+[test: mcpServerConfigs keys the SDK's stdio configs by server name : https://github.com/SpecDriven/plugins/blob/main/plugins/agent-claude/test/pane.test.ts#L1651 ]
 [test: strings are quoted with their quotes, backslashes and control characters escaped : https://github.com/SpecDriven/plugins/blob/main/plugins/agent-codex/test/codexChat.test.ts#L981 ]
 [test: a server is one inline table under its name, and an odd name is made a bare key : https://github.com/SpecDriven/plugins/blob/main/plugins/agent-codex/test/codexChat.test.ts#L987 ]
 

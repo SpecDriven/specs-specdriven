@@ -58,7 +58,7 @@ Integrate with Google Calendar
 [test: the estimate route is 503 without an agent's CLI, 404 for a task that is not there, and 502 when the agent fails : https://github.com/SpecDriven/specdriven-app/blob/main/tests/estimate.test.ts#L123 ]
 [test: a turn the API refused carries its own words : https://github.com/SpecDriven/specdriven-app/blob/main/tests/estimate.test.ts#L143 ]
 [test: a proposal that is not a number is refused : https://github.com/SpecDriven/specdriven-app/blob/main/tests/estimate.test.ts#L150 ]
-[test: an agent exiting without an answer is 502, and the prompt asks for minutes only : https://github.com/SpecDriven/specdriven-app/blob/main/tests/estimate.test.ts#L165 ]
+[test: an agent exiting without an answer is 502, and the prompt asks for minutes only : https://github.com/SpecDriven/specdriven-app/blob/main/tests/estimate.test.ts#L208 ]
 [test: falls back to the presets when no proposal comes : https://github.com/SpecDriven/specdriven-app/blob/main/tests/addToCalendarForm.test.tsx#L47 ]
 [test: says when Claude proposed the estimate, and asks while it thinks : https://github.com/SpecDriven/specdriven-app/blob/main/tests/addToCalendarForm.test.tsx#L39 ]
 [test: offers the stored estimate, a start time, and the Google Calendar link : https://github.com/SpecDriven/specdriven-app/blob/main/tests/addToCalendarForm.test.tsx#L27 ]

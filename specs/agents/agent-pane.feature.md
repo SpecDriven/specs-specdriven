@@ -10,10 +10,12 @@
 
 **Updated by:** vydra
 
-- Given: a Claude session whose API goes through a proxy (ANTHROPIC_BASE_URL,
-  from the environment or Claude Code's settings files) that does not answer
+- Given: a Claude session whose API goes through a proxy — the server
+  picked for Claude Code in Settings → AI, else ANTHROPIC_BASE_URL from the
+  environment or Claude Code's settings files — that does not answer
 - When: the user sends a message and nothing comes back from the API within
-  the wait — 15 seconds unless Settings → Claude says otherwise
+  the wait — 15 seconds, or the wait Settings → Claude kept before
+  agent-claude 2.0.0
 - Then: the pane stops that try, says it is trying again, and sends the same
   message again after a pause — 2 seconds, then 4 — until the API has been
   asked three times; a request Claude Code retried on its own counts as a try
@@ -31,15 +33,15 @@
 - and a wait of 0 turns the limit off; a session that talks to the API
   directly is never held to it
 
-[test: a Claude turn behind a proxy that does not answer is stopped after the wait : https://github.com/SpecDriven/plugins/blob/main/plugins/agent-claude/test/pane.test.ts#L1244 ]
-[test: a Claude turn whose request the proxy leaves unanswered is sent again, three tries in all : https://github.com/SpecDriven/plugins/blob/main/plugins/agent-claude/test/pane.test.ts#L1276 ]
-[test: a Claude turn whose second try gets an answer runs on : https://github.com/SpecDriven/plugins/blob/main/plugins/agent-claude/test/pane.test.ts#L1315 ]
-[test: Claude Code's own retries count toward the three tries : https://github.com/SpecDriven/plugins/blob/main/plugins/agent-claude/test/pane.test.ts#L1338 ]
-[test: Stop while the pane waits to try again ends the turn, with nothing sent again : https://github.com/SpecDriven/plugins/blob/main/plugins/agent-claude/test/pane.test.ts#L1358 ]
-[test: a prompt a session starts with is tried again the same way : https://github.com/SpecDriven/plugins/blob/main/plugins/agent-claude/test/pane.test.ts#L1388 ]
-[test: a Claude turn whose API answers in time is left to run : https://github.com/SpecDriven/plugins/blob/main/plugins/agent-claude/test/pane.test.ts#L1406 ]
-[test: a Claude turn without a proxy, or with no limit set, has no wait : https://github.com/SpecDriven/plugins/blob/main/plugins/agent-claude/test/pane.test.ts#L1419 ]
-[test: the first-response wait is a setting, 15 seconds unless changed : https://github.com/SpecDriven/plugins/blob/main/plugins/agent-claude/test/pane.test.ts#L1430 ]
+[test: a Claude turn behind a proxy that does not answer is stopped after the wait : https://github.com/SpecDriven/plugins/blob/main/plugins/agent-claude/test/pane.test.ts#L1243 ]
+[test: a Claude turn whose request the proxy leaves unanswered is sent again, three tries in all : https://github.com/SpecDriven/plugins/blob/main/plugins/agent-claude/test/pane.test.ts#L1275 ]
+[test: a Claude turn whose second try gets an answer runs on : https://github.com/SpecDriven/plugins/blob/main/plugins/agent-claude/test/pane.test.ts#L1314 ]
+[test: Claude Code's own retries count toward the three tries : https://github.com/SpecDriven/plugins/blob/main/plugins/agent-claude/test/pane.test.ts#L1337 ]
+[test: Stop while the pane waits to try again ends the turn, with nothing sent again : https://github.com/SpecDriven/plugins/blob/main/plugins/agent-claude/test/pane.test.ts#L1357 ]
+[test: a prompt a session starts with is tried again the same way : https://github.com/SpecDriven/plugins/blob/main/plugins/agent-claude/test/pane.test.ts#L1387 ]
+[test: a Claude turn whose API answers in time is left to run : https://github.com/SpecDriven/plugins/blob/main/plugins/agent-claude/test/pane.test.ts#L1405 ]
+[test: a Claude turn without a proxy, or with no limit set, has no wait : https://github.com/SpecDriven/plugins/blob/main/plugins/agent-claude/test/pane.test.ts#L1418 ]
+[test: the first-response wait is 15 seconds, or what was kept before 2.0.0; nothing sets it now : https://github.com/SpecDriven/plugins/blob/main/plugins/agent-claude/test/pane.test.ts#L1429 ]
 
 ## S2: The agent pane starts Claude in Auto mode @v1 [published]
 
@@ -107,7 +109,7 @@
 - and a `cwd` that is not absolute, or names a folder that does not exist, is
   refused with an error
 
-[test: a folder the pane picks is where the chat works, over the code repo : https://github.com/SpecDriven/plugins/blob/main/plugins/agent-claude/test/pane.test.ts#L876 ]
+[test: a folder the pane picks is where the chat works, over the code repo : https://github.com/SpecDriven/plugins/blob/main/plugins/agent-claude/test/pane.test.ts#L875 ]
 
 ## S6: The composer bar picks the folder, model, effort and mode @v1 [proposed]
 
@@ -238,7 +240,7 @@
 [test: a session started with pasted images hands them to the provider with its first turn : https://github.com/SpecDriven/specdriven-app/blob/main/tests/agentEngine.test.ts#L890 ]
 [test: pasted images are refused for an agent that reads none, and when they are not images, too many or too big : https://github.com/SpecDriven/specdriven-app/blob/main/tests/agentEngine.test.ts#L906 ]
 [test: a pasted image gets a reply that says the simulation cannot look at it : https://github.com/SpecDriven/specdriven-app/blob/main/tests/demoAgent.test.ts#L399 ]
-[test: pasted images go to Claude as image blocks before the text, and images alone carry no text block : https://github.com/SpecDriven/plugins/blob/main/plugins/agent-claude/test/pane.test.ts#L645 ]
+[test: pasted images go to Claude as image blocks before the text, and images alone carry no text block : https://github.com/SpecDriven/plugins/blob/main/plugins/agent-claude/test/pane.test.ts#L644 ]
 [test: pasted images go to Codex as localImage items, read from the copies the app keeps : https://github.com/SpecDriven/plugins/blob/main/plugins/agent-codex/test/codexChat.test.ts#L682 ]
 [test: pasted images go to pi with its prompt command, as its image items : https://github.com/SpecDriven/plugins/blob/main/plugins/agent-pi/test/piChat.test.ts#L476 ]
 
@@ -485,7 +487,8 @@
   token, an API proxy or a cloud provider such as Bedrock — or a person
   while it spends a Claude account's plan
 - and with no session open the chip speaks for the agent a new session
-  would start on, from the sign-in Settings → Claude has chosen; once a
+  would start on, from the server Settings → AI picks for Claude Code or
+  Claude Code's own sign-in; once a
   session reports its own sign-in, the chip shows that
 - and an account that is not signed in yet still shows the person, in red
 - and a sign-in changed in Settings shows in the chip without a reload
@@ -494,17 +497,15 @@
   proxy's address, who is signed in and where the credential came from
 - and a screen reader hears the same word, API or Account, with the
   sign-in's name, the icon itself being silent
-- and Settings → Claude names the second way to sign in "API", next to
-  "Claude account (email login)"
 
 [test: the account chip shows the plug for a key, a token, a proxy or a provider, the person for an account : https://github.com/SpecDriven/specdriven-app/blob/main/tests/agentAccount.test.ts#L9 ]
 [test: the account chip's tooltip says API or Account, then the sign-in, who and where from, once : https://github.com/SpecDriven/specdriven-app/blob/main/tests/agentAccount.test.ts#L20 ]
 [test: with no session open, the header shows the plug or the person for the agent a new session starts on : https://github.com/SpecDriven/specdriven-app/blob/main/tests/agentAccount.test.ts#L57 ]
 [test: the header's agent with no session is the one picked, while usable, else the first usable : https://github.com/SpecDriven/specdriven-app/blob/main/tests/agentAccount.test.ts#L83 ]
 [test: a sign-in change asks again for every list already loaded, so the chip follows it : https://github.com/SpecDriven/specdriven-app/blob/main/tests/agentAccount.test.ts#L91 ]
-[test: describeSignIn says API through the proxy, or the Claude account and whether it is signed in : https://github.com/SpecDriven/plugins/blob/main/plugins/agent-claude/test/pane.test.ts#L1825 ]
-[test: the pane's choices carry the sign-in a new session would start under, when the host says : https://github.com/SpecDriven/plugins/blob/main/plugins/agent-claude/test/pane.test.ts#L1844 ]
-[test: the app's choices route carries the sign-in, Not logged in with no one signed in : https://github.com/SpecDriven/plugins/blob/main/plugins/agent-claude/test/pane.test.ts#L1853 ]
+[test: describeSignIn says API through the server Settings → AI picked or Claude Code's settings name, or the Claude account and whether it is signed in : https://github.com/SpecDriven/plugins/blob/main/plugins/agent-claude/test/pane.test.ts#L1829 ]
+[test: the pane's choices carry the sign-in a new session would start under, when the host says : https://github.com/SpecDriven/plugins/blob/main/plugins/agent-claude/test/pane.test.ts#L1852 ]
+[test: the app's choices route carries the sign-in, Not logged in with no one signed in : https://github.com/SpecDriven/plugins/blob/main/plugins/agent-claude/test/pane.test.ts#L1861 ]
 
 ## S14: Switching folders tries the agent's API again @v1 [proposed]
 
@@ -516,7 +517,8 @@
   proxy that went quiet while the user was elsewhere is woken before the
   first turn waits on it; the switch itself does not wait
 - and Claude checks the proxy a session in that folder would use — the one
-  Settings → Claude names, else the folder's own Claude Code settings — up
+  Settings → AI picks for Claude Code, else the folder's own Claude Code
+  settings — up
   to three times, a second apart, and a proxy that refuses the token is an
   answer, not tried again
 - and when the API does not answer, the pane says so under its header, with
@@ -524,7 +526,7 @@
   that tries again from the open folder; once it answers the line goes
 - and an agent signed in to an account has nothing to try and shows nothing
 
-[test: a proxy that refuses the token is an answer: not tried again, and reported as not ready : https://github.com/SpecDriven/plugins/blob/main/plugins/agent-claude/test/reconnect.test.ts#L84 ]
+[test: a proxy that refuses the token is an answer: not tried again, and reported as not ready : https://github.com/SpecDriven/plugins/blob/main/plugins/agent-claude/test/reconnect.test.ts#L87 ]
 
 [test: opening a code repository tries the agent's API from it, and the choices carry the answer : https://github.com/SpecDriven/specdriven-app/blob/main/tests/agentReconnect.test.ts#L118 ]
 [test: picking another specifications folder tries the API again from that folder : https://github.com/SpecDriven/specdriven-app/blob/main/tests/agentReconnect.test.ts#L128 ]
@@ -533,13 +535,13 @@
 [test: an agent with nothing to try has no answer, and a try that throws is a failed one : https://github.com/SpecDriven/specdriven-app/blob/main/tests/agentReconnect.test.ts#L155 ]
 [test: tries that overlap share one call to the agent : https://github.com/SpecDriven/specdriven-app/blob/main/tests/agentReconnect.test.ts#L169 ]
 [test: the pane warns of an API that did not answer, with Retry, and says nothing once it does : https://github.com/SpecDriven/specdriven-app/blob/main/tests/agentReconnect.test.ts#L180 ]
-[test: a proxy that answers is reported as answering, after one check with the stored token : https://github.com/SpecDriven/plugins/blob/main/plugins/agent-claude/test/reconnect.test.ts#L59 ]
-[test: an unreachable proxy is tried again a moment later, and answers the second time : https://github.com/SpecDriven/plugins/blob/main/plugins/agent-claude/test/reconnect.test.ts#L67 ]
-[test: a proxy that never answers is reported down after every try, naming its address : https://github.com/SpecDriven/plugins/blob/main/plugins/agent-claude/test/reconnect.test.ts#L74 ]
-[test: a proxy that answers something other than the model list still answers : https://github.com/SpecDriven/plugins/blob/main/plugins/agent-claude/test/reconnect.test.ts#L91 ]
-[test: an account sign-in has nothing to try : https://github.com/SpecDriven/plugins/blob/main/plugins/agent-claude/test/reconnect.test.ts#L95 ]
-[test: the proxy is the one the folder's own Claude Code settings name, when Settings names none : https://github.com/SpecDriven/plugins/blob/main/plugins/agent-claude/test/reconnect.test.ts#L102 ]
-[test: withReconnect gives the provider the app's reconnect hook : https://github.com/SpecDriven/plugins/blob/main/plugins/agent-claude/test/reconnect.test.ts#L113 ]
+[test: a proxy that answers is reported as answering, after one check with the server's key : https://github.com/SpecDriven/plugins/blob/main/plugins/agent-claude/test/reconnect.test.ts#L62 ]
+[test: an unreachable proxy is tried again a moment later, and answers the second time : https://github.com/SpecDriven/plugins/blob/main/plugins/agent-claude/test/reconnect.test.ts#L70 ]
+[test: a proxy that never answers is reported down after every try, naming its address : https://github.com/SpecDriven/plugins/blob/main/plugins/agent-claude/test/reconnect.test.ts#L77 ]
+[test: a proxy that answers something other than the model list still answers : https://github.com/SpecDriven/plugins/blob/main/plugins/agent-claude/test/reconnect.test.ts#L95 ]
+[test: an account sign-in has nothing to try, and a pick Settings → AI cannot use is said : https://github.com/SpecDriven/plugins/blob/main/plugins/agent-claude/test/reconnect.test.ts#L99 ]
+[test: the proxy is the one the folder's own Claude Code settings name, when Settings → AI picks none : https://github.com/SpecDriven/plugins/blob/main/plugins/agent-claude/test/reconnect.test.ts#L107 ]
+[test: withReconnect gives the provider the app's reconnect hook : https://github.com/SpecDriven/plugins/blob/main/plugins/agent-claude/test/reconnect.test.ts#L118 ]
 
 ## S15: Up and Down recall sent messages @v1 [proposed]
 

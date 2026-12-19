@@ -17,10 +17,10 @@ logs and the coding agents.
   it and shows it, and an open page re-reads on the same cadence
 - and a fetch that fails leaves the site showing what it had
 
-[test: a change pushed to the repo shows up after the next refresh : https://github.com/SpecDriven/specdriven-app/blob/main/tests/readOnly.test.ts#L352 ]
+[test: a change pushed to the repo shows up after the next refresh : https://github.com/SpecDriven/specdriven-app/blob/main/tests/readOnly.test.ts#L357 ]
 [test: shows a pushed change to its scenario after the next refresh : https://github.com/SpecDriven/specdriven-app/blob/main/tests/readOnlyOpenPage.test.tsx#L163 ]
 [test: is left as it is while nothing changed : https://github.com/SpecDriven/specdriven-app/blob/main/tests/readOnlyOpenPage.test.tsx#L178 ]
-[test: each project is refreshed on its own, a push to the second shows in it alone : https://github.com/SpecDriven/specdriven-app/blob/main/tests/readOnly.test.ts#L362 ]
+[test: each project is refreshed on its own, a push to the second shows in it alone : https://github.com/SpecDriven/specdriven-app/blob/main/tests/readOnly.test.ts#L367 ]
 
 ## S2: A visitor browses the specs and the roadmap without signing in @v1 [proposed]
 
@@ -33,7 +33,7 @@ logs and the coding agents.
   plugin is the Roadmap
 
 [test: the state says read-only, names the repo and no one signed in : https://github.com/SpecDriven/specdriven-app/blob/main/tests/readOnly.test.ts#L239 ]
-[test: features and the roadmap are served : https://github.com/SpecDriven/specdriven-app/blob/main/tests/readOnly.test.ts#L287 ]
+[test: features and the roadmap are served : https://github.com/SpecDriven/specdriven-app/blob/main/tests/readOnly.test.ts#L292 ]
 [test: on the hosted image the site listens publicly, keeps HOME off /root and fetches no plugins : https://github.com/SpecDriven/specdriven-app/blob/main/tests/readOnly.test.ts#L105 ]
 
 ## S3: Nothing a visitor does changes the spec repo @v1 [proposed]
@@ -46,8 +46,8 @@ logs and the coding agents.
   can commit or push
 
 [test: only the reads the site shows are allowed : https://github.com/SpecDriven/specdriven-app/blob/main/tests/readOnly.test.ts#L82 ]
-[test: every write and every other read is refused before it runs : https://github.com/SpecDriven/specdriven-app/blob/main/tests/readOnly.test.ts#L323 ]
-[test: the app serves a copy with no .git, so nothing it does can commit or push : https://github.com/SpecDriven/specdriven-app/blob/main/tests/readOnly.test.ts#L344 ]
+[test: every write and every other read is refused before it runs : https://github.com/SpecDriven/specdriven-app/blob/main/tests/readOnly.test.ts#L328 ]
+[test: the app serves a copy with no .git, so nothing it does can commit or push : https://github.com/SpecDriven/specdriven-app/blob/main/tests/readOnly.test.ts#L349 ]
 
 ## S4: The site shows SpecDriven's own spec repo @v1 [proposed]
 
@@ -105,7 +105,7 @@ logs and the coding agents.
 
 [test: lists them under the folder name's ▾, the visitor's ticked, and links name the project : https://github.com/SpecDriven/specdriven-app/blob/main/tests/readOnlyOpenPage.test.tsx#L195 ]
 [test: with one project there is no ▾ and links name none : https://github.com/SpecDriven/specdriven-app/blob/main/tests/readOnlyOpenPage.test.tsx#L236 ]
-[test: a visitor's cookie picks the project every request is answered for; any other cookie, the first : https://github.com/SpecDriven/specdriven-app/blob/main/tests/readOnly.test.ts#L302 ]
+[test: a visitor's cookie picks the project every request is answered for; any other cookie, the first : https://github.com/SpecDriven/specdriven-app/blob/main/tests/readOnly.test.ts#L307 ]
 [test: a visitor's project is read from their cookie, and only a well-formed id counts : https://github.com/SpecDriven/specdriven-app/blob/main/tests/readOnly.test.ts#L75 ]
 [test: a tab coming back to the front puts its own project back in the cookie : https://github.com/SpecDriven/specdriven-app/blob/main/tests/readOnlyProject.test.ts#L100 ]
 [test: only well-formed project rows are read from the state : https://github.com/SpecDriven/specdriven-app/blob/main/tests/readOnlyProject.test.ts#L109 ]
@@ -139,4 +139,4 @@ logs and the coding agents.
 - and the site reads no other plugin folder, so a plugin in the shown repo
   runs no code
 
-[test: the Event Models are installed from the marketplace at start and mounted; a write to a model is still refused : https://github.com/SpecDriven/specdriven-app/blob/main/tests/readOnly.test.ts#L266 ]
+[test: the Event Models are installed from the marketplace at start and mounted; a write to a model is still refused : https://github.com/SpecDriven/specdriven-app/blob/main/tests/readOnly.test.ts#L271 ]

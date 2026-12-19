@@ -93,3 +93,22 @@ Save burns the markup into a PNG of the original's own pixel size — a shape ru
 [test: carries none on a published (read-only) body : https://github.com/SpecDriven/specdriven-app/blob/main/tests/excalidrawPref.test.tsx#L149 ]
 [test: is never a diagram, nor an image from elsewhere : https://github.com/SpecDriven/specdriven-app/blob/main/tests/excalidrawPref.test.tsx#L156 ]
 [test: is not offered by the toolbar while the switch is off : https://github.com/SpecDriven/specdriven-app/blob/main/tests/excalidrawPref.test.tsx#L170 ]
+
+## S7: The tools never cover the image @v1 [proposed]
+
+- **Given** an image open in the markup pane
+- **When** the pane opens, or the user pans or zooms the canvas, or picks a tool with a taller properties panel
+- **Then** as the pane opens the whole image is in view, centred, as large as the canvas allows but never larger than its own pixels
+- **And** the properties panel, the menu button, and zoom and undo stand in a column to the left of the canvas, the toolbar and its hint in a strip above it — none of them over the canvas
+- **And** an image panned or zoomed past the canvas's edge is cut off there, not shown under a tool
+- **But** a pane too small for the column uses Excalidraw's compact layout: the toolbar in a strip above the canvas, its bar in a strip below, and the properties over the canvas only while the user holds them open
+
+[test: is whole and centred, a wide one reaching the margin at its sides : https://github.com/SpecDriven/specdriven-app/blob/main/tests/imageMarkupFrame.test.ts#L75 ]
+[test: is whole and centred, a tall one reaching the margin above and below : https://github.com/SpecDriven/specdriven-app/blob/main/tests/imageMarkupFrame.test.ts#L84 ]
+[test: is never shown larger than its own pixels : https://github.com/SpecDriven/specdriven-app/blob/main/tests/imageMarkupFrame.test.ts#L92 ]
+[test: stops at Excalidraw's smallest zoom in a canvas with no room for it : https://github.com/SpecDriven/specdriven-app/blob/main/tests/imageMarkupFrame.test.ts#L99 ]
+[test: is what the pane puts its canvas in : https://github.com/SpecDriven/specdriven-app/blob/main/tests/imageMarkupFrame.test.ts#L106 ]
+[test: has a column that holds Excalidraw's properties panel and its margins : https://github.com/SpecDriven/specdriven-app/blob/main/tests/imageMarkupFrame.test.ts#L112 ]
+[test: is used only where the canvas inside it keeps Excalidraw's desktop layout : https://github.com/SpecDriven/specdriven-app/blob/main/tests/imageMarkupFrame.test.ts#L119 ]
+[test: holds the canvas to the phone layout's width in a pane too small for the column : https://github.com/SpecDriven/specdriven-app/blob/main/tests/imageMarkupFrame.test.ts#L132 ]
+[test: moves only tools Excalidraw still has : https://github.com/SpecDriven/specdriven-app/blob/main/tests/imageMarkupFrame.test.ts#L141 ]

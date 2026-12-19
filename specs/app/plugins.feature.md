@@ -66,7 +66,7 @@ its folder is.
   where they were loaded from
 - and a built-in plugin can be switched off but never uninstalled
 
-[test: the browser loader registers the tab while the server says it is on : https://github.com/SpecDriven/specdriven-app/blob/main/tests/plugins.test.ts#L226 ]
+[test: the browser loader registers the tab while the server says it is on : https://github.com/SpecDriven/specdriven-app/blob/main/tests/plugins.test.ts#L229 ]
 [test: the Tests switch mounts the plugin's routes and unmounts them again : https://github.com/SpecDriven/specdriven-app/blob/main/tests/plugins.test.ts#L34 ]
 
 ## S2: A plugin from the marketplace is installed with consent @v1 [proposed]
@@ -159,12 +159,12 @@ its folder is.
 
 [test: a plugin folder under ~/.specdriven/plugins is found, built, mounted and served : https://github.com/SpecDriven/specdriven-app/blob/main/tests/pluginSources.test.ts#L114 ]
 [test: an edit rebuilds the plugin under a new revision and remounts it : https://github.com/SpecDriven/specdriven-app/blob/main/tests/pluginSources.test.ts#L176 ]
-[test: a plugin whose folder goes away is unwound and reported : https://github.com/SpecDriven/specdriven-app/blob/main/tests/pluginSources.test.ts#L266 ]
-[test: a manifest the app cannot accept is refused with the reason, and loads nothing : https://github.com/SpecDriven/specdriven-app/blob/main/tests/pluginSources.test.ts#L281 ]
-[test: a plugin under the data repo asks for trust before its first load : https://github.com/SpecDriven/specdriven-app/blob/main/tests/pluginSources.test.ts#L324 ]
-[test: a plugin that fails to load fails alone : https://github.com/SpecDriven/specdriven-app/blob/main/tests/pluginSources.test.ts#L354 ]
-[test: a runtime that cannot build loads dist/ only, and refuses a bundle with its own React : https://github.com/SpecDriven/specdriven-app/blob/main/tests/pluginSources.test.ts#L367 ]
-[test: the browser loader imports a served bundle and remounts it at a new revision : https://github.com/SpecDriven/specdriven-app/blob/main/tests/pluginSources.test.ts#L405 ]
+[test: a plugin whose folder goes away is unwound and reported : https://github.com/SpecDriven/specdriven-app/blob/main/tests/pluginSources.test.ts#L267 ]
+[test: a manifest the app cannot accept is refused with the reason, and loads nothing : https://github.com/SpecDriven/specdriven-app/blob/main/tests/pluginSources.test.ts#L282 ]
+[test: a plugin under the data repo asks for trust before its first load : https://github.com/SpecDriven/specdriven-app/blob/main/tests/pluginSources.test.ts#L325 ]
+[test: a plugin that fails to load fails alone : https://github.com/SpecDriven/specdriven-app/blob/main/tests/pluginSources.test.ts#L355 ]
+[test: a runtime that cannot build loads dist/ only, and refuses a bundle with its own React : https://github.com/SpecDriven/specdriven-app/blob/main/tests/pluginSources.test.ts#L368 ]
+[test: the browser loader imports a served bundle and remounts it at a new revision : https://github.com/SpecDriven/specdriven-app/blob/main/tests/pluginSources.test.ts#L406 ]
 
 ## S5: Each data folder keeps its own plugins @v1 [proposed]
 
@@ -190,16 +190,20 @@ its folder is.
   this app has recorded a folder in is never taken for such an older one
 - and a plugin found for the first time goes on in the open folder only;
   the other folders list it, switched off
+- and a built-in plugin with no tab that switches itself on — Import specs
+  (jira-wiki-import.feature.md "The import is a plugin that switches itself
+  on") — is on beside "Specs alone" in every folder, a new one included,
+  until it is switched off in that folder
 - and uninstalling a plugin takes it off every folder's list
 
-[test: each data folder keeps its own plugins, and a new one shows Specs alone : https://github.com/SpecDriven/specdriven-app/blob/main/tests/pluginProfile.test.ts#L116 ]
-[test: a fresh install shows Specs alone without a settings write : https://github.com/SpecDriven/specdriven-app/blob/main/tests/pluginProfile.test.ts#L98 ]
-[test: an older device-wide list carries over to the folder that is open : https://github.com/SpecDriven/specdriven-app/blob/main/tests/pluginProfile.test.ts#L163 ]
-[test: each data folder keeps its own profile; a new one shows Specs alone : https://github.com/SpecDriven/specdriven-app/blob/main/tests/plugins.test.ts#L289 ]
-[test: an older device-wide list is copied to the folders the file knows : https://github.com/SpecDriven/specdriven-app/blob/main/tests/plugins.test.ts#L315 ]
-[test: an older file with a folder but no plugin list keeps the Notebook on in that folder : https://github.com/SpecDriven/specdriven-app/blob/main/tests/pluginProfile.test.ts#L184 ]
-[test: a folder picked in this app still shows Specs alone after a restart : https://github.com/SpecDriven/specdriven-app/blob/main/tests/pluginProfile.test.ts#L200 ]
-[test: an older file with folders but no list gives them the defaults; one with repos does not : https://github.com/SpecDriven/specdriven-app/blob/main/tests/plugins.test.ts#L360 ]
+[test: each data folder keeps its own plugins, and a new one shows Specs alone : https://github.com/SpecDriven/specdriven-app/blob/main/tests/pluginProfile.test.ts#L118 ]
+[test: a fresh install shows Specs alone without a settings write : https://github.com/SpecDriven/specdriven-app/blob/main/tests/pluginProfile.test.ts#L99 ]
+[test: an older device-wide list carries over to the folder that is open : https://github.com/SpecDriven/specdriven-app/blob/main/tests/pluginProfile.test.ts#L169 ]
+[test: each data folder keeps its own profile; a new one shows Specs alone : https://github.com/SpecDriven/specdriven-app/blob/main/tests/plugins.test.ts#L292 ]
+[test: an older device-wide list is copied to the folders the file knows : https://github.com/SpecDriven/specdriven-app/blob/main/tests/plugins.test.ts#L318 ]
+[test: an older file with a folder but no plugin list keeps the Notebook on in that folder : https://github.com/SpecDriven/specdriven-app/blob/main/tests/pluginProfile.test.ts#L192 ]
+[test: a folder picked in this app still shows Specs alone after a restart : https://github.com/SpecDriven/specdriven-app/blob/main/tests/pluginProfile.test.ts#L208 ]
+[test: an older file with folders but no list gives them the defaults; one with repos does not : https://github.com/SpecDriven/specdriven-app/blob/main/tests/plugins.test.ts#L363 ]
 
 ## S6: Plugin urls serve the app shell @v1 [proposed]
 
@@ -216,7 +220,7 @@ its folder is.
 - and with the plugin off the url goes home, and a url no plugin claims
   shows the not-found page
 
-[test: the plugin's urls serve the app shell whether it is on or off : https://github.com/SpecDriven/specdriven-app/blob/main/tests/plugins.test.ts#L206 ]
+[test: the plugin's urls serve the app shell whether it is on or off : https://github.com/SpecDriven/specdriven-app/blob/main/tests/plugins.test.ts#L209 ]
 
 ## S7: The marketplace is a git repository with an index @v1 [proposed]
 
@@ -266,16 +270,17 @@ its folder is.
   matching list once and works as it did
 - and an id in the list that no source provides is reported on the
   Plugins page and otherwise ignored
-- and the hosted demo starts with Specs alone: the built-in plugins, and
+- and the hosted demo starts with Specs alone (and Import specs, which
+  offers nothing there): the other built-in plugins, and
   the Event Models it installs from the marketplace, are listed on the
   Plugins page switched off, for a visitor to turn on
 - and the list is device-local, like the switches it replaces: it does not
   follow the user to another machine
 
-[test: a settings file from before plugins is read as the matching profile : https://github.com/SpecDriven/specdriven-app/blob/main/tests/plugins.test.ts#L97 ]
-[test: the profile's order is the tab order, and an id nothing provides is reported : https://github.com/SpecDriven/specdriven-app/blob/main/tests/plugins.test.ts#L159 ]
+[test: a settings file from before plugins is read as the matching profile : https://github.com/SpecDriven/specdriven-app/blob/main/tests/plugins.test.ts#L99 ]
+[test: the profile's order is the tab order, and an id nothing provides is reported : https://github.com/SpecDriven/specdriven-app/blob/main/tests/plugins.test.ts#L161 ]
 [test: a settings file with the old switches is rewritten as the profile on start, and works as it did : https://github.com/SpecDriven/specdriven-app/blob/main/tests/pluginProfile.test.ts#L70 ]
-[test: PUT /api/state takes the profile whole, or a legacy switch as an alias : https://github.com/SpecDriven/specdriven-app/blob/main/tests/pluginProfile.test.ts#L213 ]
+[test: PUT /api/state takes the profile whole, or a legacy switch as an alias : https://github.com/SpecDriven/specdriven-app/blob/main/tests/pluginProfile.test.ts#L224 ]
 [test: Specs alone, and every other optional setting on except IntelliJ IDEA : https://github.com/SpecDriven/specdriven-app/blob/main/tests/demo.test.ts#L143 ]
 [test: a visitor turns the roadmap on and it lists the dataset's pages : https://github.com/SpecDriven/specdriven-app/blob/main/tests/demo.test.ts#L128 ]
 
@@ -370,7 +375,7 @@ its folder is.
 - And: clicking the tab only turns the sidebar to the list; the head's
   link and the rows open the pane
 
-[test: `c` makes a feature from home and a scenario on a feature page : https://github.com/SpecDriven/specdriven-app/blob/main/tests/specsPlugin.test.tsx#L386 ]
+[test: `c` makes a feature from home and a scenario on a feature page : https://github.com/SpecDriven/specdriven-app/blob/main/tests/specsPlugin.test.tsx#L387 ]
 
 ## S13: A tab's rows use the sidebar row @v1 [proposed]
 
@@ -669,25 +674,25 @@ one by hand.
 - and with every plugin switched off the sidebar says so and links to the
   Plugins page
 
-[test: Specs is listed first as a built-in plugin, and switching it off holds across a restart : https://github.com/SpecDriven/specdriven-app/blob/main/tests/pluginProfile.test.ts#L257 ]
-[test: a list from before Specs was a plugin reads with Specs first : https://github.com/SpecDriven/specdriven-app/blob/main/tests/pluginProfile.test.ts#L285 ]
-[test: switched on after the notebook, Specs is still the first tab, and its tree is the sidebar when picked : https://github.com/SpecDriven/specdriven-app/blob/main/tests/specsPlugin.test.tsx#L213 ]
-[test: Specs, while it is on, is always first in the list : https://github.com/SpecDriven/specdriven-app/blob/main/tests/plugins.test.ts#L147 ]
+[test: Specs is listed first as a built-in plugin, and switching it off holds across a restart : https://github.com/SpecDriven/specdriven-app/blob/main/tests/pluginProfile.test.ts#L268 ]
+[test: a list from before Specs was a plugin reads with Specs first : https://github.com/SpecDriven/specdriven-app/blob/main/tests/pluginProfile.test.ts#L296 ]
+[test: switched on after the notebook, Specs is still the first tab, and its tree is the sidebar when picked : https://github.com/SpecDriven/specdriven-app/blob/main/tests/specsPlugin.test.tsx#L214 ]
+[test: Specs, while it is on, is always first in the list : https://github.com/SpecDriven/specdriven-app/blob/main/tests/plugins.test.ts#L149 ]
 [test: Specs has no arrows and nothing moves above it; the others move : https://github.com/SpecDriven/specdriven-app/blob/main/tests/pluginsPageRollback.test.tsx#L172 ]
-[test: the rail carries the tabs in the list's order, Specs only while it is on : https://github.com/SpecDriven/specdriven-app/blob/main/tests/specsPlugin.test.tsx#L237 ]
-[test: with Specs switched off a feature's link opens home : https://github.com/SpecDriven/specdriven-app/blob/main/tests/specsPlugin.test.tsx#L251 ]
-[test: with every plugin switched off the sidebar says where to switch one on : https://github.com/SpecDriven/specdriven-app/blob/main/tests/specsPlugin.test.tsx#L262 ]
-[test: `g s` on a notebook entry turns the sidebar to the tree and opens the README : https://github.com/SpecDriven/specdriven-app/blob/main/tests/specsPlugin.test.tsx#L342 ]
-[test: the rail's Specs icon on a notebook entry does the same as `g s` : https://github.com/SpecDriven/specdriven-app/blob/main/tests/specsPlugin.test.tsx#L354 ]
-[test: the palette finds a feature while Specs is on, and none while it is off : https://github.com/SpecDriven/specdriven-app/blob/main/tests/specsPlugin.test.tsx#L366 ]
-[test: switching Specs off with a feature open goes home : https://github.com/SpecDriven/specdriven-app/blob/main/tests/specsPlugin.test.tsx#L402 ]
-[test: the palette's Recent list offers the feature last opened, and not while Specs is off : https://github.com/SpecDriven/specdriven-app/blob/main/tests/specsPlugin.test.tsx#L472 ]
-[test: a Recent entry kept from before Specs was a tab still opens its feature : https://github.com/SpecDriven/specdriven-app/blob/main/tests/specsPlugin.test.tsx#L493 ]
-[test: the palette offers the Aha! import while its switch and Specs are on, and not with Specs off : https://github.com/SpecDriven/specdriven-app/blob/main/tests/specsPlugin.test.tsx#L507 ]
+[test: the rail carries the tabs in the list's order, Specs only while it is on : https://github.com/SpecDriven/specdriven-app/blob/main/tests/specsPlugin.test.tsx#L238 ]
+[test: with Specs switched off a feature's link opens home : https://github.com/SpecDriven/specdriven-app/blob/main/tests/specsPlugin.test.tsx#L252 ]
+[test: with every plugin switched off the sidebar says where to switch one on : https://github.com/SpecDriven/specdriven-app/blob/main/tests/specsPlugin.test.tsx#L263 ]
+[test: `g s` on a notebook entry turns the sidebar to the tree and opens the README : https://github.com/SpecDriven/specdriven-app/blob/main/tests/specsPlugin.test.tsx#L343 ]
+[test: the rail's Specs icon on a notebook entry does the same as `g s` : https://github.com/SpecDriven/specdriven-app/blob/main/tests/specsPlugin.test.tsx#L355 ]
+[test: the palette finds a feature while Specs is on, and none while it is off : https://github.com/SpecDriven/specdriven-app/blob/main/tests/specsPlugin.test.tsx#L367 ]
+[test: switching Specs off with a feature open goes home : https://github.com/SpecDriven/specdriven-app/blob/main/tests/specsPlugin.test.tsx#L403 ]
+[test: the palette's Recent list offers the feature last opened, and not while Specs is off : https://github.com/SpecDriven/specdriven-app/blob/main/tests/specsPlugin.test.tsx#L473 ]
+[test: a Recent entry kept from before Specs was a tab still opens its feature : https://github.com/SpecDriven/specdriven-app/blob/main/tests/specsPlugin.test.tsx#L494 ]
+[test: the palette offers the Aha! import while its switch and Specs are on, and not with Specs off : https://github.com/SpecDriven/specdriven-app/blob/main/tests/specsPlugin.test.tsx#L508 ]
 [test: a url that is not a feature's is not the Specs tab's : https://github.com/SpecDriven/specdriven-app/blob/main/tests/specsRoute.test.ts#L25 ]
 [test: a tab with no home view always has its door, and the door is home : https://github.com/SpecDriven/specdriven-app/blob/main/tests/specsRoute.test.ts#L29 ]
-[test: switched off with a feature open and on again, Specs has let the feature go : https://github.com/SpecDriven/specdriven-app/blob/main/tests/specsPlugin.test.tsx#L416 ]
-[test: a reload tick shows the open feature as the folder now has it, and nothing of it with Specs off : https://github.com/SpecDriven/specdriven-app/blob/main/tests/specsPlugin.test.tsx#L541 ]
+[test: switched off with a feature open and on again, Specs has let the feature go : https://github.com/SpecDriven/specdriven-app/blob/main/tests/specsPlugin.test.tsx#L417 ]
+[test: a reload tick shows the open feature as the folder now has it, and nothing of it with Specs off : https://github.com/SpecDriven/specdriven-app/blob/main/tests/specsPlugin.test.tsx#L542 ]
 
 ## S25: A folder's plugins are picked from its data the first time it opens @v1 [proposed]
 
@@ -712,12 +717,12 @@ one by hand.
 - and plugins from the marketplace take no part: only the built-in ones
   are picked by their data
 
-[test: the list is made from the data once, what has data goes on and Specs goes off where another has some : https://github.com/SpecDriven/specdriven-app/blob/main/tests/pluginProfile.test.ts#L297 ]
-[test: a folder of notebook entries opens on the Notebook alone, and one with specs too shows both : https://github.com/SpecDriven/specdriven-app/blob/main/tests/pluginProfile.test.ts#L342 ]
-[test: a folder used before the check is looked at once, its tasks go on and its empty Specs off : https://github.com/SpecDriven/specdriven-app/blob/main/tests/pluginProfile.test.ts#L377 ]
+[test: the list is made from the data once, what has data goes on and Specs goes off where another has some : https://github.com/SpecDriven/specdriven-app/blob/main/tests/pluginProfile.test.ts#L308 ]
+[test: a folder of notebook entries opens on the Notebook alone, and one with specs too shows both : https://github.com/SpecDriven/specdriven-app/blob/main/tests/pluginProfile.test.ts#L353 ]
+[test: a folder used before the check is looked at once, its tasks go on and its empty Specs off : https://github.com/SpecDriven/specdriven-app/blob/main/tests/pluginProfile.test.ts#L392 ]
 [test: a folder of notebook entries opens on the Notebook alone, with the README in the pane : https://github.com/SpecDriven/specdriven-app/blob/main/tests/specsPlugin.test.tsx#L200 ]
-[test: a folder with features and notebook entries shows both, Specs first : https://github.com/SpecDriven/specdriven-app/blob/main/tests/specsPlugin.test.tsx#L228 ]
-[test: a folder has Specs data once a feature file lies under its specs folder : https://github.com/SpecDriven/specdriven-app/blob/main/tests/pluginProfile.test.ts#L327 ]
+[test: a folder with features and notebook entries shows both, Specs first : https://github.com/SpecDriven/specdriven-app/blob/main/tests/specsPlugin.test.tsx#L229 ]
+[test: a folder has Specs data once a feature file lies under its specs folder : https://github.com/SpecDriven/specdriven-app/blob/main/tests/pluginProfile.test.ts#L338 ]
 
 ## S26: Sync waits for the tabs that refresh on the tick @v1 [proposed]
 
@@ -751,8 +756,8 @@ one by hand.
 
 [test: puts its items in a feature's ⋯ menu, its dialog beside the Specs tab's and its Settings section : https://github.com/SpecDriven/plugins/blob/main/plugins/qtest/test/qtestPlugin.test.tsx#L57 ]
 [test: offers nothing in the demo or the hosted app, and Wiki & qTest only while Confluence is on : https://github.com/SpecDriven/plugins/blob/main/plugins/qtest/test/qtestPlugin.test.tsx#L75 ]
-[test: come with the plugin, in order, offered as `when` says, and go with it : https://github.com/SpecDriven/specdriven-app/blob/main/tests/featureActions.test.tsx#L65 ]
-[test: say they are open while they show, and ESC closes the one opened last : https://github.com/SpecDriven/specdriven-app/blob/main/tests/featureActions.test.tsx#L115 ]
+[test: come with the plugin, in order, offered as `when` says, and go with it : https://github.com/SpecDriven/specdriven-app/blob/main/tests/featureActions.test.tsx#L70 ]
+[test: say they are open while they show, and ESC closes the one opened last : https://github.com/SpecDriven/specdriven-app/blob/main/tests/featureActions.test.tsx#L120 ]
 
 ## S28: A plugin keeps tokens per site on this device @v1 [proposed]
 
@@ -765,14 +770,15 @@ one by hand.
 - and a token saved when the integration was built into the app is the
   same file, so it still counts
 
-[test: a kind with no backend of its own is kept by the factory's, until one is handed to it : https://github.com/SpecDriven/specdriven-app/blob/main/tests/persistence/siteTokens.test.ts#L240 ]
+[test: a kind with no backend of its own is kept by the factory's, until one is handed to it : https://github.com/SpecDriven/specdriven-app/blob/main/tests/persistence/siteTokens.test.ts#L242 ]
 [test: a plugin's kind is kept by the desktop's factory, named after the kind : https://github.com/SpecDriven/specdriven-app/blob/main/tests/siteTokens.test.ts#L92 ]
 
 ## S29: A plugin reads a kind of source for the import @v1 [proposed]
 
 - Given: a plugin that reads one kind of source for Import from Jira/Wiki is on — the Jira plugin, which reads Jira issues (jira-integration/jira-plugin.feature.md), or the Confluence plugin, which reads wiki pages (external-links/confluence-wiki.feature.md)
 - When: the import is given a url of that kind
-- Then: the app, which decides what kind a url is, asks the plugin to read it and gets back the url to show, a title and the text as markdown
+- Then: the Import specs plugin, which decides what kind a url is, asks the plugin to read it and gets back the url to show, a title and the text as markdown
+- and a reader may also give its kind a label and say which urls it claims (a site and a key), so a later plugin can add a kind of source the import does not know by name; the Jira and Confluence readers need neither
 - and the dialog checks the url's site against the sites the plugin says it holds a token for, before anything is sent
 - and what the plugin refuses stops the import with one sentence naming the url
 - and the folder's ⋯ menu offers the import for that kind only while a plugin that reads it is on for the open folder; with several folders open, each follows its own plugins
@@ -781,9 +787,9 @@ one by hand.
 [test: a reader is found by its kind until it is taken away : https://github.com/SpecDriven/specdriven-app/blob/main/tests/importReaders.test.ts#L15 ]
 [test: a plugin's reader answers only where the plugin is on; the app's own always does : https://github.com/SpecDriven/specdriven-app/blob/main/tests/importReaders.test.ts#L29 ]
 [test: the first reader added for a kind is the one asked : https://github.com/SpecDriven/specdriven-app/blob/main/tests/importReaders.test.ts#L48 ]
-[test: a reader's long text is cut, its site is checked first, and no reader means Jira is off : https://github.com/SpecDriven/specdriven-app/blob/main/tests/jiraImport.test.ts#L289 ]
-[test: the sites an import can read from are the readers' : https://github.com/SpecDriven/specdriven-app/blob/main/tests/jiraImport.test.ts#L313 ]
-[test: each kind while a plugin reads it, and no longer than that : https://github.com/SpecDriven/specdriven-app/blob/main/tests/jiraImport.test.ts#L381 ]
+[test: a reader's long text is cut, its site is checked first, and no reader means Jira is off : https://github.com/SpecDriven/specdriven-app/blob/main/tests/jiraImport.test.ts#L327 ]
+[test: the sites an import can read from are the readers' : https://github.com/SpecDriven/specdriven-app/blob/main/tests/jiraImport.test.ts#L351 ]
+[test: each kind while a plugin reads it, and no longer than that : https://github.com/SpecDriven/specdriven-app/blob/main/tests/jiraImport.test.ts#L419 ]
 [test: a kind a plugin reads is on while the state names it : https://github.com/SpecDriven/specdriven-app/blob/main/tests/jiraWikiImportPlan.test.ts#L35 ]
 [test: are what the server names by kind, and none when it refuses or is away : https://github.com/SpecDriven/specdriven-app/blob/main/tests/jiraWikiDialog.test.tsx#L274 ]
 [test: names the wikis with a token, and reads a page as markdown : https://github.com/SpecDriven/plugins/blob/main/plugins/confluence/test/confluencePublish.test.ts#L848 ]
@@ -797,7 +803,7 @@ one by hand.
 - and an item is given the folder and every feature under it, its subfolders' included, in the tree's order
 - and switching the plugin off takes its items away
 
-[test: a plugin's folder actions come with it, in order, offered as `when` says, and go with it : https://github.com/SpecDriven/specdriven-app/blob/main/tests/folderActions.test.ts#L49 ]
+[test: a plugin's folder actions come with it, in order, offered as `when` says, and go with it : https://github.com/SpecDriven/specdriven-app/blob/main/tests/folderActions.test.ts#L54 ]
 [test: a plugin's items in a feature's menu and a folder's open its dialog, the folder's with every feature under it : https://github.com/SpecDriven/specdriven-app/blob/main/tests/pluginMenus.test.tsx#L206 ]
 [test: with no such plugin, neither menu has the item : https://github.com/SpecDriven/specdriven-app/blob/main/tests/pluginMenus.test.tsx#L226 ]
 
@@ -808,7 +814,7 @@ one by hand.
 - and each part is optional, in the plugins' order
 - and switching the plugin off takes its parts away
 
-[test: a plugin's widgets come with it, each part in its place and order, and go with it : https://github.com/SpecDriven/specdriven-app/blob/main/tests/shellExtensions.test.tsx#L101 ]
+[test: a plugin's widgets come with it, each part in its place and order, and go with it : https://github.com/SpecDriven/specdriven-app/blob/main/tests/shellExtensions.test.tsx#L107 ]
 [test: mounted, it puts its parts in the shell, its commands, its clock and its Settings section : https://github.com/SpecDriven/plugins/blob/main/plugins/pomodoro/test/plugin.test.tsx#L57 ]
 
 ## S32: A plugin adds a command @v1 [proposed]
@@ -819,9 +825,9 @@ one by hand.
 - and a command with no key is in the palette and not in the keyboard cheat sheet
 - and switching the plugin off takes its keys and commands away
 
-[test: become the shell's shortcuts, a palette-only one kept out of the cheat sheet : https://github.com/SpecDriven/specdriven-app/blob/main/tests/shellExtensions.test.tsx#L121 ]
-[test: follow the shell's gate and their own when : https://github.com/SpecDriven/specdriven-app/blob/main/tests/shellExtensions.test.tsx#L133 ]
-[test: go when the plugin goes : https://github.com/SpecDriven/specdriven-app/blob/main/tests/shellExtensions.test.tsx#L144 ]
+[test: become the shell's shortcuts, a palette-only one kept out of the cheat sheet : https://github.com/SpecDriven/specdriven-app/blob/main/tests/shellExtensions.test.tsx#L127 ]
+[test: follow the shell's gate and their own when : https://github.com/SpecDriven/specdriven-app/blob/main/tests/shellExtensions.test.tsx#L139 ]
+[test: go when the plugin goes : https://github.com/SpecDriven/specdriven-app/blob/main/tests/shellExtensions.test.tsx#L150 ]
 [test: p starts a pomodoro, the title carries its clock, and Stop is offered in its place : https://github.com/SpecDriven/plugins/blob/main/plugins/pomodoro/test/plugin.test.tsx#L70 ]
 
 ## S33: A plugin puts text in front of the window title @v1 [proposed]
@@ -831,5 +837,90 @@ one by hand.
 - and the desktop window keeps it in front of the folder's name
 - Otherwise: the plugin has no text right now, or is switched off, and the title is the page's alone
 
-[test: joins every prefix that has text, in order : https://github.com/SpecDriven/specdriven-app/blob/main/tests/shellExtensions.test.tsx#L154 ]
-[test: follows the prefix as it changes, and is gone with the plugin : https://github.com/SpecDriven/specdriven-app/blob/main/tests/shellExtensions.test.tsx#L195 ]
+[test: joins every prefix that has text, in order : https://github.com/SpecDriven/specdriven-app/blob/main/tests/shellExtensions.test.tsx#L160 ]
+[test: follows the prefix as it changes, and is gone with the plugin : https://github.com/SpecDriven/specdriven-app/blob/main/tests/shellExtensions.test.tsx#L201 ]
+
+## S34: A plugin says which services it needs @v1 [proposed]
+
+- Given: a shared service is something one plugin, or the app itself, provides for the others — the AI service (specs/agents/ai-service.feature.md) is the app's own — with a contract that has a version
+- and a plugin's manifest names the services it provides and the ones it requires, each with a version: `"provides": { "greeter": "1.2" }`, `"requires": { "ai": "1" }`
+- When: a plugin that requires a service is on, and the service is there at the same major version
+- Then: the plugin runs, mounted after the plugin that provides the service whatever the tab order says
+- When: the service is not there
+- Then: the plugin stays on and does not run — no tab, no routes — and its row in Settings → Plugins says what it waits for and what would bring it: "Waiting for the greeter service — switch on Greeter", "… — install a plugin that provides it", or "… — Greeter is on but has not started"
+- and it starts by itself once the service is there, and goes back to waiting when the plugin that provides it is switched off, removed or being rebuilt
+- When: the service is provided at another major version
+- Then: the plugin is refused and its row says why in red — "Needs the greeter service 1; Greeter provides 2", or for the app's own "Needs the ai service 2; this app provides 1 — update the app" — and it does not run against a contract it was not written for
+- and with several folders open, a plugin waits in the folder whose list leaves its provider off, though the provider runs for another folder: its row says so there and its routes do not answer that window
+- Otherwise: a manifest whose `provides` or `requires` is no map of service to version is refused like any other manifest the app cannot read
+
+[test: a manifest's services are read as a map of service to version, and anything else is refused : https://github.com/SpecDriven/specdriven-app/blob/main/tests/pluginRequirements.test.ts#L38 ]
+[test: a requirement is met by the app or by a running provider of the same major : https://github.com/SpecDriven/specdriven-app/blob/main/tests/pluginRequirements.test.ts#L55 ]
+[test: a plugin that waits says which service and what would bring it : https://github.com/SpecDriven/specdriven-app/blob/main/tests/pluginRequirements.test.ts#L61 ]
+[test: a service at another major is refused, with who has to move : https://github.com/SpecDriven/specdriven-app/blob/main/tests/pluginRequirements.test.ts#L77 ]
+[test: a provider mounts before what requires it, whatever the tab order says : https://github.com/SpecDriven/specdriven-app/blob/main/tests/pluginRequirements.test.ts#L128 ]
+[test: the app itself provides the AI service : https://github.com/SpecDriven/specdriven-app/blob/main/tests/pluginRequirements.test.ts#L148 ]
+[test: a plugin waits for the service it requires and says which, then runs once its provider is on : https://github.com/SpecDriven/specdriven-app/blob/main/tests/pluginRequirements.test.ts#L206 ]
+[test: a plugin goes back to waiting when its provider is switched off, and comes back with it : https://github.com/SpecDriven/specdriven-app/blob/main/tests/pluginRequirements.test.ts#L233 ]
+[test: a rebuilt provider takes the plugins that need it down and brings them back on the new build : https://github.com/SpecDriven/specdriven-app/blob/main/tests/pluginRequirements.test.ts#L253 ]
+[test: a service provided at another major refuses the plugin, with the reason on its row : https://github.com/SpecDriven/specdriven-app/blob/main/tests/pluginRequirements.test.ts#L266 ]
+[test: a plugin that requires the app's AI service runs with no provider to switch on, and a later contract is refused : https://github.com/SpecDriven/specdriven-app/blob/main/tests/pluginRequirements.test.ts#L283 ]
+[test: with two folders open a plugin waits in the one whose list leaves its provider off : https://github.com/SpecDriven/specdriven-app/blob/main/tests/pluginRequirements.test.ts#L296 ]
+[test: a package says what it provides and requires in its manifest, and a map that reads as none is refused : https://github.com/SpecDriven/specdriven-app/blob/main/tests/pluginRequirements.test.ts#L324 ]
+[test: a plugin that is on and waits says which service it waits for : https://github.com/SpecDriven/specdriven-app/blob/main/tests/pluginRequirementsPage.test.tsx#L116 ]
+
+## S35: Switching a plugin on brings what it requires @v1 [proposed]
+
+- Given: a plugin that requires a service, and an installed plugin that provides it and is off in this folder
+- When: the first is switched on in Settings → Plugins
+- Then: the plugin that provides the service is switched on with it, placed before it in the list — and so is whatever that one requires in turn
+- and a service the app provides itself, or one a plugin already on provides, brings nothing
+- Otherwise: no installed plugin provides the service at that major, and the plugin goes on alone and waits
+
+[test: switching a plugin on names the providers to switch on with it, theirs too, providers first : https://github.com/SpecDriven/specdriven-app/blob/main/tests/pluginRequirements.test.ts#L89 ]
+
+## S36: Switching off a plugin others need asks first @v1 [proposed]
+
+- Given: a plugin that provides a service, and another plugin on in this folder that requires it and has no other provider on
+- When: the provider's switch is turned off
+- Then: the app asks first — "Switch off Greeter?" with "Cards needs Greeter and will wait until it is back." — and switches it off only on a yes
+- and the plugins named stay on and wait, each row saying so
+- Otherwise: nothing on needs the plugin, or the app provides the service itself, and the switch goes off with no question
+
+[test: the plugins that would wait without a provider are the ones on that no other provider serves : https://github.com/SpecDriven/specdriven-app/blob/main/tests/pluginRequirements.test.ts#L112 ]
+[test: switching off a plugin another one needs asks first, and leaves it on when the answer is no : https://github.com/SpecDriven/specdriven-app/blob/main/tests/pluginRequirementsPage.test.tsx#L143 ]
+[test: a plugin nobody needs is switched off without a question, and so is one whose service the app provides : https://github.com/SpecDriven/specdriven-app/blob/main/tests/pluginRequirementsPage.test.tsx#L167 ]
+
+## S37: Installing a plugin brings the plugin that provides what it needs @v1 [proposed]
+
+- Given: a marketplace whose index says what each plugin provides and requires, as the plugins' manifests do
+- When: a plugin is installed that requires a service nothing installed provides, and the marketplace lists a plugin that provides it at the same major
+- Then: that plugin is fetched with it — and whatever it requires in turn — and the one consent names it: "It needs the greeter service, which Greeter v1.2.0 provides: Greeter is installed with it.", with the permissions Greeter declares
+- and nothing is installed before the consent; a cancel throws every fetched plugin away
+- When: the install is confirmed
+- Then: the providers are installed first, each with its own install record, and are switched on in the open folder with the plugin that needs them, so it runs at once
+- When: nothing installed and nothing in the marketplace provides the service
+- Then: the consent says so — "It needs the greeter service, which nothing installed and nothing in <marketplace> provides. Installed, it waits until a plugin that provides the service is installed and on." — and the plugin installs and waits
+- When: the plugin requires a service the app provides itself at another major — a plugin written for a later AI service
+- Then: the install is refused with the reason, as for a plugin that needs a newer app, and nothing is left behind
+- Otherwise: a provider that cannot be fetched refuses the whole install, naming it, and a provider that is installed already is not fetched again
+
+[test: the index says what a plugin provides and requires, and a map that reads as none refuses it : https://github.com/SpecDriven/specdriven-app/blob/main/tests/pluginMarketplaceRequires.test.ts#L147 ]
+[test: what is installed with a plugin is each provider the marketplace lists for a service nothing here provides : https://github.com/SpecDriven/specdriven-app/blob/main/tests/pluginMarketplaceRequires.test.ts#L164 ]
+[test: installing a plugin stages the plugin that provides what it needs, and one consent installs both : https://github.com/SpecDriven/specdriven-app/blob/main/tests/pluginMarketplaceRequires.test.ts#L188 ]
+[test: a provider that is installed already is not fetched again : https://github.com/SpecDriven/specdriven-app/blob/main/tests/pluginMarketplaceRequires.test.ts#L225 ]
+[test: a service nothing provides is said before the install, and the plugin installs and waits : https://github.com/SpecDriven/specdriven-app/blob/main/tests/pluginMarketplaceRequires.test.ts#L237 ]
+[test: a plugin written for a later contract of the app's AI service is refused before it is installed : https://github.com/SpecDriven/specdriven-app/blob/main/tests/pluginMarketplaceRequires.test.ts#L251 ]
+[test: a provider that cannot be fetched refuses the install, and leaves nothing staged : https://github.com/SpecDriven/specdriven-app/blob/main/tests/pluginMarketplaceRequires.test.ts#L266 ]
+[test: the consent names the plugin installed with it and what it declares, and a service nothing provides : https://github.com/SpecDriven/specdriven-app/blob/main/tests/pluginMarketplaceRequires.test.ts#L280 ]
+
+## S38: Removing a plugin others need says who will wait @v1 [proposed]
+
+- Given: an installed plugin that provides a service another installed plugin requires
+- When: Remove is pressed on it
+- Then: the question that Remove always asks also names every installed plugin that needs it — "Cards needs Greeter and will wait until it is back." — whether or not that plugin is on in this folder, since the folder goes for every folder
+- and on a yes the plugin is removed as any other, and the ones that needed it wait
+- Otherwise: nothing installed needs it and the question reads as before
+
+[test: the question says which installed plugins need it, and nothing is deleted on a no : https://github.com/SpecDriven/specdriven-app/blob/main/tests/pluginMarketplacePage.test.tsx#L482 ]
+[test: a plugin nothing needs is asked about as before, and a yes deletes it : https://github.com/SpecDriven/specdriven-app/blob/main/tests/pluginMarketplacePage.test.tsx#L491 ]
