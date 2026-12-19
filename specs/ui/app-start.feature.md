@@ -460,3 +460,19 @@ was beside it; a file a newer app wrote is read as it is.
 [test: a tick says the folder can be read before it commits and pushes : https://github.com/SpecDriven/specdriven-app/blob/main/tests/reload.test.ts#L218 ]
 [test: a reader who asks while a tick waits its turn is told by that tick, once : https://github.com/SpecDriven/specdriven-app/blob/main/tests/reload.test.ts#L260 ]
 [test: a tick that fails still lets its reader go : https://github.com/SpecDriven/specdriven-app/blob/main/tests/reload.test.ts#L281 ]
+
+## S22: a test run never writes the user's own settings file @v1 [proposed]
+
+- Given: the app's code runs in a test run — `NODE_ENV` is `test`, as `bun test` sets it and as whatever a test starts inherits — and nothing gave the run a home of its own (`SPECDRIVEN_HOME`), so its home settings file is the user's own `~/.specdriven/settings.yaml`
+- When: it saves settings that would go to that file — as the fallback for a project with no settings file, or as the only settings file
+- Then: the save is refused with an error that names the file and says to set `SPECDRIVEN_HOME`, and the file stays as it was
+- and a settings file in the test's own project folder is still written, and the home file is still read
+- and a test run that has a home of its own saves there
+- and outside a test run the home file is written as ever — a released app is never a test run
+
+[test: a write that falls back to the home file is refused, and the file stays as it was : https://github.com/SpecDriven/specdriven-app/blob/main/tests/persistence/settings.test.ts#L143 ]
+[test: so is a write where the home file is the only one : https://github.com/SpecDriven/specdriven-app/blob/main/tests/persistence/settings.test.ts#L154 ]
+[test: the test's own project file is still written, and the home file is still read : https://github.com/SpecDriven/specdriven-app/blob/main/tests/persistence/settings.test.ts#L163 ]
+[test: a test run with a home of its own writes that home's file : https://github.com/SpecDriven/specdriven-app/blob/main/tests/persistence/settings.test.ts#L172 ]
+[test: outside a test run the home file is written as ever : https://github.com/SpecDriven/specdriven-app/blob/main/tests/persistence/settings.test.ts#L182 ]
+[test: writeState in a process under NODE_ENV=test with no SPECDRIVEN_HOME rejects, and says what to set : https://github.com/SpecDriven/specdriven-app/blob/main/tests/persistence/settings.test.ts#L191 ]
