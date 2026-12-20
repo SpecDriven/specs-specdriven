@@ -235,8 +235,8 @@ its folder is.
   so it works with `gh`, the app's sign-in or the bundled JavaScript git
   alike, and its `marketplace.json` is read
 - and the index names the marketplace and its owner and lists plugins,
-  each with a name, a description, a version, a category and a source —
-  a git url with a ref, or a subdirectory of the marketplace itself
+  each with a name, a description, a version, a category, tags and a
+  source — a git url with a ref, or a subdirectory of the marketplace itself
 - and the list shows every plugin with those fields, marks the ones
   already installed and offers Install, Update or Remove accordingly
 - and a plugin kept in a subdirectory with a `release` folder is listed
@@ -924,3 +924,33 @@ one by hand.
 
 [test: the question says which installed plugins need it, and nothing is deleted on a no : https://github.com/SpecDriven/specdriven-app/blob/main/tests/pluginMarketplacePage.test.tsx#L482 ]
 [test: a plugin nothing needs is asked about as before, and a yes deletes it : https://github.com/SpecDriven/specdriven-app/blob/main/tests/pluginMarketplacePage.test.tsx#L491 ]
+
+## S39: Plugins are classified by tags, and the experimental ones are listed when asked for @v1 [proposed]
+
+- Given: a marketplace whose index gives some plugins tags — lowercase words joined by dashes, such as `atlassian`, `mcp` or `experimental` — beside their category
+- When: the marketplace list is browsed
+- Then: each row shows its tags after its name, every tag in a colour of its own, the same on every row, and `experimental` in the warning colour with a dashed edge
+- and every tag the listed marketplaces use is offered above the lists, in alphabetical order with `experimental` last
+- and a plugin tagged `experimental` is not listed; a line under the tags says how many are not: "2 experimental plugins are not listed — pick the experimental tag to see them."
+- When: a tag is picked, above the lists or on a row
+- Then: the lists show only the plugins that carry it; a second tag narrows them to the plugins that carry both, and Clear lists them all again
+- and a marketplace none of whose plugins match says so: "None of its plugins is tagged atlassian and mcp."
+- When: the `experimental` tag is picked
+- Then: the experimental plugins are listed, narrowed by whatever other tags are picked, and install as any other
+- Otherwise: an experimental plugin that is installed is listed without the tag, so it can be updated and removed, and so is one the Plugins page sent the user to find by name
+- and a tag the app cannot read — not a word, or too long — is left off the row and the rest of the index is read; a marketplace with no tags has no filter
+- and an agent plugin tagged `experimental` is not installed for a command found on this machine, nor offered in the agent pane
+
+[test: a row's tags are read lowercased, once each, in the index's order; a row without any has none : https://github.com/SpecDriven/specdriven-app/blob/main/tests/pluginMarketplaceTags.test.ts#L20 ]
+[test: a tag that is not lowercase words joined by dashes is dropped, and the index still reads : https://github.com/SpecDriven/specdriven-app/blob/main/tests/pluginMarketplaceTags.test.ts#L42 ]
+[test: the tags to filter by are every tag the marketplaces use, alphabetically, experimental last : https://github.com/SpecDriven/specdriven-app/blob/main/tests/pluginMarketplaceTags.test.ts#L55 ]
+[test: picked tags show the rows that carry all of them, and an experimental row waits for its own tag : https://github.com/SpecDriven/specdriven-app/blob/main/tests/pluginMarketplaceTags.test.ts#L63 ]
+[test: an experimental row that is kept — installed, or asked for — is listed, but still narrowed by the other tags : https://github.com/SpecDriven/specdriven-app/blob/main/tests/pluginMarketplaceTags.test.ts#L78 ]
+[test: each listed tag has a hue of its own, well apart from its neighbours and from experimental's amber : https://github.com/SpecDriven/specdriven-app/blob/main/tests/pluginMarketplaceTags.test.ts#L85 ]
+[test: a row shows its tags, each tag in a colour of its own, and the tags in use are offered above the lists : https://github.com/SpecDriven/specdriven-app/blob/main/tests/pluginMarketplacePage.test.tsx#L571 ]
+[test: experimental plugins are not listed until the experimental tag is picked : https://github.com/SpecDriven/specdriven-app/blob/main/tests/pluginMarketplacePage.test.tsx#L596 ]
+[test: picking tags narrows the lists to the plugins that carry all of them, from the bar or from a row : https://github.com/SpecDriven/specdriven-app/blob/main/tests/pluginMarketplacePage.test.tsx#L616 ]
+[test: an experimental plugin that is installed, or was asked for by name, is listed without its tag picked : https://github.com/SpecDriven/specdriven-app/blob/main/tests/pluginMarketplacePage.test.tsx#L640 ]
+[test: marketplaces whose rows carry no tags have no filter, and the browse-only list filters as any other : https://github.com/SpecDriven/specdriven-app/blob/main/tests/pluginMarketplacePage.test.tsx#L670 ]
+[test: before the list is browsed there are no tags to pick : https://github.com/SpecDriven/specdriven-app/blob/main/tests/pluginMarketplacePage.test.tsx#L683 ]
+[test: an agent plugin tagged experimental is neither installed for its command nor offered : https://github.com/SpecDriven/specdriven-app/blob/main/tests/autoInstall.test.ts#L249 ]

@@ -59,12 +59,16 @@ The coding agent pane drives whatever coding agent a plugin supplies. The core d
 - Then: the app installs it the way Settings → Plugins would, once; a plugin
   the user removed is not installed again, and a start that cannot reach
   the marketplace installs nothing and says so in the log
+- Otherwise: a plugin the index tags `experimental` is not installed this
+  way, nor offered in the pane: it is installed from the marketplace list,
+  once its tag is picked there
 
 [test: the index's agent field is read when it names an id and a command : https://github.com/SpecDriven/specdriven-app/blob/main/tests/autoInstall.test.ts#L51 ]
 [test: installs the agent plugins whose commands are on PATH, once, and remembers them : https://github.com/SpecDriven/specdriven-app/blob/main/tests/autoInstall.test.ts#L63 ]
 [test: a marketplace that cannot be reached, or an install that fails, installs nothing and is reported : https://github.com/SpecDriven/specdriven-app/blob/main/tests/autoInstall.test.ts#L97 ]
 [test: the offers come from the cached indexes on disk, for agents no plugin registers : https://github.com/SpecDriven/specdriven-app/blob/main/tests/autoInstall.test.ts#L119 ]
 [test: a start installs the agent plugin for a command it finds, mounts it, and records it : https://github.com/SpecDriven/specdriven-app/blob/main/tests/autoInstall.test.ts#L137 ]
+[test: an agent plugin tagged experimental is neither installed for its command nor offered : https://github.com/SpecDriven/specdriven-app/blob/main/tests/autoInstall.test.ts#L249 ]
 
 ## S4: The core names no agent @v1 [proposed]
 
