@@ -431,10 +431,10 @@ qTest never sees it.
   installs it the same way
 - and neither the hosted app nor the demo installs anything this way
 
-[test: a start with qTest on from when it was built in installs it, mounts it and records it : https://github.com/SpecDriven/specdriven-app/blob/main/tests/retiredAutoInstall.test.ts#L258 ]
-[test: a folder's list with qTest on installs it, once, and remembers it : https://github.com/SpecDriven/specdriven-app/blob/main/tests/retiredAutoInstall.test.ts#L78 ]
-[test: a settings file from when qTest was built in, with its switch on, installs it : https://github.com/SpecDriven/specdriven-app/blob/main/tests/retiredAutoInstall.test.ts#L98 ]
-[test: an installed qTest is left as it is : https://github.com/SpecDriven/specdriven-app/blob/main/tests/retiredAutoInstall.test.ts#L109 ]
-[test: a marketplace that cannot be reached, or a failed install, means another try next start : https://github.com/SpecDriven/specdriven-app/blob/main/tests/retiredAutoInstall.test.ts#L115 ]
-[test: turning Settings → qTest on installs the plugin and mounts it : https://github.com/SpecDriven/specdriven-app/blob/main/tests/retiredAutoInstall.test.ts#L279 ]
-[test: a switch turned on installs it again, whatever was installed before : https://github.com/SpecDriven/specdriven-app/blob/main/tests/retiredAutoInstall.test.ts#L133 ]
+[test: a start with qTest on from when it was built in installs it, mounts it and records it : https://github.com/SpecDriven/specdriven-app/blob/main/tests/retiredAutoInstall.test.ts#L311 ]
+[test: a folder's list with qTest on installs it, once, and remembers it : https://github.com/SpecDriven/specdriven-app/blob/main/tests/retiredAutoInstall.test.ts#L81 ]
+[test: a settings file from when qTest was built in, with its switch on, installs it : https://github.com/SpecDriven/specdriven-app/blob/main/tests/retiredAutoInstall.test.ts#L101 ]
+[test: an installed qTest is left as it is : https://github.com/SpecDriven/specdriven-app/blob/main/tests/retiredAutoInstall.test.ts#L112 ]
+[test: a marketplace that cannot be reached, or a failed install, means another try next start : https://github.com/SpecDriven/specdriven-app/blob/main/tests/retiredAutoInstall.test.ts#L118 ]
+[test: turning Settings → qTest on installs the plugin and mounts it : https://github.com/SpecDriven/specdriven-app/blob/main/tests/retiredAutoInstall.test.ts#L332 ]
+[test: a switch turned on installs it again, whatever was installed before : https://github.com/SpecDriven/specdriven-app/blob/main/tests/retiredAutoInstall.test.ts#L136 ]
