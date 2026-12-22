@@ -980,3 +980,24 @@ one by hand.
 [test: carries an edit button in the editable preview once the plugin is on : https://github.com/SpecDriven/specdriven-app/blob/main/tests/excalidrawPlugin.test.tsx#L82 ]
 [test: is the only image offered it — an ordinary one is just an image : https://github.com/SpecDriven/specdriven-app/blob/main/tests/excalidrawPlugin.test.tsx#L100 ]
 [test: edits the diagram the caret is in, naming it : https://github.com/SpecDriven/specdriven-app/blob/main/tests/excalidrawPlugin.test.tsx#L170 ]
+
+## S41: A plugin loads part of its browser half on demand @v1 [proposed]
+
+- Given: a plugin whose manifest names parts of its browser half under `lazy`, such as the pane that holds a large drawing library
+- When: the app opens
+- Then: the plugin's browser half loads and its parts do not
+- When: the plugin asks for a part by its name
+- Then: the part is fetched and the plugin gets what it exports; asked for again, it is not fetched again until the plugin changes
+- and the part runs on the app's own React, and so does any library in it that needs React
+- and an edit to a part's source is a new build of the plugin, as an edit to its other source is
+- and `plugin build` and `plugin release` write the parts beside the two halves, so an app that cannot build loads them as shipped
+- Otherwise: a part that brings a React of its own is refused, and the plugin's error names the part
+- and only the parts the manifest names are served
+- and a manifest is refused when a part's name is not lowercase words joined by dashes or is `host` or `client`, when its file is outside the package, or when there is no browser half to load it
+
+[test: a part is built over the app's React, a library that requires it included, and loads when it is asked for : https://github.com/SpecDriven/specdriven-app/blob/main/tests/pluginLazy.test.tsx#L121 ]
+[test: a part is served at the plugin's revision, and only one the manifest names : https://github.com/SpecDriven/specdriven-app/blob/main/tests/pluginLazy.test.tsx#L147 ]
+[test: an edit to a part's source is a new revision of the plugin : https://github.com/SpecDriven/specdriven-app/blob/main/tests/pluginLazy.test.tsx#L169 ]
+[test: plugin build and release write the parts, and a runtime that cannot build loads them from dist/ : https://github.com/SpecDriven/specdriven-app/blob/main/tests/pluginLazy.test.tsx#L180 ]
+[test: a part with a React of its own is refused, and still refused when it is looked at again : https://github.com/SpecDriven/specdriven-app/blob/main/tests/pluginLazy.test.tsx#L196 ]
+[test: a manifest's parts are checked by their names, their files, and a browser half to load them : https://github.com/SpecDriven/specdriven-app/blob/main/tests/pluginLazy.test.tsx#L221 ]
