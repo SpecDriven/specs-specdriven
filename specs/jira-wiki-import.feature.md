@@ -236,4 +236,4 @@ again into the feature they made.
 [test: Import here… is offered while a plugin reads Jira issues or Confluence pages, and opens on the folder : https://github.com/SpecDriven/specdriven-app/blob/main/tests/importSpecsClient.test.tsx#L75 ]
 [test: unmounted, its items, commands and section go, and what it knew is forgotten : https://github.com/SpecDriven/specdriven-app/blob/main/tests/importSpecsClient.test.tsx#L112 ]
 [test: the palette offers them only while the Specs tab, which draws the dialogs, is on : https://github.com/SpecDriven/specdriven-app/blob/main/tests/importSpecsClient.test.tsx#L124 ]
-[test: each data folder keeps its own plugins, and a new one shows Specs alone : https://github.com/SpecDriven/specdriven-app/blob/main/tests/pluginProfile.test.ts#L118 ]
+[test: each data folder keeps its own plugins, and a new one shows Specs alone : https://github.com/SpecDriven/specdriven-app/blob/main/tests/pluginProfile.test.ts#L120 ]

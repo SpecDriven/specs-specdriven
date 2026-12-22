@@ -6,7 +6,7 @@
 
 When writing and evaluating specs containing images, adding markup annotations to an image allows a user to stay in the spec editor context. SpecDriven supports adding markup to an image in a spec using an integrated editor.
 
-The integrated editor is Excalidraw (editor/excalidraw-support.feature.md) opened on the image. With the Excalidraw diagrams switch on in Settings, every image uploaded to the data repo offers **Mark up**: a button on the image on hover in an editable Preview, and a toolbar button while the caret is inside the image's link. The pane shows the image locked in place — it cannot be selected, moved or erased — with the Rectangle tool selected and every shape drawn red, bold, unfilled and sharp-cornered.
+The integrated editor is Excalidraw (editor/excalidraw-support.feature.md) opened on the image. With the Excalidraw plugin on, every image uploaded to the data repo offers **Mark up**: a button on the image on hover in an editable Preview, and a toolbar button while the caret is inside the image's link. The pane shows the image locked in place — it cannot be selected, moved or erased — with the Rectangle tool selected and every shape drawn red, bold, unfilled and sharp-cornered.
 
 Save burns the markup into a PNG of the original's own pixel size — a shape running off the image is cut at its edge — uploads it, and points the image in the body at it, keeping its alt text and width. The PNG also carries the shapes and the original's url, so the markup stays editable. Cancel asks before discarding unsaved markup.
 
@@ -21,8 +21,8 @@ Save burns the markup into a PNG of the original's own pixel size — a shape ru
 - **Then** a red, unfilled, sharp-cornered box surrounds that part
 - **And** after Save the image in the body shows the box, at the image's own pixel size, with its alt text and width unchanged
 
-[test: carries a markup button in the editable preview once the switch is on : https://github.com/SpecDriven/specdriven-app/blob/main/tests/excalidrawPref.test.tsx#L137 ]
-[test: is offered by the toolbar with the caret in its link : https://github.com/SpecDriven/specdriven-app/blob/main/tests/excalidrawPref.test.tsx#L163 ]
+[test: carries a markup button in the editable preview once the plugin is on : https://github.com/SpecDriven/specdriven-app/blob/main/tests/excalidrawPlugin.test.tsx#L119 ]
+[test: is offered by the toolbar with the caret in its link : https://github.com/SpecDriven/specdriven-app/blob/main/tests/excalidrawPlugin.test.tsx#L144 ]
 [test: any image stored in the data repo : https://github.com/SpecDriven/specdriven-app/blob/main/tests/imageMarkup.test.ts#L63 ]
 [test: is the original's stem, without its hash, marked as markup : https://github.com/SpecDriven/specdriven-app/blob/main/tests/imageMarkup.test.ts#L87 ]
 [test: falls back to 'image' : https://github.com/SpecDriven/specdriven-app/blob/main/tests/imageMarkup.test.ts#L99 ]
@@ -82,17 +82,17 @@ Save burns the markup into a PNG of the original's own pixel size — a shape ru
 
 [negative]
 
-- **Given** an Excalidraw diagram, an image from outside the data repo, or an image in a read-only (published) body — or the Excalidraw diagrams switch is off
+- **Given** an Excalidraw diagram, an image from outside the data repo, or an image in a read-only (published) body — or the Excalidraw plugin is off
 - **When** the user hovers the image in Preview, or puts the caret in its link
 - **Then** no Mark up button is shown
 
 [test: not a diagram, which has its own editor : https://github.com/SpecDriven/specdriven-app/blob/main/tests/imageMarkup.test.ts#L71 ]
 [test: not an image from anywhere else, whose pixels the canvas cannot read : https://github.com/SpecDriven/specdriven-app/blob/main/tests/imageMarkup.test.ts#L77 ]
 [test: names only an image stored here as its original : https://github.com/SpecDriven/specdriven-app/blob/main/tests/imageMarkup.test.ts#L176 ]
-[test: carries none while the switch is off : https://github.com/SpecDriven/specdriven-app/blob/main/tests/excalidrawPref.test.tsx#L144 ]
-[test: carries none on a published (read-only) body : https://github.com/SpecDriven/specdriven-app/blob/main/tests/excalidrawPref.test.tsx#L149 ]
-[test: is never a diagram, nor an image from elsewhere : https://github.com/SpecDriven/specdriven-app/blob/main/tests/excalidrawPref.test.tsx#L156 ]
-[test: is not offered by the toolbar while the switch is off : https://github.com/SpecDriven/specdriven-app/blob/main/tests/excalidrawPref.test.tsx#L170 ]
+[test: carries none while the plugin is off : https://github.com/SpecDriven/specdriven-app/blob/main/tests/excalidrawPlugin.test.tsx#L126 ]
+[test: carries none on a published (read-only) body : https://github.com/SpecDriven/specdriven-app/blob/main/tests/excalidrawPlugin.test.tsx#L130 ]
+[test: is never a diagram, nor an image from elsewhere : https://github.com/SpecDriven/specdriven-app/blob/main/tests/excalidrawPlugin.test.tsx#L137 ]
+[test: is not offered by the toolbar while the plugin is off : https://github.com/SpecDriven/specdriven-app/blob/main/tests/excalidrawPlugin.test.tsx#L151 ]
 
 ## S7: The tools never cover the image @v1 [proposed]
 
