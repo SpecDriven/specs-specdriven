@@ -199,3 +199,77 @@ folder — `../acme-app` — which holds for every teammate with the same layout
 [test: a save through the app converts a JSON file the tick has not : https://github.com/SpecDriven/specdriven-app/blob/main/tests/projectSettingsWrite.test.ts#L129 ]
 [test: a JSON file that does not parse is left for someone to fix, and a stray one beside the YAML is not read : https://github.com/SpecDriven/specdriven-app/blob/main/tests/projectSettingsWrite.test.ts#L115 ]
 [test: project-settings.json converted to project-settings.yaml is one housekeeping entry : https://github.com/SpecDriven/specdriven-app/blob/main/tests/saveSummary.test.ts#L166 ]
+
+## S10: Claude Code hooks are added to a code repo @v1 [proposed]
+
+- Given: a code repository listed in Project settings whose folder exists,
+  with an `origin` remote on GitHub
+- Then: its row has a switch for each of two Claude Code hooks: **Look for
+  missing specs when a session ends** and **Keep tests linked to specs**
+- When: the user switches one on
+- Then: the repo's `.claude/settings.json` gets the entries that run it, and
+  `.claude/hooks/specdriven-hooks.mjs` the script they run, with the specs
+  named relative to the code repo
+- and both are the code repo's own files: once its team commits them they run
+  in every teammate's Claude Code session, on Node or Bun, with the app or
+  without it
+- When: the user switches it off
+- Then: its entries are removed, and the script with the last of them, leaving
+  no empty file or folder behind
+- and every other setting, hook and file in `.claude` keeps its content
+- and a hook another version of the app wrote, or one that checks another data
+  folder's specs, says so and offers **Update**
+- and a settings file the app cannot read is left as it is, with the reason on
+  the row, and a repo whose origin is not on GitHub is refused, since test
+  links point there
+- and the demo, the read-only site and a hosted worker change no hooks
+
+[test: a hook switched on is a script and settings entries that run it, and both go when it is switched off : https://github.com/SpecDriven/specdriven-app/blob/main/tests/codeRepoHooks.test.ts#L53 ]
+[test: the team's own settings, hooks and files are left as they are : https://github.com/SpecDriven/specdriven-app/blob/main/tests/codeRepoHooks.test.ts#L79 ]
+[test: a hook from another version or for another data folder says so, and switching it on again updates it : https://github.com/SpecDriven/specdriven-app/blob/main/tests/codeRepoHooks.test.ts#L100 ]
+[test: a settings file that does not parse, and a repo that is not on GitHub, are refused untouched : https://github.com/SpecDriven/specdriven-app/blob/main/tests/codeRepoHooks.test.ts#L118 ]
+[test: the hooks route switches a hook in one of the project's code repos : https://github.com/SpecDriven/specdriven-app/blob/main/tests/codeRepoHooks.test.ts#L131 ]
+[test: each code repo's Claude Code hooks are switched on, off and brought up to date from its row : https://github.com/SpecDriven/specdriven-app/blob/main/tests/projectSettingsPage.test.tsx#L394 ]
+[test: the checked-in script is built from the hooks as they are (bun scripts/build-hooks.ts) : https://github.com/SpecDriven/specdriven-app/blob/main/tests/codeRepoHooks.test.ts#L159 ]
+[test: the script runs on Node as it does on Bun : https://github.com/SpecDriven/specdriven-app/blob/main/tests/codeRepoHooks.test.ts#L324 ]
+
+## S11: A Claude Code session is asked for the specs its code is missing @v1 [proposed]
+
+- Given: a code repo with **Look for missing specs when a session ends** on
+- When: Claude stops, and the branch added exported functions or classes, HTTP
+  routes or new files that no scenario describes
+- Then: Claude is handed the list and asked to write the specs before it
+  finishes, with the features each one may belong in and how specs are written
+- and behaviour counts as described when a scenario links a test file that
+  names it
+- and code that was only changed or moved is not on the list
+- and Claude may answer that something needs no spec: a session is asked about
+  each item once, and later only about what is new since
+- and Java, Kotlin, JavaScript, TypeScript, Python and Go are read
+- and a session in a git worktree finds the same specs
+- and nothing is said where the specs are not on the computer, or with
+  `SPECDRIVEN_HOOKS=off`
+
+[test: behaviour no scenario describes is handed back as specs to write, once a session : https://github.com/SpecDriven/specdriven-app/blob/main/tests/codeRepoHooks.test.ts#L283 ]
+[test: a session that adds nothing ends without a word : https://github.com/SpecDriven/specdriven-app/blob/main/tests/codeRepoHooks.test.ts#L240 ]
+[test: new behaviour is what each language offers the rest of the program, and the routes it serves : https://github.com/SpecDriven/specdriven-app/blob/main/tests/codeRepoHooks.test.ts#L165 ]
+[test: tests and sources are told apart by path, and built or hidden files are neither : https://github.com/SpecDriven/specdriven-app/blob/main/tests/codeRepoHooks.test.ts#L180 ]
+[test: a changed line that reads like a diff header is content : https://github.com/SpecDriven/specdriven-app/blob/main/tests/codeRepoHooks.test.ts#L190 ]
+[test: a worktree finds the specs beside the main checkout, and another repository is not looked at : https://github.com/SpecDriven/specdriven-app/blob/main/tests/codeRepoHooks.test.ts#L302 ]
+[test: the hooks are silent when switched off for a session, and where the specs are not checked out : https://github.com/SpecDriven/specdriven-app/blob/main/tests/codeRepoHooks.test.ts#L316 ]
+
+## S12: A Claude Code session keeps the tests linked to the specs @v1 [proposed]
+
+- Given: a code repo with **Keep tests linked to specs** on
+- When: Claude edits a test file and a linked test moves, within the file or
+  to another one
+- Then: the link in the scenario is re-anchored to where the test is now
+- When: Claude stops, and the branch added tests no scenario links to
+- Then: Claude is handed the list and asked to link each from the scenario it
+  verifies, or to say why it has none, once a session for each test
+- and a link whose test was renamed or deleted is reported until it is fixed
+- and links into other repositories are left alone
+
+[test: a new test must be linked from a scenario before the session ends : https://github.com/SpecDriven/specdriven-app/blob/main/tests/codeRepoHooks.test.ts#L248 ]
+[test: links follow a test that moved, and one whose test is gone is reported : https://github.com/SpecDriven/specdriven-app/blob/main/tests/codeRepoHooks.test.ts#L264 ]
+[test: links into this repo are found on any ref, outside code, whatever the default branch is called : https://github.com/SpecDriven/specdriven-app/blob/main/tests/codeRepoHooks.test.ts#L197 ]
