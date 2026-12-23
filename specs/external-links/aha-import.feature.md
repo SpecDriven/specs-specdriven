@@ -39,17 +39,17 @@ again into the feature it made.
 - and the key is kept on this device only: an owner-only file, or the OS
   key store in the desktop app — never settings.yaml or the data repo
 
-[test: a key Aha! accepts is kept, owner-only, and listed without the key : https://github.com/SpecDriven/specdriven-app/blob/main/tests/ahaImport.test.ts#L167 ]
-[test: a key Aha! refuses, or that signs in as nobody, is not kept : https://github.com/SpecDriven/specdriven-app/blob/main/tests/ahaImport.test.ts#L177 ]
-[test: a blank key or a url that is no site is refused before Aha! is asked : https://github.com/SpecDriven/specdriven-app/blob/main/tests/ahaImport.test.ts#L187 ]
-[test: a saved key replaces the site's last one, and can be removed : https://github.com/SpecDriven/specdriven-app/blob/main/tests/ahaImport.test.ts#L193 ]
-[test: lists each site with who its key signs in as, never the key, each with Remove : https://github.com/SpecDriven/specdriven-app/blob/main/tests/ahaDialogs.test.tsx#L59 ]
-[test: offers the url and key fields, the key as a password : https://github.com/SpecDriven/specdriven-app/blob/main/tests/ahaDialogs.test.tsx#L67 ]
+[test: a key Aha! accepts is kept, owner-only, and listed without the key : https://github.com/SpecDriven/plugins/blob/main/plugins/import-specs/test/ahaImport.test.ts#L168 ]
+[test: a key Aha! refuses, or that signs in as nobody, is not kept : https://github.com/SpecDriven/plugins/blob/main/plugins/import-specs/test/ahaImport.test.ts#L178 ]
+[test: a blank key or a url that is no site is refused before Aha! is asked : https://github.com/SpecDriven/plugins/blob/main/plugins/import-specs/test/ahaImport.test.ts#L188 ]
+[test: a saved key replaces the site's last one, and can be removed : https://github.com/SpecDriven/plugins/blob/main/plugins/import-specs/test/ahaImport.test.ts#L194 ]
+[test: lists each site with who its key signs in as, never the key, each with Remove : https://github.com/SpecDriven/plugins/blob/main/plugins/import-specs/test/ahaDialogs.test.tsx#L59 ]
+[test: offers the url and key fields, the key as a password : https://github.com/SpecDriven/plugins/blob/main/plugins/import-specs/test/ahaDialogs.test.tsx#L67 ]
 [test: is the origin of the site url, or of any record url of it : https://github.com/SpecDriven/specdriven-app/blob/main/tests/ahaUrl.test.ts#L82 ]
 [test: two urls are the same site by origin, whatever the case : https://github.com/SpecDriven/specdriven-app/blob/main/tests/ahaUrl.test.ts#L88 ]
 [test: each kind keeps its own file, and a kind gives the same store every time : https://github.com/SpecDriven/specdriven-app/blob/main/tests/persistence/siteTokens.test.ts#L122 ]
 [test: two tokens saved at the same moment are both kept : https://github.com/SpecDriven/specdriven-app/blob/main/tests/persistence/siteTokens.test.ts#L180 ]
-[test: one kind's tokens are not another's : https://github.com/SpecDriven/specdriven-app/blob/main/tests/siteTokens.test.ts#L68 ]
+[test: one kind's tokens are not another's : https://github.com/SpecDriven/specdriven-app/blob/main/tests/siteTokens.test.ts#L74 ]
 
 ## S2: Import a feature by its url @v1 [proposed]
 
@@ -70,13 +70,13 @@ again into the feature it made.
 
 [test: names the site and the record, be it a feature, an epic, a requirement or an idea : https://github.com/SpecDriven/specdriven-app/blob/main/tests/ahaUrl.test.ts#L16 ]
 [test: is built the way Aha! shows it : https://github.com/SpecDriven/specdriven-app/blob/main/tests/ahaUrl.test.ts#L54 ]
-[test: creates the feature in the chosen folder from the Aha! record, its requirements as scenarios : https://github.com/SpecDriven/specdriven-app/blob/main/tests/ahaImport.test.ts#L257 ]
-[test: a bare reference number is read against the site named with it : https://github.com/SpecDriven/specdriven-app/blob/main/tests/ahaImport.test.ts#L314 ]
-[test: a name is one line with no folder separator; an empty one is the reference number : https://github.com/SpecDriven/specdriven-app/blob/main/tests/ahaImport.test.ts#L385 ]
-[test: the status and release ride on the import line when Aha! gives them : https://github.com/SpecDriven/specdriven-app/blob/main/tests/ahaImport.test.ts#L420 ]
-[test: a modal dialog with the feature url, the two scopes and Import : https://github.com/SpecDriven/specdriven-app/blob/main/tests/ahaDialogs.test.tsx#L18 ]
-[test: Import waits for a feature url on a site with a key, and says what is missing : https://github.com/SpecDriven/specdriven-app/blob/main/tests/ahaDialogs.test.tsx#L34 ]
-[test: a site to read a bare reference number against is offered only with several keys : https://github.com/SpecDriven/specdriven-app/blob/main/tests/ahaDialogs.test.tsx#L48 ]
+[test: creates the feature in the chosen folder from the Aha! record, its requirements as scenarios : https://github.com/SpecDriven/plugins/blob/main/plugins/import-specs/test/ahaImport.test.ts#L258 ]
+[test: a bare reference number is read against the site named with it : https://github.com/SpecDriven/plugins/blob/main/plugins/import-specs/test/ahaImport.test.ts#L315 ]
+[test: a name is one line with no folder separator; an empty one is the reference number : https://github.com/SpecDriven/plugins/blob/main/plugins/import-specs/test/ahaImport.test.ts#L386 ]
+[test: the status and release ride on the import line when Aha! gives them : https://github.com/SpecDriven/plugins/blob/main/plugins/import-specs/test/ahaImport.test.ts#L421 ]
+[test: a modal dialog with the feature url, the two scopes and Import : https://github.com/SpecDriven/plugins/blob/main/plugins/import-specs/test/ahaDialogs.test.tsx#L18 ]
+[test: Import waits for a feature url on a site with a key, and says what is missing : https://github.com/SpecDriven/plugins/blob/main/plugins/import-specs/test/ahaDialogs.test.tsx#L34 ]
+[test: a site to read a bare reference number against is offered only with several keys : https://github.com/SpecDriven/plugins/blob/main/plugins/import-specs/test/ahaDialogs.test.tsx#L48 ]
 [test: reads the reference in any case, with a trailing slash, and on a loopback stub : https://github.com/SpecDriven/specdriven-app/blob/main/tests/ahaUrl.test.ts#L34 ]
 [test: is not a site url, a list url, a non-url or another scheme : https://github.com/SpecDriven/specdriven-app/blob/main/tests/ahaUrl.test.ts#L46 ]
 [test: is read against the chosen site, its kind from its shape : https://github.com/SpecDriven/specdriven-app/blob/main/tests/ahaUrl.test.ts#L62 ]
@@ -96,10 +96,10 @@ again into the feature it made.
   their own endpoint
 - and "Description only" leaves the requirements out
 
-[test: the feature links its Aha! record and each scenario its requirement, on the document only : https://github.com/SpecDriven/specdriven-app/blob/main/tests/ahaImport.test.ts#L287 ]
-[test: description only leaves the requirements out : https://github.com/SpecDriven/specdriven-app/blob/main/tests/ahaImport.test.ts#L303 ]
-[test: requirements the feature answer lists without descriptions are read from their own endpoint : https://github.com/SpecDriven/specdriven-app/blob/main/tests/ahaImport.test.ts#L322 ]
-[test: a requirement's name loses what the heading syntax would misread, and repeats are told apart : https://github.com/SpecDriven/specdriven-app/blob/main/tests/ahaImport.test.ts#L393 ]
+[test: the feature links its Aha! record and each scenario its requirement, on the document only : https://github.com/SpecDriven/plugins/blob/main/plugins/import-specs/test/ahaImport.test.ts#L288 ]
+[test: description only leaves the requirements out : https://github.com/SpecDriven/plugins/blob/main/plugins/import-specs/test/ahaImport.test.ts#L304 ]
+[test: requirements the feature answer lists without descriptions are read from their own endpoint : https://github.com/SpecDriven/plugins/blob/main/plugins/import-specs/test/ahaImport.test.ts#L323 ]
+[test: a requirement's name loses what the heading syntax would misread, and repeats are told apart : https://github.com/SpecDriven/plugins/blob/main/plugins/import-specs/test/ahaImport.test.ts#L394 ]
 
 ## S4: The feature links its Aha! record @v1 [proposed]
 
@@ -113,7 +113,7 @@ again into the feature it made.
 - and when the links cannot be written the feature is still there, and the
   answer says so
 
-[test: the feature links its Aha! record and each scenario its requirement, on the document only : https://github.com/SpecDriven/specdriven-app/blob/main/tests/ahaImport.test.ts#L287 ]
+[test: the feature links its Aha! record and each scenario its requirement, on the document only : https://github.com/SpecDriven/plugins/blob/main/plugins/import-specs/test/ahaImport.test.ts#L288 ]
 
 ## S5: Descriptions come in as markdown @v1 [proposed]
 
@@ -129,7 +129,7 @@ again into the feature it made.
   would start a scenario, a test link or a ticket link is escaped, and a
   "Tests" heading is demoted
 
-[test: a description keeps nothing the feature parser would lift out of it : https://github.com/SpecDriven/specdriven-app/blob/main/tests/ahaImport.test.ts#L409 ]
+[test: a description keeps nothing the feature parser would lift out of it : https://github.com/SpecDriven/plugins/blob/main/plugins/import-specs/test/ahaImport.test.ts#L410 ]
 [test: paragraphs are separated by a blank line, a br breaks the line inside one : https://github.com/SpecDriven/specdriven-app/blob/main/tests/html.test.ts#L11 ]
 [test: every level is demoted to at least three hashes, deeper ones kept : https://github.com/SpecDriven/specdriven-app/blob/main/tests/html.test.ts#L35 ]
 [test: an h2 named like a scenario never becomes a scenario heading : https://github.com/SpecDriven/specdriven-app/blob/main/tests/html.test.ts#L41 ]
@@ -172,9 +172,9 @@ again into the feature it made.
 - and the hosted app, which keeps no device secrets, offers none of this:
   no Aha! section in Settings, and the routes refuse
 
-[test: what cannot be imported says why : https://github.com/SpecDriven/specdriven-app/blob/main/tests/ahaImport.test.ts#L332 ]
-[test: a key Aha! no longer accepts is reported as such : https://github.com/SpecDriven/specdriven-app/blob/main/tests/ahaImport.test.ts#L356 ]
-[test: the hosted app refuses Aha! altogether : https://github.com/SpecDriven/specdriven-app/blob/main/tests/ahaImport.test.ts#L364 ]
+[test: what cannot be imported says why : https://github.com/SpecDriven/plugins/blob/main/plugins/import-specs/test/ahaImport.test.ts#L333 ]
+[test: a key Aha! no longer accepts is reported as such : https://github.com/SpecDriven/plugins/blob/main/plugins/import-specs/test/ahaImport.test.ts#L357 ]
+[test: the hosted app refuses Aha! altogether : https://github.com/SpecDriven/plugins/blob/main/plugins/import-specs/test/ahaImport.test.ts#L365 ]
 
 ## S7: Import from Aha! is switched on in Settings @v1 [proposed]
 
@@ -191,6 +191,6 @@ again into the feature it made.
 - and a switch turned on before the import was a plugin is still on, and
   once switched off it stays off after a restart
 
-[test: is off until switched on, and off is kept as off : https://github.com/SpecDriven/specdriven-app/blob/main/tests/ahaImport.test.ts#L209 ]
-[test: while off the import is refused before Aha! is asked, and the keys stay : https://github.com/SpecDriven/specdriven-app/blob/main/tests/ahaImport.test.ts#L242 ]
-[test: the switch from before the plugin is taken over once, and a later switch-off holds : https://github.com/SpecDriven/specdriven-app/blob/main/tests/ahaImport.test.ts#L224 ]
+[test: is off until switched on, and off is kept as off : https://github.com/SpecDriven/plugins/blob/main/plugins/import-specs/test/ahaImport.test.ts#L210 ]
+[test: while off the import is refused before Aha! is asked, and the keys stay : https://github.com/SpecDriven/plugins/blob/main/plugins/import-specs/test/ahaImport.test.ts#L243 ]
+[test: the switch from before the plugin is taken over once, and a later switch-off holds : https://github.com/SpecDriven/plugins/blob/main/plugins/import-specs/test/ahaImport.test.ts#L225 ]

@@ -30,7 +30,7 @@ A plugin says in its manifest that it requires the service (`requires: { "ai": "
 [test: every use follows the default, and a use with a pick of its own follows that : https://github.com/SpecDriven/specdriven-app/blob/main/tests/aiService.test.ts#L125 ]
 [test: a change in the settings is followed at the next call, with nothing declared again : https://github.com/SpecDriven/specdriven-app/blob/main/tests/aiService.test.ts#L153 ]
 [test: the estimate asks the agent Settings → AI names, no longer Claude alone : https://github.com/SpecDriven/specdriven-app/blob/main/tests/estimate.test.ts#L165 ]
-[test: with no agent named the import asks the one Settings → AI keeps for it, on its model : https://github.com/SpecDriven/specdriven-app/blob/main/tests/jiraImport.test.ts#L245 ]
+[test: with no agent named the import asks the one Settings → AI keeps for it, on its model : https://github.com/SpecDriven/plugins/blob/main/plugins/import-specs/test/importRoutes.test.ts#L247 ]
 
 ## S3: A pick whose agent is gone is passed over @v1 [proposed]
 
@@ -75,9 +75,9 @@ A plugin says in its manifest that it requires the service (`requires: { "ai": "
 [test: the section says so where nothing answers, where the service is off, and while it loads : https://github.com/SpecDriven/specdriven-app/blob/main/tests/aiSettings.test.tsx#L177 ]
 [test: a row's words name who answers, the default and the first that answers : https://github.com/SpecDriven/specdriven-app/blob/main/tests/aiSettings.test.tsx#L187 ]
 [test: a pick whose connection is gone stays on show, and a model is offered for an agent only once it is picked : https://github.com/SpecDriven/specdriven-app/blob/main/tests/aiSettings.test.tsx#L214 ]
-[test: a menu in Settings → AI keeps its pick through the route, and null goes back to the default : https://github.com/SpecDriven/specdriven-app/blob/main/tests/aiSettings.test.tsx#L393 ]
-[test: a refused pick is said under the rows in the route's words : https://github.com/SpecDriven/specdriven-app/blob/main/tests/aiSettings.test.tsx#L492 ]
-[test: a plugin's own field asks the service once as it mounts and follows a change made elsewhere : https://github.com/SpecDriven/specdriven-app/blob/main/tests/aiSettings.test.tsx#L414 ]
+[test: a menu in Settings → AI keeps its pick through the route, and null goes back to the default : https://github.com/SpecDriven/specdriven-app/blob/main/tests/aiSettings.test.tsx#L412 ]
+[test: a refused pick is said under the rows in the route's words : https://github.com/SpecDriven/specdriven-app/blob/main/tests/aiSettings.test.tsx#L511 ]
+[test: a plugin's own field asks the service once as it mounts and follows a change made elsewhere : https://github.com/SpecDriven/specdriven-app/blob/main/tests/aiSettings.test.tsx#L433 ]
 
 ## S6: A dialog that asks a model starts on what Settings keeps @v1 [proposed]
 
@@ -88,10 +88,10 @@ A plugin says in its manifest that it requires the service (`requires: { "ai": "
 - Then: the request names it, and it is kept in Settings → AI for that dialog's use — for Extract specs, for the drafting, the regrouping and the linking alike — so the dialog starts there next time, on any browser of this device
 - and a run already under way goes on with the agent and model it was started with
 
-[test: the dialog starts on the agent and model Settings → AI keeps for its use : https://github.com/SpecDriven/specdriven-app/blob/main/tests/aiSettings.test.tsx#L300 ]
-[test: a dialog whose use has no pick of its own starts on the default : https://github.com/SpecDriven/specdriven-app/blob/main/tests/aiSettings.test.tsx#L320 ]
-[test: an agent picked in a dialog is kept for the dialog's use, not in the browser : https://github.com/SpecDriven/specdriven-app/blob/main/tests/aiSettings.test.tsx#L507 ]
-[test: the extract dialog's agent answers the drafting, the regrouping and the linking : https://github.com/SpecDriven/specdriven-app/blob/main/tests/aiSettings.test.tsx#L522 ]
+[test: the dialog starts on the agent and model Settings → AI keeps for its use : https://github.com/SpecDriven/specdriven-app/blob/main/tests/aiSettings.test.tsx#L319 ]
+[test: a dialog whose use has no pick of its own starts on the default : https://github.com/SpecDriven/specdriven-app/blob/main/tests/aiSettings.test.tsx#L339 ]
+[test: an agent picked in a dialog is kept for the dialog's use, not in the browser : https://github.com/SpecDriven/specdriven-app/blob/main/tests/aiSettings.test.tsx#L526 ]
+[test: the extract dialog's agent answers the drafting, the regrouping and the linking : https://github.com/SpecDriven/specdriven-app/blob/main/tests/aiSettings.test.tsx#L539 ]
 [test: the pick a call names comes before the ones kept, and its model goes with it : https://github.com/SpecDriven/specdriven-app/blob/main/tests/aiService.test.ts#L165 ]
 
 ## S7: An agent the browser remembered becomes the default once @v1 [proposed]
@@ -101,7 +101,7 @@ A plugin says in its manifest that it requires the service (`requires: { "ai": "
 - Then: that agent becomes the default in Settings → AI, when it is still offered, and the browser's memory is dropped
 - Otherwise: with a default already set the memory is dropped and changes nothing
 
-[test: an agent the browser remembered becomes the default once, and is forgotten there : https://github.com/SpecDriven/specdriven-app/blob/main/tests/aiSettings.test.tsx#L553 ]
+[test: an agent the browser remembered becomes the default once, and is forgotten there : https://github.com/SpecDriven/specdriven-app/blob/main/tests/aiSettings.test.tsx#L570 ]
 
 ## S8: The service is part of the app @v1 [proposed]
 
@@ -204,7 +204,7 @@ A plugin says in its manifest that it requires the service (`requires: { "ai": "
 [test: the routes add, list, check and remove a server, and a failing server answers with what it said : https://github.com/SpecDriven/specdriven-app/blob/main/tests/aiEndpoints.test.ts#L826 ]
 [test: the form says whether what a use asks would leave this device : https://github.com/SpecDriven/specdriven-app/blob/main/tests/aiSettings.test.tsx#L272 ]
 [test: with no agent installed the section still offers to add a server : https://github.com/SpecDriven/specdriven-app/blob/main/tests/aiSettings.test.tsx#L283 ]
-[test: a server is added with its key from the form, checked and removed through the routes : https://github.com/SpecDriven/specdriven-app/blob/main/tests/aiSettings.test.tsx#L438 ]
+[test: a server is added with its key from the form, checked and removed through the routes : https://github.com/SpecDriven/specdriven-app/blob/main/tests/aiSettings.test.tsx#L457 ]
 
 ## S15: An Anthropic server is handed to Claude Code where it is picked for it @v1 [proposed]
 

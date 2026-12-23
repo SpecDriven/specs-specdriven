@@ -74,7 +74,7 @@ a scenario still carries one.
 [test: sets the tickets, answering with the editor's view : https://github.com/SpecDriven/specdriven-app/blob/main/tests/featureTickets.test.ts#L142 ]
 [test: lists the tickets as links with a remove button each, and an add row with the count : https://github.com/SpecDriven/specdriven-app/blob/main/tests/ticketLinkField.test.tsx#L12 ]
 [test: at five the add row gives way to the count and how to make room : https://github.com/SpecDriven/specdriven-app/blob/main/tests/ticketLinkField.test.tsx#L35 ]
-[test: the Jira issues as tickets, the sources under the title, each scenario proposed and numbered in the agent's order, with its body and where it came from : https://github.com/SpecDriven/specdriven-app/blob/main/tests/jiraWikiImportPlan.test.ts#L139 ]
+[test: the Jira issues as tickets, the sources under the title, each scenario proposed and numbered in the agent's order, with its body and where it came from : https://github.com/SpecDriven/plugins/blob/main/plugins/import-specs/test/importPlan.test.ts#L139 ]
 [test: with Publish external links off the file stays bare and the view still has them : https://github.com/SpecDriven/specdriven-app/blob/main/tests/featureTickets.test.ts#L88 ]
 [test: the description and the rest of the feature survive, since the server's fresh view is what is saved : https://github.com/SpecDriven/specdriven-app/blob/main/tests/featureTickets.test.ts#L97 ]
 [test: a malformed body, a non-http url, a sixth and a repeat are 400s with a reason : https://github.com/SpecDriven/specdriven-app/blob/main/tests/featureTickets.test.ts#L152 ]
