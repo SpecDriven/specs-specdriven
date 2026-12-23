@@ -1064,3 +1064,25 @@ one by hand.
 [test: a server half the image names runs in the worker, and one it does not name is refused : https://github.com/SpecDriven/specdriven-app/blob/main/tests/imagePlugins.test.ts#L213 ]
 [test: a list of server halves that cannot be read allows none : https://github.com/SpecDriven/specdriven-app/blob/main/tests/imagePlugins.test.ts#L239 ]
 [test: a release whose row allows its server half is taken in, and named for the workers : https://github.com/SpecDriven/specdriven-app/blob/main/tests/imagePluginRelease.test.ts#L100 ]
+
+## S44: A plugin takes a tool's links as its own @v1 [proposed]
+
+- Given: a plugin that is on in the open folder and claims a tool, as qTest's does with links written `[qTest:TC-42](url)`
+- When: a feature is open
+- Then: the plugin's own chip stands in the feature's header, and its own field in the scenario editor
+- and a scenario's card shows the link under that tool, opening in a new tab
+- and the plugin can link the feature, link the scenario or remove either link; the ticket and every other link stay as they are, and the link lands in the `.feature.md` like any other
+- and a field with something typed that is no link yet stops Propose and Publish, and shows why
+- and the app's own qTest chip and field step aside for a plugin that claims qTest, and are back when it is switched off
+- Otherwise: a ticket entered under that tool, or the tool named as the project management tool, is refused with the plugin's reason
+- and with the plugin off, nothing is refused on its behalf, and a file reads the same whether it is on or off
+
+[test: the plugin's chip takes the place of the app's own, and saves and removes the feature's link : https://github.com/SpecDriven/specdriven-app/blob/main/tests/linkPrograms.test.tsx#L248 ]
+[test: the plugin's field makes the scenario's link, and a half-filled one stops Publish with its reason : https://github.com/SpecDriven/specdriven-app/blob/main/tests/linkPrograms.test.tsx#L266 ]
+[test: a ticket can't go under the plugin's tool, and without the plugin the app's own chip and field are back : https://github.com/SpecDriven/specdriven-app/blob/main/tests/linkPrograms.test.tsx#L295 ]
+[test: is read by the tool's name, whatever its case, on a feature and on a scenario : https://github.com/SpecDriven/specdriven-app/blob/main/tests/programLinks.test.ts#L29 ]
+[test: is set, replaced and cleared with every other link left alone, and the file round-trips : https://github.com/SpecDriven/specdriven-app/blob/main/tests/programLinks.test.ts#L38 ]
+[test: is refused when it is no link, or another tool's, or the scenario's one ticket is : https://github.com/SpecDriven/specdriven-app/blob/main/tests/programLinks.test.ts#L53 ]
+[test: answers by name, for the folders the plugin is on in, until it is taken away : https://github.com/SpecDriven/specdriven-app/blob/main/tests/programLinks.test.ts#L63 ]
+[test: a claimed tool is neither the project management tool nor a ticket's, with the plugin's sentence : https://github.com/SpecDriven/specdriven-app/blob/main/tests/programLinks.test.ts#L118 ]
+[test: a plugin's record is kept with the feature, out of the file, and one there is no place for is refused : https://github.com/SpecDriven/specdriven-app/blob/main/tests/programLinks.test.ts#L130 ]
