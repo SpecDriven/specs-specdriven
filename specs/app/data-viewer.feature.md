@@ -26,9 +26,9 @@ repo.
 - and a chunk that could not be applied is named, never fatal
 
 [test: loadRawDoc reads a pre-v3 document as written, lists its chunks and skips a corrupt one : https://github.com/SpecDriven/specdriven-app/blob/main/tests/automerge/automergeStore.test.ts#L305 ]
-[test: readDoc returns what is on disk with its chunk files : https://github.com/SpecDriven/specdriven-app/blob/main/tests/dataViewer.test.ts#L222 ]
+[test: readDoc returns what is on disk with its chunk files : https://github.com/SpecDriven/specdriven-app/blob/main/tests/dataViewer.test.ts#L226 ]
 [test: sourceFileOf maps a store directory back to its data repo file : https://github.com/SpecDriven/specdriven-app/blob/main/tests/automerge/automergeStore.test.ts#L344 ]
-[test: keep answering while the data is newer than the app : https://github.com/SpecDriven/specdriven-app/blob/main/tests/dataViewer.test.ts#L322 ]
+[test: keep answering while the data is newer than the app : https://github.com/SpecDriven/specdriven-app/blob/main/tests/dataViewer.test.ts#L326 ]
 [test: an unreadable chunk is skipped and named, and the rest still loads : https://github.com/SpecDriven/specdriven-app/blob/main/tests/persistence/docStore.test.ts#L72 ]
 
 ## S2: A document's history lists its changes newest first @v1 [proposed]
@@ -39,7 +39,7 @@ repo.
   each with its hash, time, actor, sequence number, message and op count,
   fifty at a time with "Load older"
 
-[test: history lists the changes newest first, and a change shows the document then and its patches : https://github.com/SpecDriven/specdriven-app/blob/main/tests/dataViewer.test.ts#L237 ]
+[test: history lists the changes newest first, and a change shows the document then and its patches : https://github.com/SpecDriven/specdriven-app/blob/main/tests/dataViewer.test.ts#L241 ]
 [test: lists the tables, sorts and filters through the server, opens a row, its document and its history : https://github.com/SpecDriven/specdriven-app/blob/main/tests/dataPage.test.tsx#L220 ]
 
 ## S3: A row opens as a tree and leads to its document @v1 [proposed]
@@ -65,7 +65,7 @@ repo.
 - and the first change, having no parents, says so instead of listing every
   value as a patch
 
-[test: history lists the changes newest first, and a change shows the document then and its patches : https://github.com/SpecDriven/specdriven-app/blob/main/tests/dataViewer.test.ts#L237 ]
+[test: history lists the changes newest first, and a change shows the document then and its patches : https://github.com/SpecDriven/specdriven-app/blob/main/tests/dataViewer.test.ts#L241 ]
 [test: changes and patches read as lines : https://github.com/SpecDriven/specdriven-app/blob/main/tests/dataPage.test.tsx#L175 ]
 
 ## S5: Rows are filtered, sorted and paged on the server @v1 [proposed]
@@ -78,9 +78,9 @@ repo.
   a hundred at a time, and the toolbar says "1–100 of 1,431"
 - and a column the table does not have is refused
 
-[test: queryRows filters over scalar and nested cells, sorts, and pages : https://github.com/SpecDriven/specdriven-app/blob/main/tests/dataViewer.test.ts#L193 ]
-[test: readTable serves a page and refuses a column it does not have : https://github.com/SpecDriven/specdriven-app/blob/main/tests/dataViewer.test.ts#L211 ]
-[test: serve tables, rows, a document, its history and a change : https://github.com/SpecDriven/specdriven-app/blob/main/tests/dataViewer.test.ts#L276 ]
+[test: queryRows filters over scalar and nested cells, sorts, and pages : https://github.com/SpecDriven/specdriven-app/blob/main/tests/dataViewer.test.ts#L197 ]
+[test: readTable serves a page and refuses a column it does not have : https://github.com/SpecDriven/specdriven-app/blob/main/tests/dataViewer.test.ts#L215 ]
+[test: serve tables, rows, a document, its history and a change : https://github.com/SpecDriven/specdriven-app/blob/main/tests/dataViewer.test.ts#L280 ]
 [test: urls leave defaults out : https://github.com/SpecDriven/specdriven-app/blob/main/tests/dataPage.test.tsx#L153 ]
 [test: counts carry thousands separators in the table list, the store and the toolbar : https://github.com/SpecDriven/specdriven-app/blob/main/tests/dataPage.test.tsx#L328 ]
 
@@ -100,14 +100,14 @@ repo.
 - and a save made here is seen by the next request; "Rescan" reads the
   store again regardless
 
-[test: every table lists its rows, from documents loaded as they are on disk : https://github.com/SpecDriven/specdriven-app/blob/main/tests/dataViewer.test.ts#L122 ]
-[test: specs are flattened with their feature, publishedBody read as text, nested values wrapped : https://github.com/SpecDriven/specdriven-app/blob/main/tests/dataViewer.test.ts#L139 ]
-[test: the documents table carries identity, heads, chunks and sizes : https://github.com/SpecDriven/specdriven-app/blob/main/tests/dataViewer.test.ts#L155 ]
-[test: the testing document's maps and a plugin's document become rows : https://github.com/SpecDriven/specdriven-app/blob/main/tests/dataViewer.test.ts#L170 ]
-[test: Data has its own url : https://github.com/SpecDriven/specdriven-app/blob/main/tests/route.test.ts#L340 ]
+[test: every table lists its rows, from documents loaded as they are on disk : https://github.com/SpecDriven/specdriven-app/blob/main/tests/dataViewer.test.ts#L126 ]
+[test: specs are flattened with their feature, publishedBody read as text, nested values wrapped : https://github.com/SpecDriven/specdriven-app/blob/main/tests/dataViewer.test.ts#L143 ]
+[test: the documents table carries identity, heads, chunks and sizes : https://github.com/SpecDriven/specdriven-app/blob/main/tests/dataViewer.test.ts#L159 ]
+[test: the testing document's maps and a plugin's document become rows : https://github.com/SpecDriven/specdriven-app/blob/main/tests/dataViewer.test.ts#L174 ]
+[test: Data has its own url : https://github.com/SpecDriven/specdriven-app/blob/main/tests/route.test.ts#L310 ]
 [test: listDocDirs finds every document directory and nothing else : https://github.com/SpecDriven/specdriven-app/blob/main/tests/automerge/automergeStore.test.ts#L296 ]
-[test: a local save is seen by the next request : https://github.com/SpecDriven/specdriven-app/blob/main/tests/dataViewer.test.ts#L262 ]
-[test: a plugin's own folder is a document, not an event model : https://github.com/SpecDriven/specdriven-app/blob/main/tests/dataViewer.test.ts#L184 ]
+[test: a local save is seen by the next request : https://github.com/SpecDriven/specdriven-app/blob/main/tests/dataViewer.test.ts#L266 ]
+[test: a plugin's own folder is a document, not an event model : https://github.com/SpecDriven/specdriven-app/blob/main/tests/dataViewer.test.ts#L188 ]
 
 ## S7: The viewer never writes and never leaves the store @v1 [proposed]
 
@@ -118,4 +118,4 @@ repo.
   compacts a document
 
 [test: loadRawDoc stays inside the store : https://github.com/SpecDriven/specdriven-app/blob/main/tests/automerge/automergeStore.test.ts#L335 ]
-[test: refuse what is not a table, a column, a store path or a change hash : https://github.com/SpecDriven/specdriven-app/blob/main/tests/dataViewer.test.ts#L305 ]
+[test: refuse what is not a table, a column, a store path or a change hash : https://github.com/SpecDriven/specdriven-app/blob/main/tests/dataViewer.test.ts#L309 ]

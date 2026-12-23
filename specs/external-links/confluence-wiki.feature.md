@@ -576,7 +576,7 @@ who publishes from the repo.
 - and neither the hosted app nor the demo installs anything this way
 
 [test: Confluence on from when it was built in — by its old switch, or on a folder's list — installs it, once : https://github.com/SpecDriven/specdriven-app/blob/main/tests/retiredAutoInstall.test.ts#L172 ]
-[test: a start with Confluence on from when it was built in installs it, mounts it and reads wiki pages for the import again : https://github.com/SpecDriven/specdriven-app/blob/main/tests/retiredAutoInstall.test.ts#L397 ]
-[test: an app that never had Confluence on installs nothing, and lists no Confluence plugin : https://github.com/SpecDriven/specdriven-app/blob/main/tests/retiredAutoInstall.test.ts#L441 ]
+[test: a start with Confluence on from when it was built in installs it, mounts it and reads wiki pages for the import again : https://github.com/SpecDriven/specdriven-app/blob/main/tests/retiredAutoInstall.test.ts#L413 ]
+[test: an app that never had Confluence on installs nothing, and lists no Confluence plugin : https://github.com/SpecDriven/specdriven-app/blob/main/tests/retiredAutoInstall.test.ts#L457 ]
 [test: a marketplace that cannot be reached, or a failed install, means another try next start : https://github.com/SpecDriven/specdriven-app/blob/main/tests/retiredAutoInstall.test.ts#L122 ]
 [test: a token saved while Confluence was built in is still listed : https://github.com/SpecDriven/plugins/blob/main/plugins/confluence/test/confluencePublish.test.ts#L815 ]

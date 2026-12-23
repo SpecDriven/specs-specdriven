@@ -35,7 +35,7 @@ SpecDriven, the agents it starts and the folders it fills can take a lot of a co
 [test: a tiny group still shows in the bar; nothing at all is empty : https://github.com/SpecDriven/specdriven-app/blob/main/tests/resourcesPanel.test.tsx#L218 ]
 [test: sizes read as people read them : https://github.com/SpecDriven/specdriven-app/blob/main/tests/resourcesPanel.test.tsx#L210 ]
 [test: lists the entries, searches through the server and saves verbosity : https://github.com/SpecDriven/specdriven-app/blob/main/tests/observabilityPage.test.tsx#L194 ]
-[test: resource routes match by method : https://github.com/SpecDriven/specdriven-app/blob/main/tests/api.test.ts#L259 ]
+[test: resource routes match by method : https://github.com/SpecDriven/specdriven-app/blob/main/tests/api.test.ts#L235 ]
 
 ## S2: See how much disk each place takes and the free space @v1 [proposed]
 
