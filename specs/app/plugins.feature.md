@@ -1042,15 +1042,19 @@ one by hand.
 - and one the person switches off stays off
 - and their browser halves are served from the image, with no copy in the person's folder
 - and each is the release the app names, by version and checksum: one that cannot be downloaded, or is not that release, stops the image from being built
-- Otherwise: a plugin with a server half is refused with the reason, and its code is not run
+- and a plugin with a server half runs whole when the operator allowed that release's server half
+- Otherwise: a plugin with a server half that was not allowed is refused with the reason, and its code is not run
 - and no other plugin folder is read: not the person's own, the data folder's, nor one the settings name
 
 [test: a hosted worker serves the image's plugins from where they lie, and reads no other folder : https://github.com/SpecDriven/specdriven-app/blob/main/tests/imagePlugins.test.ts#L83 ]
 [test: a plugin with a server half is refused in the hosted app, and its code is not run : https://github.com/SpecDriven/specdriven-app/blob/main/tests/imagePlugins.test.ts#L119 ]
 [test: the image's folder is a hosted worker's alone, and only as a full path : https://github.com/SpecDriven/specdriven-app/blob/main/tests/imagePlugins.test.ts#L131 ]
-[test: a worker the gateway starts has the image's plugins : https://github.com/SpecDriven/specdriven-app/blob/main/tests/imagePlugins.test.ts#L166 ]
-[test: a confined worker reads the image's plugins under the app's folder : https://github.com/SpecDriven/specdriven-app/blob/main/tests/imagePlugins.test.ts#L176 ]
-[test: a pinned release is downloaded at its commit and unpacked into a folder of its own : https://github.com/SpecDriven/specdriven-app/blob/main/tests/imagePluginRelease.test.ts#L48 ]
-[test: a release that is not the pinned one stops the image's build, with nothing unpacked : https://github.com/SpecDriven/specdriven-app/blob/main/tests/imagePluginRelease.test.ts#L61 ]
-[test: a release a worker would refuse stops the image's build : https://github.com/SpecDriven/specdriven-app/blob/main/tests/imagePluginRelease.test.ts#L68 ]
-[test: the image takes them in where its workers look, and Excalidraw is one : https://github.com/SpecDriven/specdriven-app/blob/main/tests/imagePluginRelease.test.ts#L81 ]
+[test: a worker the gateway starts has the image's plugins : https://github.com/SpecDriven/specdriven-app/blob/main/tests/imagePlugins.test.ts#L183 ]
+[test: a confined worker reads the image's plugins under the app's folder : https://github.com/SpecDriven/specdriven-app/blob/main/tests/imagePlugins.test.ts#L193 ]
+[test: a pinned release is downloaded at its commit and unpacked into a folder of its own : https://github.com/SpecDriven/specdriven-app/blob/main/tests/imagePluginRelease.test.ts#L49 ]
+[test: a release that is not the pinned one stops the image's build, with nothing unpacked : https://github.com/SpecDriven/specdriven-app/blob/main/tests/imagePluginRelease.test.ts#L62 ]
+[test: a release a worker would refuse stops the image's build : https://github.com/SpecDriven/specdriven-app/blob/main/tests/imagePluginRelease.test.ts#L69 ]
+[test: the image takes them in where its workers look, and Excalidraw is one : https://github.com/SpecDriven/specdriven-app/blob/main/tests/imagePluginRelease.test.ts#L82 ]
+[test: a server half the image names runs in the worker, and one it does not name is refused : https://github.com/SpecDriven/specdriven-app/blob/main/tests/imagePlugins.test.ts#L213 ]
+[test: a list of server halves that cannot be read allows none : https://github.com/SpecDriven/specdriven-app/blob/main/tests/imagePlugins.test.ts#L232 ]
+[test: a release whose row allows its server half is taken in, and named for the workers : https://github.com/SpecDriven/specdriven-app/blob/main/tests/imagePluginRelease.test.ts#L98 ]
