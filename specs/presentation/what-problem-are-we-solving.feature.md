@@ -15,7 +15,7 @@ What problem are we trying to solve ?
 PM: Aha!, Figma
 UX: Figma
 PM, Eng, Test: Jira, Wiki, Teams chats, Meeting notes
-Test: qTest
+Test: qTest, X
 
 ![tower-of-babel.excalidraw](/.images/tower-of-babel-excalidraw-1803c5ef.svg)
 
