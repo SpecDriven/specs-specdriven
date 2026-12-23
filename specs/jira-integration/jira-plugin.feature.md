@@ -157,5 +157,5 @@ The import writes nothing to Jira. The plugin's Jira tab (jira-pane.feature.md) 
 - and an app that never had Jira on installs nothing: Jira is there to install from the marketplace in Settings → Plugins
 - and neither the hosted app nor the demo installs anything this way
 
-[test: Jira on from when it was built in — by its old switch, or on a folder's list — installs it, once : https://github.com/SpecDriven/specdriven-app/blob/main/tests/retiredAutoInstall.test.ts#L143 ]
-[test: an app that never had Jira on installs nothing, and lists no Jira plugin : https://github.com/SpecDriven/specdriven-app/blob/main/tests/retiredAutoInstall.test.ts#L414 ]
+[test: Jira on from when it was built in — by its old switch, or on a folder's list — installs it, once : https://github.com/SpecDriven/specdriven-app/blob/main/tests/retiredAutoInstall.test.ts#L147 ]
+[test: an app that never had Jira on installs nothing, and lists no Jira plugin : https://github.com/SpecDriven/specdriven-app/blob/main/tests/retiredAutoInstall.test.ts#L424 ]

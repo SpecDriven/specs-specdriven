@@ -66,7 +66,7 @@ its folder is.
   where they were loaded from
 - and a built-in plugin can be switched off but never uninstalled
 
-[test: the browser loader registers the tab while the server says it is on : https://github.com/SpecDriven/specdriven-app/blob/main/tests/plugins.test.ts#L234 ]
+[test: the browser loader registers the tab while the server says it is on : https://github.com/SpecDriven/specdriven-app/blob/main/tests/plugins.test.ts#L231 ]
 [test: the Tests switch mounts the plugin's routes and unmounts them again : https://github.com/SpecDriven/specdriven-app/blob/main/tests/plugins.test.ts#L34 ]
 
 ## S2: A plugin from the marketplace is installed with consent @v1 [proposed]
@@ -190,23 +190,23 @@ its folder is.
   this app has recorded a folder in is never taken for such an older one
 - and a plugin found for the first time goes on in the open folder only;
   the other folders list it, switched off
-- and a built-in plugin with no tab that switches itself on — Import specs
+- and a plugin with no tab that switches itself on — the built-in Import specs
   (jira-wiki-import.feature.md "The import is a plugin that switches itself
-  on") and Excalidraw (editor/excalidraw-support.feature.md) — is on beside "Specs alone" in every folder, a new one included,
+  on"), and Excalidraw (editor/excalidraw-support.feature.md) once it is installed — is on beside "Specs alone" in every folder, a new one included,
   until it is switched off in that folder, where it then stays off
 - and an installed plugin that switches itself on stays off the same way: the first switch-off holds across a restart
 - and uninstalling a plugin takes it off every folder's list
 
-[test: each data folder keeps its own plugins, and a new one shows Specs alone : https://github.com/SpecDriven/specdriven-app/blob/main/tests/pluginProfile.test.ts#L120 ]
-[test: a fresh install shows Specs alone without a settings write : https://github.com/SpecDriven/specdriven-app/blob/main/tests/pluginProfile.test.ts#L100 ]
-[test: an older device-wide list carries over to the folder that is open : https://github.com/SpecDriven/specdriven-app/blob/main/tests/pluginProfile.test.ts#L172 ]
-[test: each data folder keeps its own profile; a new one shows Specs alone : https://github.com/SpecDriven/specdriven-app/blob/main/tests/plugins.test.ts#L297 ]
-[test: an older device-wide list is copied to the folders the file knows : https://github.com/SpecDriven/specdriven-app/blob/main/tests/plugins.test.ts#L323 ]
-[test: an older file with a folder but no plugin list keeps the Notebook on in that folder : https://github.com/SpecDriven/specdriven-app/blob/main/tests/pluginProfile.test.ts#L195 ]
-[test: a self-enabling plugin an older file's list carried over stays off once switched off : https://github.com/SpecDriven/specdriven-app/blob/main/tests/pluginProfile.test.ts#L212 ]
-[test: an installed self-enabling plugin stays off once switched off : https://github.com/SpecDriven/specdriven-app/blob/main/tests/pluginProfile.test.ts#L227 ]
-[test: a folder picked in this app still shows Specs alone after a restart : https://github.com/SpecDriven/specdriven-app/blob/main/tests/pluginProfile.test.ts#L255 ]
-[test: an older file with folders but no list gives them the defaults; one with repos does not : https://github.com/SpecDriven/specdriven-app/blob/main/tests/plugins.test.ts#L368 ]
+[test: each data folder keeps its own plugins, and a new one shows Specs alone : https://github.com/SpecDriven/specdriven-app/blob/main/tests/pluginProfile.test.ts#L118 ]
+[test: a fresh install shows Specs alone without a settings write : https://github.com/SpecDriven/specdriven-app/blob/main/tests/pluginProfile.test.ts#L99 ]
+[test: an older device-wide list carries over to the folder that is open : https://github.com/SpecDriven/specdriven-app/blob/main/tests/pluginProfile.test.ts#L169 ]
+[test: each data folder keeps its own profile; a new one shows Specs alone : https://github.com/SpecDriven/specdriven-app/blob/main/tests/plugins.test.ts#L294 ]
+[test: an older device-wide list is copied to the folders the file knows : https://github.com/SpecDriven/specdriven-app/blob/main/tests/plugins.test.ts#L320 ]
+[test: an older file with a folder but no plugin list keeps the Notebook on in that folder : https://github.com/SpecDriven/specdriven-app/blob/main/tests/pluginProfile.test.ts#L192 ]
+[test: a self-enabling plugin an older file's list carried over stays off once switched off : https://github.com/SpecDriven/specdriven-app/blob/main/tests/pluginProfile.test.ts#L209 ]
+[test: an installed self-enabling plugin stays off once switched off : https://github.com/SpecDriven/specdriven-app/blob/main/tests/pluginProfile.test.ts#L224 ]
+[test: a folder picked in this app still shows Specs alone after a restart : https://github.com/SpecDriven/specdriven-app/blob/main/tests/pluginProfile.test.ts#L252 ]
+[test: an older file with folders but no list gives them the defaults; one with repos does not : https://github.com/SpecDriven/specdriven-app/blob/main/tests/plugins.test.ts#L365 ]
 
 ## S6: Plugin urls serve the app shell @v1 [proposed]
 
@@ -223,7 +223,7 @@ its folder is.
 - and with the plugin off the url goes home, and a url no plugin claims
   shows the not-found page
 
-[test: the plugin's urls serve the app shell whether it is on or off : https://github.com/SpecDriven/specdriven-app/blob/main/tests/plugins.test.ts#L214 ]
+[test: the plugin's urls serve the app shell whether it is on or off : https://github.com/SpecDriven/specdriven-app/blob/main/tests/plugins.test.ts#L211 ]
 
 ## S7: The marketplace is a git repository with an index @v1 [proposed]
 
@@ -274,16 +274,17 @@ its folder is.
 - and an id in the list that no source provides is reported on the
   Plugins page and otherwise ignored
 - and the hosted demo starts with Specs alone (and Import specs, which
-  offers nothing there, and Excalidraw): the other built-in plugins, and
-  the Event Models it installs from the marketplace, are listed on the
+  offers nothing there, and Excalidraw, which it installs from the
+  marketplace): the other built-in plugins, and the Event Models and qTest
+  it installs from there too, are listed on the
   Plugins page switched off, for a visitor to turn on
 - and the list is device-local, like the switches it replaces: it does not
   follow the user to another machine
 
-[test: a settings file from before plugins is read as the matching profile : https://github.com/SpecDriven/specdriven-app/blob/main/tests/plugins.test.ts#L101 ]
-[test: the profile's order is the tab order, and an id nothing provides is reported : https://github.com/SpecDriven/specdriven-app/blob/main/tests/plugins.test.ts#L165 ]
+[test: a settings file from before plugins is read as the matching profile : https://github.com/SpecDriven/specdriven-app/blob/main/tests/plugins.test.ts#L99 ]
+[test: the profile's order is the tab order, and an id nothing provides is reported : https://github.com/SpecDriven/specdriven-app/blob/main/tests/plugins.test.ts#L163 ]
 [test: a settings file with the old switches is rewritten as the profile on start, and works as it did : https://github.com/SpecDriven/specdriven-app/blob/main/tests/pluginProfile.test.ts#L70 ]
-[test: PUT /api/state takes the profile whole, or a legacy switch as an alias : https://github.com/SpecDriven/specdriven-app/blob/main/tests/pluginProfile.test.ts#L271 ]
+[test: PUT /api/state takes the profile whole, or a legacy switch as an alias : https://github.com/SpecDriven/specdriven-app/blob/main/tests/pluginProfile.test.ts#L268 ]
 [test: Specs alone, and every other optional setting on except IntelliJ IDEA : https://github.com/SpecDriven/specdriven-app/blob/main/tests/demo.test.ts#L143 ]
 [test: a visitor turns the roadmap on and it lists the dataset's pages : https://github.com/SpecDriven/specdriven-app/blob/main/tests/demo.test.ts#L128 ]
 
@@ -677,10 +678,10 @@ one by hand.
 - and with every plugin switched off the sidebar says so and links to the
   Plugins page
 
-[test: Specs is listed first as a built-in plugin, and switching it off holds across a restart : https://github.com/SpecDriven/specdriven-app/blob/main/tests/pluginProfile.test.ts#L315 ]
-[test: a list from before Specs was a plugin reads with Specs first : https://github.com/SpecDriven/specdriven-app/blob/main/tests/pluginProfile.test.ts#L343 ]
+[test: Specs is listed first as a built-in plugin, and switching it off holds across a restart : https://github.com/SpecDriven/specdriven-app/blob/main/tests/pluginProfile.test.ts#L312 ]
+[test: a list from before Specs was a plugin reads with Specs first : https://github.com/SpecDriven/specdriven-app/blob/main/tests/pluginProfile.test.ts#L340 ]
 [test: switched on after the notebook, Specs is still the first tab, and its tree is the sidebar when picked : https://github.com/SpecDriven/specdriven-app/blob/main/tests/specsPlugin.test.tsx#L214 ]
-[test: Specs, while it is on, is always first in the list : https://github.com/SpecDriven/specdriven-app/blob/main/tests/plugins.test.ts#L153 ]
+[test: Specs, while it is on, is always first in the list : https://github.com/SpecDriven/specdriven-app/blob/main/tests/plugins.test.ts#L151 ]
 [test: Specs has no arrows and nothing moves above it; the others move : https://github.com/SpecDriven/specdriven-app/blob/main/tests/pluginsPageRollback.test.tsx#L172 ]
 [test: the rail carries the tabs in the list's order, Specs only while it is on : https://github.com/SpecDriven/specdriven-app/blob/main/tests/specsPlugin.test.tsx#L238 ]
 [test: with Specs switched off a feature's link opens home : https://github.com/SpecDriven/specdriven-app/blob/main/tests/specsPlugin.test.tsx#L252 ]
@@ -720,12 +721,12 @@ one by hand.
 - and plugins from the marketplace take no part: only the built-in ones
   are picked by their data
 
-[test: the list is made from the data once, what has data goes on and Specs goes off where another has some : https://github.com/SpecDriven/specdriven-app/blob/main/tests/pluginProfile.test.ts#L355 ]
-[test: a folder of notebook entries opens on the Notebook alone, and one with specs too shows both : https://github.com/SpecDriven/specdriven-app/blob/main/tests/pluginProfile.test.ts#L400 ]
-[test: a folder used before the check is looked at once, its tasks go on and its empty Specs off : https://github.com/SpecDriven/specdriven-app/blob/main/tests/pluginProfile.test.ts#L441 ]
+[test: the list is made from the data once, what has data goes on and Specs goes off where another has some : https://github.com/SpecDriven/specdriven-app/blob/main/tests/pluginProfile.test.ts#L352 ]
+[test: a folder of notebook entries opens on the Notebook alone, and one with specs too shows both : https://github.com/SpecDriven/specdriven-app/blob/main/tests/pluginProfile.test.ts#L397 ]
+[test: a folder used before the check is looked at once, its tasks go on and its empty Specs off : https://github.com/SpecDriven/specdriven-app/blob/main/tests/pluginProfile.test.ts#L436 ]
 [test: a folder of notebook entries opens on the Notebook alone, with the README in the pane : https://github.com/SpecDriven/specdriven-app/blob/main/tests/specsPlugin.test.tsx#L200 ]
 [test: a folder with features and notebook entries shows both, Specs first : https://github.com/SpecDriven/specdriven-app/blob/main/tests/specsPlugin.test.tsx#L229 ]
-[test: a folder has Specs data once a feature file lies under its specs folder : https://github.com/SpecDriven/specdriven-app/blob/main/tests/pluginProfile.test.ts#L385 ]
+[test: a folder has Specs data once a feature file lies under its specs folder : https://github.com/SpecDriven/specdriven-app/blob/main/tests/pluginProfile.test.ts#L382 ]
 
 ## S26: Sync waits for the tabs that refresh on the tick @v1 [proposed]
 
@@ -979,9 +980,19 @@ one by hand.
 [test: an alt handed back with the file is the one shown : https://github.com/SpecDriven/specdriven-app/blob/main/tests/imageTools.test.tsx#L240 ]
 [test: the url of a stored image is pointed at with nothing uploaded, the alt kept : https://github.com/SpecDriven/specdriven-app/blob/main/tests/imageTools.test.tsx#L247 ]
 [test: cancelling leaves the text as it was : https://github.com/SpecDriven/specdriven-app/blob/main/tests/imageTools.test.tsx#L255 ]
-[test: carries an edit button in the editable preview once the plugin is on : https://github.com/SpecDriven/specdriven-app/blob/main/tests/excalidrawPlugin.test.tsx#L82 ]
-[test: is the only image offered it — an ordinary one is just an image : https://github.com/SpecDriven/specdriven-app/blob/main/tests/excalidrawPlugin.test.tsx#L100 ]
-[test: edits the diagram the caret is in, naming it : https://github.com/SpecDriven/specdriven-app/blob/main/tests/excalidrawPlugin.test.tsx#L170 ]
+[test: is found from anywhere inside the link, both ends included : https://github.com/SpecDriven/specdriven-app/blob/main/tests/markdownImages.test.ts#L16 ]
+[test: is nothing when the caret is in ordinary text : https://github.com/SpecDriven/specdriven-app/blob/main/tests/markdownImages.test.ts#L24 ]
+[test: gives the index the rest of the editing works in : https://github.com/SpecDriven/specdriven-app/blob/main/tests/markdownImages.test.ts#L31 ]
+[test: finds an <img> tag the same way : https://github.com/SpecDriven/specdriven-app/blob/main/tests/markdownImages.test.ts#L37 ]
+[test: reads a CRLF source at the offsets the editor works in : https://github.com/SpecDriven/specdriven-app/blob/main/tests/markdownImages.test.ts#L43 ]
+[test: is the same answer whether the refs are parsed here or passed in : https://github.com/SpecDriven/specdriven-app/blob/main/tests/markdownImages.test.ts#L51 ]
+[test: repoints the nth image, leaving the rest of the text alone : https://github.com/SpecDriven/specdriven-app/blob/main/tests/markdownImages.test.ts#L65 ]
+[test: repoints only that one when the text holds several : https://github.com/SpecDriven/specdriven-app/blob/main/tests/markdownImages.test.ts#L72 ]
+[test: keeps a width the image was given, as the tag it was written in : https://github.com/SpecDriven/specdriven-app/blob/main/tests/markdownImages.test.ts#L79 ]
+[test: changes nothing when that image is no longer there : https://github.com/SpecDriven/specdriven-app/blob/main/tests/markdownImages.test.ts#L86 ]
+[test: carries an edit button in the editable preview once the plugin is on : https://github.com/SpecDriven/plugins/blob/main/plugins/excalidraw/test/plugin.test.tsx#L76 ]
+[test: is the only image offered it — an ordinary one is just an image : https://github.com/SpecDriven/plugins/blob/main/plugins/excalidraw/test/plugin.test.tsx#L94 ]
+[test: edits the diagram the caret is in, naming it : https://github.com/SpecDriven/plugins/blob/main/plugins/excalidraw/test/plugin.test.tsx#L164 ]
 
 ## S41: A plugin loads part of its browser half on demand @v1 [proposed]
 
@@ -1016,12 +1027,13 @@ one by hand.
 - Otherwise: a start that cannot reach the marketplace opens without the plugin, says so in the log, and the next start tries again
 - and nothing is installed this way in the hosted app, the demo or the read-only site, or with `SPECDRIVEN_NO_AUTO_INSTALL=1`
 
-[test: one for everyone is installed whatever the profiles say, once : https://github.com/SpecDriven/specdriven-app/blob/main/tests/retiredAutoInstall.test.ts#L208 ]
-[test: one for everyone that could not be reached is tried again next start : https://github.com/SpecDriven/specdriven-app/blob/main/tests/retiredAutoInstall.test.ts#L220 ]
-[test: one for everyone the user installed by hand is not brought back once removed : https://github.com/SpecDriven/specdriven-app/blob/main/tests/retiredAutoInstall.test.ts#L233 ]
-[test: a new install has a plugin everyone had, on; removed it stays removed, and installed again it is on again : https://github.com/SpecDriven/specdriven-app/blob/main/tests/retiredAutoInstall.test.ts#L429 ]
-[test: a folder that had it switched off while it was built in keeps it off : https://github.com/SpecDriven/specdriven-app/blob/main/tests/retiredAutoInstall.test.ts#L446 ]
-[test: a start that may not reach the marketplaces installs nothing for everyone either : https://github.com/SpecDriven/specdriven-app/blob/main/tests/retiredAutoInstall.test.ts#L457 ]
+[test: one for everyone is installed whatever the profiles say, once : https://github.com/SpecDriven/specdriven-app/blob/main/tests/retiredAutoInstall.test.ts#L212 ]
+[test: Excalidraw is for everyone, and the only one : https://github.com/SpecDriven/specdriven-app/blob/main/tests/retiredAutoInstall.test.ts#L224 ]
+[test: one for everyone that could not be reached is tried again next start : https://github.com/SpecDriven/specdriven-app/blob/main/tests/retiredAutoInstall.test.ts#L230 ]
+[test: one for everyone the user installed by hand is not brought back once removed : https://github.com/SpecDriven/specdriven-app/blob/main/tests/retiredAutoInstall.test.ts#L243 ]
+[test: a new install has a plugin everyone had, on; removed it stays removed, and installed again it is on again : https://github.com/SpecDriven/specdriven-app/blob/main/tests/retiredAutoInstall.test.ts#L439 ]
+[test: a folder that had it switched off while it was built in keeps it off : https://github.com/SpecDriven/specdriven-app/blob/main/tests/retiredAutoInstall.test.ts#L456 ]
+[test: a start that may not reach the marketplaces installs nothing for everyone either : https://github.com/SpecDriven/specdriven-app/blob/main/tests/retiredAutoInstall.test.ts#L467 ]
 
 ## S43: The hosted app loads the plugins its image carries @v1 [proposed]
 
@@ -1030,6 +1042,7 @@ one by hand.
 - Then: those plugins are on, and Settings → Plugins says they come with the app
 - and one the person switches off stays off
 - and their browser halves are served from the image, with no copy in the person's folder
+- and each is the release the app names, by version and checksum: one that cannot be downloaded, or is not that release, stops the image from being built
 - Otherwise: a plugin with a server half is refused with the reason, and its code is not run
 - and no other plugin folder is read: not the person's own, the data folder's, nor one the settings name
 
@@ -1038,3 +1051,7 @@ one by hand.
 [test: the image's folder is a hosted worker's alone, and only as a full path : https://github.com/SpecDriven/specdriven-app/blob/main/tests/imagePlugins.test.ts#L131 ]
 [test: a worker the gateway starts has the image's plugins : https://github.com/SpecDriven/specdriven-app/blob/main/tests/imagePlugins.test.ts#L166 ]
 [test: a confined worker reads the image's plugins under the app's folder : https://github.com/SpecDriven/specdriven-app/blob/main/tests/imagePlugins.test.ts#L176 ]
+[test: a pinned release is downloaded at its commit and unpacked into a folder of its own : https://github.com/SpecDriven/specdriven-app/blob/main/tests/imagePluginRelease.test.ts#L48 ]
+[test: a release that is not the pinned one stops the image's build, with nothing unpacked : https://github.com/SpecDriven/specdriven-app/blob/main/tests/imagePluginRelease.test.ts#L61 ]
+[test: a release a worker would refuse stops the image's build : https://github.com/SpecDriven/specdriven-app/blob/main/tests/imagePluginRelease.test.ts#L68 ]
+[test: the image takes them in where its workers look, and Excalidraw is one : https://github.com/SpecDriven/specdriven-app/blob/main/tests/imagePluginRelease.test.ts#L81 ]

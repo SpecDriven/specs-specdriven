@@ -209,11 +209,11 @@ again into the feature they made.
 [test: both on shows the combined heading, field and placeholder (the default) : https://github.com/SpecDriven/specdriven-app/blob/main/tests/jiraWikiDialog.test.tsx#L183 ]
 [test: Jira only shows the Jira heading and field, and a Confluence url is refused : https://github.com/SpecDriven/specdriven-app/blob/main/tests/jiraWikiDialog.test.tsx#L191 ]
 [test: Confluence only shows the Confluence heading and field, and a Jira url is refused : https://github.com/SpecDriven/specdriven-app/blob/main/tests/jiraWikiDialog.test.tsx#L207 ]
-[test: a start with Jira on from when it was built in installs it, mounts it and reads Jira for the import again : https://github.com/SpecDriven/specdriven-app/blob/main/tests/retiredAutoInstall.test.ts#L355 ]
+[test: a start with Jira on from when it was built in installs it, mounts it and reads Jira for the import again : https://github.com/SpecDriven/specdriven-app/blob/main/tests/retiredAutoInstall.test.ts#L365 ]
 [test: Jira off refuses a Jira url and a combined set; Confluence still works : https://github.com/SpecDriven/specdriven-app/blob/main/tests/jiraImport.test.ts#L376 ]
 [test: Confluence off refuses a page url and a combined set; Jira still works : https://github.com/SpecDriven/specdriven-app/blob/main/tests/jiraImport.test.ts#L386 ]
 [test: create refuses the off side : https://github.com/SpecDriven/specdriven-app/blob/main/tests/jiraImport.test.ts#L396 ]
-[test: a start with Confluence on from when it was built in installs it, mounts it and reads wiki pages for the import again : https://github.com/SpecDriven/specdriven-app/blob/main/tests/retiredAutoInstall.test.ts#L374 ]
+[test: a start with Confluence on from when it was built in installs it, mounts it and reads wiki pages for the import again : https://github.com/SpecDriven/specdriven-app/blob/main/tests/retiredAutoInstall.test.ts#L384 ]
 
 ## S9: The import is a plugin that switches itself on @v1 [proposed]
 
@@ -236,4 +236,4 @@ again into the feature they made.
 [test: Import here… is offered while a plugin reads Jira issues or Confluence pages, and opens on the folder : https://github.com/SpecDriven/specdriven-app/blob/main/tests/importSpecsClient.test.tsx#L75 ]
 [test: unmounted, its items, commands and section go, and what it knew is forgotten : https://github.com/SpecDriven/specdriven-app/blob/main/tests/importSpecsClient.test.tsx#L112 ]
 [test: the palette offers them only while the Specs tab, which draws the dialogs, is on : https://github.com/SpecDriven/specdriven-app/blob/main/tests/importSpecsClient.test.tsx#L124 ]
-[test: each data folder keeps its own plugins, and a new one shows Specs alone : https://github.com/SpecDriven/specdriven-app/blob/main/tests/pluginProfile.test.ts#L120 ]
+[test: each data folder keeps its own plugins, and a new one shows Specs alone : https://github.com/SpecDriven/specdriven-app/blob/main/tests/pluginProfile.test.ts#L118 ]

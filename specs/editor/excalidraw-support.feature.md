@@ -22,16 +22,18 @@ Click on the icon to open Excalidaraw pane and use it to create the diagram.
 
 Link to the diagram will be embedded into the feature file similar to how we handle images.
 
-Excalidraw is a built-in plugin that is on in every folder; a person who turns it off in Settings → Plugins keeps it off in that folder.
+Excalidraw is a plugin of the SpecDriven marketplace. The app installs it by itself on its first start (app/plugins.feature.md "A plugin everyone had is installed on the first start"), and it is on in every folder; a person who turns it off in Settings → Plugins keeps it off in that folder, and one who removes it does not get it back unasked.
 
-[test: is on in every folder that has not switched it off : https://github.com/SpecDriven/specdriven-app/blob/main/tests/excalidrawPlugin.test.tsx#L39 ]
-[test: takes its buttons away when it is switched off : https://github.com/SpecDriven/specdriven-app/blob/main/tests/excalidrawPlugin.test.tsx#L46 ]
-[test: shows the diagram button once the plugin is on : https://github.com/SpecDriven/specdriven-app/blob/main/tests/excalidrawPlugin.test.tsx#L61 ]
-[test: has no diagram button while the plugin is off : https://github.com/SpecDriven/specdriven-app/blob/main/tests/excalidrawPlugin.test.tsx#L57 ]
-[test: never offers it on a read-only body : https://github.com/SpecDriven/specdriven-app/blob/main/tests/excalidrawPlugin.test.tsx#L69 ]
-[test: draws a new diagram with the caret in ordinary text : https://github.com/SpecDriven/specdriven-app/blob/main/tests/excalidrawPlugin.test.tsx#L163 ]
-[test: draws a new one when the caret is in an ordinary image : https://github.com/SpecDriven/specdriven-app/blob/main/tests/excalidrawPlugin.test.tsx#L177 ]
-[test: is absent altogether while the plugin is off : https://github.com/SpecDriven/specdriven-app/blob/main/tests/excalidrawPlugin.test.tsx#L182 ]
+Without the plugin there is no Excalidraw icon, and the diagrams already in a text are shown as the images they are.
+
+[test: is on in every folder that has not switched it off : https://github.com/SpecDriven/plugins/blob/main/plugins/excalidraw/test/plugin.test.tsx#L36 ]
+[test: takes its buttons away when it is switched off : https://github.com/SpecDriven/plugins/blob/main/plugins/excalidraw/test/plugin.test.tsx#L40 ]
+[test: shows the diagram button once the plugin is on : https://github.com/SpecDriven/plugins/blob/main/plugins/excalidraw/test/plugin.test.tsx#L55 ]
+[test: has no diagram button while the plugin is off : https://github.com/SpecDriven/plugins/blob/main/plugins/excalidraw/test/plugin.test.tsx#L51 ]
+[test: never offers it on a read-only body : https://github.com/SpecDriven/plugins/blob/main/plugins/excalidraw/test/plugin.test.tsx#L63 ]
+[test: draws a new diagram with the caret in ordinary text : https://github.com/SpecDriven/plugins/blob/main/plugins/excalidraw/test/plugin.test.tsx#L157 ]
+[test: draws a new one when the caret is in an ordinary image : https://github.com/SpecDriven/plugins/blob/main/plugins/excalidraw/test/plugin.test.tsx#L171 ]
+[test: is absent altogether while the plugin is off : https://github.com/SpecDriven/plugins/blob/main/plugins/excalidraw/test/plugin.test.tsx#L176 ]
 
 ## S2: Edit Excalidraw diagram @v1 [published]
 
@@ -57,5 +59,5 @@ The editor's image picker also accepts `.excalidraw` files: picking one opens th
 
 A file that holds no Excalidraw drawing is reported, and the canvas is left as it was.
 
-[test: offers .excalidraw files once the plugin is on : https://github.com/SpecDriven/specdriven-app/blob/main/tests/excalidrawPlugin.test.tsx#L195 ]
-[test: takes only images while it is off : https://github.com/SpecDriven/specdriven-app/blob/main/tests/excalidrawPlugin.test.tsx#L202 ]
+[test: offers .excalidraw files once the plugin is on : https://github.com/SpecDriven/plugins/blob/main/plugins/excalidraw/test/plugin.test.tsx#L189 ]
+[test: takes only images while it is off : https://github.com/SpecDriven/plugins/blob/main/plugins/excalidraw/test/plugin.test.tsx#L196 ]
