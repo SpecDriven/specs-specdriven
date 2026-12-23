@@ -97,16 +97,16 @@ Integrate with Google Calendar
   can; where it cannot, ours stands with every task only theirs names added
   at the end, so the sync never stalls on it
 
-[test: an order file lists names once, in order, and merges without losing a task : https://github.com/SpecDriven/specdriven-app/blob/main/tests/taskOrder.test.ts#L65 ]
-[test: tasks list in name order until moved, and a move keeps its place : https://github.com/SpecDriven/specdriven-app/blob/main/tests/taskOrder.test.ts#L86 ]
-[test: a renamed task keeps its place, and a deleted one leaves the order : https://github.com/SpecDriven/specdriven-app/blob/main/tests/taskOrder.test.ts#L122 ]
-[test: a task moved to another folder takes its document, and both orders follow : https://github.com/SpecDriven/specdriven-app/blob/main/tests/taskOrder.test.ts#L135 ]
-[test: two teammates reordering apart are both kept by git's own merge : https://github.com/SpecDriven/specdriven-app/blob/main/tests/taskOrder.test.ts#L204 ]
-[test: two teammates reordering the same spot merge on the next sync : https://github.com/SpecDriven/specdriven-app/blob/main/tests/taskOrder.test.ts#L217 ]
-[test: a drop lands before the row's page or after it, and a drop in place moves nothing : https://github.com/SpecDriven/specdriven-app/blob/main/tests/taskOrder.test.ts#L237 ]
-[test: Move up and Move down step one place, and stop at either end : https://github.com/SpecDriven/specdriven-app/blob/main/tests/taskOrder.test.ts#L251 ]
-[test: the sidebar groups keep the listing's order and show empty folders : https://github.com/SpecDriven/specdriven-app/blob/main/tests/taskOrder.test.ts#L260 ]
-[test: the tasks routes list folders, move a task and manage a folder : https://github.com/SpecDriven/specdriven-app/blob/main/tests/taskOrder.test.ts#L272 ]
+[test: an order file lists names once, in order, and merges without losing a task : https://github.com/SpecDriven/specdriven-app/blob/main/tests/taskOrder.test.ts#L68 ]
+[test: tasks list in name order until moved, and a move keeps its place : https://github.com/SpecDriven/specdriven-app/blob/main/tests/taskOrder.test.ts#L89 ]
+[test: a renamed task keeps its place, and a deleted one leaves the order : https://github.com/SpecDriven/specdriven-app/blob/main/tests/taskOrder.test.ts#L125 ]
+[test: a task moved to another folder takes its document, and both orders follow : https://github.com/SpecDriven/specdriven-app/blob/main/tests/taskOrder.test.ts#L138 ]
+[test: two teammates reordering apart are both kept by git's own merge : https://github.com/SpecDriven/specdriven-app/blob/main/tests/taskOrder.test.ts#L207 ]
+[test: two teammates reordering the same spot merge on the next sync : https://github.com/SpecDriven/specdriven-app/blob/main/tests/taskOrder.test.ts#L220 ]
+[test: a drop lands before the row's page or after it, and a drop in place moves nothing : https://github.com/SpecDriven/specdriven-app/blob/main/tests/taskOrder.test.ts#L240 ]
+[test: Move up and Move down step one place, and stop at either end : https://github.com/SpecDriven/specdriven-app/blob/main/tests/taskOrder.test.ts#L254 ]
+[test: the sidebar groups keep the listing's order and show empty folders : https://github.com/SpecDriven/specdriven-app/blob/main/tests/taskOrder.test.ts#L263 ]
+[test: the tasks routes list folders, move a task and manage a folder : https://github.com/SpecDriven/specdriven-app/blob/main/tests/taskOrder.test.ts#L275 ]
 
 ## S4: Task folder menu @v1 [proposed]
 
@@ -121,8 +121,8 @@ Integrate with Google Calendar
 - and Delete names how many tasks go with the folder before it removes them,
   committed and pushed
 
-[test: a task folder is created empty, renamed with its tasks, and deleted with them : https://github.com/SpecDriven/specdriven-app/blob/main/tests/taskOrder.test.ts#L161 ]
-[test: the tasks routes list folders, move a task and manage a folder : https://github.com/SpecDriven/specdriven-app/blob/main/tests/taskOrder.test.ts#L272 ]
+[test: a task folder is created empty, renamed with its tasks, and deleted with them : https://github.com/SpecDriven/specdriven-app/blob/main/tests/taskOrder.test.ts#L164 ]
+[test: the tasks routes list folders, move a task and manage a folder : https://github.com/SpecDriven/specdriven-app/blob/main/tests/taskOrder.test.ts#L275 ]
 
 ## S5: The tasks folder is created and synced @v1 [proposed]
 

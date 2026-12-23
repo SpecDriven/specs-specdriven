@@ -52,11 +52,11 @@ folder — `../acme-app` — which holds for every teammate with the same layout
 - and a folder that is not there offers neither either
 
 [test: the four states are missing, linked here, linked elsewhere and a real folder : https://github.com/SpecDriven/specdriven-app/blob/main/tests/specsLink.test.ts#L27 ]
-[test: the specs link row says what is at <code repo>/specs : https://github.com/SpecDriven/specdriven-app/blob/main/tests/projectSettingsPage.test.tsx#L77 ]
+[test: the specs link row says what is at <code repo>/specs : https://github.com/SpecDriven/specdriven-app/blob/main/tests/projectSettingsPage.test.tsx#L80 ]
 [test: create makes a relative link to the data repo's spec tree, once : https://github.com/SpecDriven/specdriven-app/blob/main/tests/specsLink.test.ts#L44 ]
 [test: remove unlinks a symlink, whatever it points at, and refuses a real folder : https://github.com/SpecDriven/specdriven-app/blob/main/tests/specsLink.test.ts#L59 ]
-[test: shows each repo's specs link and saves every change the moment it is made : https://github.com/SpecDriven/specdriven-app/blob/main/tests/projectSettingsPage.test.tsx#L129 ]
-[test: a refusal shows as the error line and leaves the page as it was : https://github.com/SpecDriven/specdriven-app/blob/main/tests/projectSettingsPage.test.tsx#L248 ]
+[test: shows each repo's specs link and saves every change the moment it is made : https://github.com/SpecDriven/specdriven-app/blob/main/tests/projectSettingsPage.test.tsx#L132 ]
+[test: a refusal shows as the error line and leaves the page as it was : https://github.com/SpecDriven/specdriven-app/blob/main/tests/projectSettingsPage.test.tsx#L251 ]
 
 ## S2: Add and remove code repositories @v1 [proposed]
 
@@ -76,7 +76,7 @@ folder — `../acme-app` — which holds for every teammate with the same layout
 
 [test: code repos are stored relative when beside the data repo, the default only when not first : https://github.com/SpecDriven/specdriven-app/blob/main/tests/projectSettingsWrite.test.ts#L178 ]
 [test: a sibling path, a nested one and a stranger's are stored as the file should hold them : https://github.com/SpecDriven/specdriven-app/blob/main/tests/projectSettingsWrite.test.ts#L198 ]
-[test: a bare folder name is a sibling of the data folder; paths are kept as typed : https://github.com/SpecDriven/specdriven-app/blob/main/tests/projectSettingsPage.test.tsx#L60 ]
+[test: a bare folder name is a sibling of the data folder; paths are kept as typed : https://github.com/SpecDriven/specdriven-app/blob/main/tests/projectSettingsPage.test.tsx#L63 ]
 [test: the folder menu offers the code repo, the data repo, then folders sessions used : https://github.com/SpecDriven/specdriven-app/blob/main/tests/agentPane.test.tsx#L685 ]
 
 ## S3: Choose the default code repository @v1 [proposed]
@@ -101,7 +101,7 @@ folder — `../acme-app` — which holds for every teammate with the same layout
 - and a feature's Assigned dropdown offers the new list
 
 [test: members are written as objects, in order, without duplicates : https://github.com/SpecDriven/specdriven-app/blob/main/tests/projectSettingsWrite.test.ts#L206 ]
-[test: a member is a name, with the email in angle brackets : https://github.com/SpecDriven/specdriven-app/blob/main/tests/projectSettingsPage.test.tsx#L70 ]
+[test: a member is a name, with the email in angle brackets : https://github.com/SpecDriven/specdriven-app/blob/main/tests/projectSettingsPage.test.tsx#L73 ]
 
 ## S5: Open Project settings from the user menu @v1 [proposed]
 
@@ -113,7 +113,7 @@ folder — `../acme-app` — which holds for every teammate with the same layout
 - and in the demo and on the read-only site the page shows the settings
   without the controls
 
-[test: where the settings are read-only, the rows show and the controls do not : https://github.com/SpecDriven/specdriven-app/blob/main/tests/projectSettingsPage.test.tsx#L372 ]
+[test: where the settings are read-only, the rows show and the controls do not : https://github.com/SpecDriven/specdriven-app/blob/main/tests/projectSettingsPage.test.tsx#L375 ]
 [test: project settings routes match GET and PUT, and the specs link its POST : https://github.com/SpecDriven/specdriven-app/blob/main/tests/api.test.ts#L27 ]
 
 ## S6: The settings file is created for every data folder @v1 [proposed]
@@ -171,8 +171,8 @@ folder — `../acme-app` — which holds for every teammate with the same layout
 [test: the clone runs in the background and its job clears once the folder is there : https://github.com/SpecDriven/specdriven-app/blob/main/tests/codeRepoClone.test.ts#L72 ]
 [test: a failed clone keeps its error and leaves no half-made folder behind : https://github.com/SpecDriven/specdriven-app/blob/main/tests/codeRepoClone.test.ts#L100 ]
 [test: the route starts the clone, and the folder counts as missing until the clone is done : https://github.com/SpecDriven/specdriven-app/blob/main/tests/codeRepoClone.test.ts#L122 ]
-[test: a missing repo is cloned from the suggested url, shows the clone running, then is found : https://github.com/SpecDriven/specdriven-app/blob/main/tests/projectSettingsPage.test.tsx#L269 ]
-[test: a failed clone shows its error with a way to try again; nothing is offered where cloning is off : https://github.com/SpecDriven/specdriven-app/blob/main/tests/projectSettingsPage.test.tsx#L333 ]
+[test: a missing repo is cloned from the suggested url, shows the clone running, then is found : https://github.com/SpecDriven/specdriven-app/blob/main/tests/projectSettingsPage.test.tsx#L272 ]
+[test: a failed clone shows its error with a way to try again; nothing is offered where cloning is off : https://github.com/SpecDriven/specdriven-app/blob/main/tests/projectSettingsPage.test.tsx#L336 ]
 
 ## S9: A settings file from before YAML is converted @v1 [published]
 
@@ -229,7 +229,7 @@ folder — `../acme-app` — which holds for every teammate with the same layout
 [test: a hook from another version or for another data folder says so, and switching it on again updates it : https://github.com/SpecDriven/specdriven-app/blob/main/tests/codeRepoHooks.test.ts#L100 ]
 [test: a settings file that does not parse, and a repo that is not on GitHub, are refused untouched : https://github.com/SpecDriven/specdriven-app/blob/main/tests/codeRepoHooks.test.ts#L118 ]
 [test: the hooks route switches a hook in one of the project's code repos : https://github.com/SpecDriven/specdriven-app/blob/main/tests/codeRepoHooks.test.ts#L131 ]
-[test: each code repo's Claude Code hooks are switched on, off and brought up to date from its row : https://github.com/SpecDriven/specdriven-app/blob/main/tests/projectSettingsPage.test.tsx#L394 ]
+[test: each code repo's Claude Code hooks are switched on, off and brought up to date from its row : https://github.com/SpecDriven/specdriven-app/blob/main/tests/projectSettingsPage.test.tsx#L397 ]
 [test: the checked-in script is built from the hooks as they are (bun scripts/build-hooks.ts) : https://github.com/SpecDriven/specdriven-app/blob/main/tests/codeRepoHooks.test.ts#L159 ]
 [test: the script runs on Node as it does on Bun : https://github.com/SpecDriven/specdriven-app/blob/main/tests/codeRepoHooks.test.ts#L324 ]
 

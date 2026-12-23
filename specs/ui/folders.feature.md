@@ -73,7 +73,7 @@ data repo, so the structure renders naturally on GitHub too.
 - Otherwise: the deletion is refused unless the user confirms deleting the
   features with it ("delete a folder with features in it")
 
-[test: deleteFolder deletes empty folders only : https://github.com/SpecDriven/specdriven-app/blob/main/tests/folders.test.ts#L144 ]
+[test: deleteFolder deletes empty folders only : https://github.com/SpecDriven/specdriven-app/blob/main/tests/folders.test.ts#L147 ]
 
 ## S2: delete a folder with features in it @v1 [proposed]
 
@@ -87,8 +87,8 @@ data repo, so the structure renders naturally on GitHub too.
   back
 - Otherwise: without the confirmation nothing changes
 
-[test: deleteFolder with force removes a folder with features in it : https://github.com/SpecDriven/specdriven-app/blob/main/tests/folders.test.ts#L174 ]
-[test: deleteFolder with force git-rms the directory, commits and pushes : https://github.com/SpecDriven/specdriven-app/blob/main/tests/folders.test.ts#L738 ]
+[test: deleteFolder with force removes a folder with features in it : https://github.com/SpecDriven/specdriven-app/blob/main/tests/folders.test.ts#L177 ]
+[test: deleteFolder with force git-rms the directory, commits and pushes : https://github.com/SpecDriven/specdriven-app/blob/main/tests/folders.test.ts#L741 ]
 [test: folder routes match by method : https://github.com/SpecDriven/specdriven-app/blob/main/tests/api.test.ts#L170 ]
 
 ## S3: describe a folder @v1 [proposed]
@@ -104,10 +104,10 @@ data repo, so the structure renders naturally on GitHub too.
   committed and pushed, and deleting it a `git rm`, committed and pushed,
   with no second confirmation since no feature goes with it
 
-[test: readFolderDescription and listFolderDescriptions read display-name.txt : https://github.com/SpecDriven/specdriven-app/blob/main/tests/folders.test.ts#L372 ]
-[test: buildTree carries folder descriptions; folderLabel falls back to the name : https://github.com/SpecDriven/specdriven-app/blob/main/tests/folders.test.ts#L448 ]
-[test: renameFolder git-mvs a folder holding only a display-name.txt : https://github.com/SpecDriven/specdriven-app/blob/main/tests/folders.test.ts#L759 ]
-[test: deleteFolder removes a folder holding only a display-name.txt, committed and pushed : https://github.com/SpecDriven/specdriven-app/blob/main/tests/folders.test.ts#L774 ]
+[test: readFolderDescription and listFolderDescriptions read display-name.txt : https://github.com/SpecDriven/specdriven-app/blob/main/tests/folders.test.ts#L375 ]
+[test: buildTree carries folder descriptions; folderLabel falls back to the name : https://github.com/SpecDriven/specdriven-app/blob/main/tests/folders.test.ts#L451 ]
+[test: renameFolder git-mvs a folder holding only a display-name.txt : https://github.com/SpecDriven/specdriven-app/blob/main/tests/folders.test.ts#L762 ]
+[test: deleteFolder removes a folder holding only a display-name.txt, committed and pushed : https://github.com/SpecDriven/specdriven-app/blob/main/tests/folders.test.ts#L777 ]
 
 ## S4: deselect a folder with ESC @v1 [proposed]
 
@@ -134,9 +134,9 @@ data repo, so the structure renders naturally on GitHub too.
 - And: saving a blank name clears the display name — the file goes, a
   `git rm`, committed and pushed — and the folder shows its name again
 
-[test: setFolderDescription writes, keeps extra lines, and clears display-name.txt : https://github.com/SpecDriven/specdriven-app/blob/main/tests/folders.test.ts#L414 ]
-[test: setFolderDescription commits and pushes display-name.txt, and git-rms it when cleared : https://github.com/SpecDriven/specdriven-app/blob/main/tests/folders.test.ts#L792 ]
-[test: setFolderDescription moves a legacy description.txt to display-name.txt : https://github.com/SpecDriven/specdriven-app/blob/main/tests/folders.test.ts#L865 ]
+[test: setFolderDescription writes, keeps extra lines, and clears display-name.txt : https://github.com/SpecDriven/specdriven-app/blob/main/tests/folders.test.ts#L417 ]
+[test: setFolderDescription commits and pushes display-name.txt, and git-rms it when cleared : https://github.com/SpecDriven/specdriven-app/blob/main/tests/folders.test.ts#L795 ]
+[test: setFolderDescription moves a legacy description.txt to display-name.txt : https://github.com/SpecDriven/specdriven-app/blob/main/tests/folders.test.ts#L868 ]
 [test: folder routes match by method : https://github.com/SpecDriven/specdriven-app/blob/main/tests/api.test.ts#L170 ]
 
 ## S6: move a feature from its menu @v1 [proposed]
@@ -148,7 +148,7 @@ data repo, so the structure renders naturally on GitHub too.
 - And: choosing one moves the feature the way a drag does — a `git mv` into
   that folder, committed and pushed, keeping its file name
 
-[test: featuresBeneath, folderRenamed and folderOptions : https://github.com/SpecDriven/specdriven-app/blob/main/tests/folders.test.ts#L284 ]
+[test: featuresBeneath, folderRenamed and folderOptions : https://github.com/SpecDriven/specdriven-app/blob/main/tests/folders.test.ts#L287 ]
 
 ## S7: move feature to another folder @v1 [proposed]
 
@@ -169,9 +169,9 @@ data repo, so the structure renders naturally on GitHub too.
   its new url, and a name already taken by a sibling folder is refused
 - And: an empty folder is renamed on disk alone, git never having tracked it
 
-[test: renameFolder renames in place, slugified, refusing collisions : https://github.com/SpecDriven/specdriven-app/blob/main/tests/folders.test.ts#L193 ]
-[test: renameFolder works in a plain directory with features (no git repo) : https://github.com/SpecDriven/specdriven-app/blob/main/tests/folders.test.ts#L214 ]
-[test: renameFolder git-mvs the directory and its documents, commits and pushes : https://github.com/SpecDriven/specdriven-app/blob/main/tests/folders.test.ts#L687 ]
+[test: renameFolder renames in place, slugified, refusing collisions : https://github.com/SpecDriven/specdriven-app/blob/main/tests/folders.test.ts#L196 ]
+[test: renameFolder works in a plain directory with features (no git repo) : https://github.com/SpecDriven/specdriven-app/blob/main/tests/folders.test.ts#L217 ]
+[test: renameFolder git-mvs the directory and its documents, commits and pushes : https://github.com/SpecDriven/specdriven-app/blob/main/tests/folders.test.ts#L690 ]
 
 ## S9: order folders @v1 [proposed]
 
@@ -199,11 +199,11 @@ scenarios and move them up or down" in ui.feature.md).
   feature's own drag. A folder dragged onto another folder's contents or the
   tree background moves there instead ("move a folder").
 
-[test: readFolderOrder and listFolderOrders read folder-order.txt : https://github.com/SpecDriven/specdriven-app/blob/main/tests/folders.test.ts#L469 ]
-[test: setFolderOrder writes folder-order.txt, refusing names that are not subfolders : https://github.com/SpecDriven/specdriven-app/blob/main/tests/folders.test.ts#L496 ]
-[test: buildTree orders subfolders by folder order, the rest by name : https://github.com/SpecDriven/specdriven-app/blob/main/tests/folders.test.ts#L525 ]
-[test: folderNamesMoved and folderDrop : https://github.com/SpecDriven/specdriven-app/blob/main/tests/folders.test.ts#L540 ]
-[test: setFolderOrder commits and pushes folder-order.txt; renameFolder keeps the place : https://github.com/SpecDriven/specdriven-app/blob/main/tests/folders.test.ts#L815 ]
+[test: readFolderOrder and listFolderOrders read folder-order.txt : https://github.com/SpecDriven/specdriven-app/blob/main/tests/folders.test.ts#L472 ]
+[test: setFolderOrder writes folder-order.txt, refusing names that are not subfolders : https://github.com/SpecDriven/specdriven-app/blob/main/tests/folders.test.ts#L499 ]
+[test: buildTree orders subfolders by folder order, the rest by name : https://github.com/SpecDriven/specdriven-app/blob/main/tests/folders.test.ts#L528 ]
+[test: folderNamesMoved and folderDrop : https://github.com/SpecDriven/specdriven-app/blob/main/tests/folders.test.ts#L543 ]
+[test: setFolderOrder commits and pushes folder-order.txt; renameFolder keeps the place : https://github.com/SpecDriven/specdriven-app/blob/main/tests/folders.test.ts#L818 ]
 [test: folder routes match by method : https://github.com/SpecDriven/specdriven-app/blob/main/tests/api.test.ts#L170 ]
 
 ## S10: order features @v1 [proposed]
@@ -231,10 +231,10 @@ folders do ("order folders").
   A feature dragged onto a row in another folder, or onto a folder row,
   still moves into that folder ("move feature to another folder").
 
-[test: setFeatureOrder writes feature-order.txt, refusing names that are not features there : https://github.com/SpecDriven/specdriven-app/blob/main/tests/folders.test.ts#L560 ]
-[test: buildTree orders features by feature order, the rest by name : https://github.com/SpecDriven/specdriven-app/blob/main/tests/folders.test.ts#L610 ]
-[test: featureNamesMoved and featureDrop : https://github.com/SpecDriven/specdriven-app/blob/main/tests/folders.test.ts#L633 ]
-[test: setFeatureOrder commits and pushes feature-order.txt; renameFeatureFile keeps the place : https://github.com/SpecDriven/specdriven-app/blob/main/tests/folders.test.ts#L841 ]
+[test: setFeatureOrder writes feature-order.txt, refusing names that are not features there : https://github.com/SpecDriven/specdriven-app/blob/main/tests/folders.test.ts#L563 ]
+[test: buildTree orders features by feature order, the rest by name : https://github.com/SpecDriven/specdriven-app/blob/main/tests/folders.test.ts#L613 ]
+[test: featureNamesMoved and featureDrop : https://github.com/SpecDriven/specdriven-app/blob/main/tests/folders.test.ts#L636 ]
+[test: setFeatureOrder commits and pushes feature-order.txt; renameFeatureFile keeps the place : https://github.com/SpecDriven/specdriven-app/blob/main/tests/folders.test.ts#L844 ]
 [test: a feature order reads as a reorder of the folder's features : https://github.com/SpecDriven/specdriven-app/blob/main/tests/saveSummary.test.ts#L220 ]
 [test: folder routes match by method : https://github.com/SpecDriven/specdriven-app/blob/main/tests/api.test.ts#L170 ]
 
@@ -273,9 +273,9 @@ folders do ("order folders").
 - And: the open feature, the selected folder and the collapsed folders follow
   to the new path, and the toast offers Undo, moving it back
 
-[test: moveFolder moves under a new parent, refusing itself and collisions : https://github.com/SpecDriven/specdriven-app/blob/main/tests/folders.test.ts#L225 ]
-[test: moveFolder works in a plain directory with features (no git repo) : https://github.com/SpecDriven/specdriven-app/blob/main/tests/folders.test.ts#L251 ]
-[test: moveFolder git-mvs the directory and its documents to the top level, commits and pushes : https://github.com/SpecDriven/specdriven-app/blob/main/tests/folders.test.ts#L711 ]
-[test: folderDropsInto refuses its own parent, itself and its subfolders : https://github.com/SpecDriven/specdriven-app/blob/main/tests/folders.test.ts#L268 ]
-[test: featuresBeneath, folderRenamed and folderOptions : https://github.com/SpecDriven/specdriven-app/blob/main/tests/folders.test.ts#L284 ]
+[test: moveFolder moves under a new parent, refusing itself and collisions : https://github.com/SpecDriven/specdriven-app/blob/main/tests/folders.test.ts#L228 ]
+[test: moveFolder works in a plain directory with features (no git repo) : https://github.com/SpecDriven/specdriven-app/blob/main/tests/folders.test.ts#L254 ]
+[test: moveFolder git-mvs the directory and its documents to the top level, commits and pushes : https://github.com/SpecDriven/specdriven-app/blob/main/tests/folders.test.ts#L714 ]
+[test: folderDropsInto refuses its own parent, itself and its subfolders : https://github.com/SpecDriven/specdriven-app/blob/main/tests/folders.test.ts#L271 ]
+[test: featuresBeneath, folderRenamed and folderOptions : https://github.com/SpecDriven/specdriven-app/blob/main/tests/folders.test.ts#L287 ]
 [test: folder routes match by method : https://github.com/SpecDriven/specdriven-app/blob/main/tests/api.test.ts#L170 ]

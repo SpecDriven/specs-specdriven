@@ -525,9 +525,9 @@ A failed push used to reach the log and nothing else, so the page kept
 promising a push that was not happening (git-operations.md).
 
 [test: a tick whose push fails keeps the commit and tells the page why : https://github.com/SpecDriven/specdriven-app/blob/main/tests/pushFailure.test.ts#L76 ]
-[test: while a push fails the Sync button, a toast and the autosave hint say so, and all clear once it goes through : https://github.com/SpecDriven/specdriven-app/blob/main/tests/syncProblem.test.tsx#L134 ]
-[test: the listing carries the push problem to the page, and null when there is none : https://github.com/SpecDriven/specdriven-app/blob/main/tests/syncProblem.test.tsx#L179 ]
-[test: an autosave hint promises a push only while pushes go through : https://github.com/SpecDriven/specdriven-app/blob/main/tests/syncProblem.test.tsx#L193 ]
+[test: while a push fails the Sync button, a toast and the autosave hint say so, and all clear once it goes through : https://github.com/SpecDriven/specdriven-app/blob/main/tests/syncProblem.test.tsx#L137 ]
+[test: the listing carries the push problem to the page, and null when there is none : https://github.com/SpecDriven/specdriven-app/blob/main/tests/syncProblem.test.tsx#L182 ]
+[test: an autosave hint promises a push only while pushes go through : https://github.com/SpecDriven/specdriven-app/blob/main/tests/syncProblem.test.tsx#L196 ]
 
 ## S14: Commits a failed push left behind are pushed by the next sync @v1 [proposed]
 
@@ -566,9 +566,9 @@ a transfer that is slow is told from one that hangs. The built-in engine
 runs inside the app and cannot be stopped in the middle of a command, so it
 has no time limit.
 
-[test: a pull that hangs is stopped, and an edit saved meanwhile is committed at once and pushed when the remote answers : https://github.com/SpecDriven/specdriven-app/blob/main/tests/sync/hungGit.test.ts#L80 ]
-[test: a remote that answers nothing is waited for once, by the sync that found it and by the one asked for meanwhile : https://github.com/SpecDriven/specdriven-app/blob/main/tests/sync/hungGit.test.ts#L112 ]
-[test: a pull that keeps reporting progress is left to finish, however long it has run : https://github.com/SpecDriven/specdriven-app/blob/main/tests/sync/hungGit.test.ts#L149 ]
+[test: a pull that hangs is stopped, and an edit saved meanwhile is committed at once and pushed when the remote answers : https://github.com/SpecDriven/specdriven-app/blob/main/tests/sync/hungGit.test.ts#L83 ]
+[test: a remote that answers nothing is waited for once, by the sync that found it and by the one asked for meanwhile : https://github.com/SpecDriven/specdriven-app/blob/main/tests/sync/hungGit.test.ts#L115 ]
+[test: a pull that keeps reporting progress is left to finish, however long it has run : https://github.com/SpecDriven/specdriven-app/blob/main/tests/sync/hungGit.test.ts#L152 ]
 [test: a command past its time limit is stopped and answers with exit code 124 : https://github.com/SpecDriven/specdriven-app/blob/main/tests/sync/commands.test.ts#L48 ]
 [test: a command that ignores SIGTERM is killed after the grace period : https://github.com/SpecDriven/specdriven-app/blob/main/tests/sync/commands.test.ts#L61 ]
 [test: an interrupted run stops its process before the interruption completes : https://github.com/SpecDriven/specdriven-app/blob/main/tests/sync/commands.test.ts#L71 ]
@@ -615,8 +615,8 @@ the app, everything on one folder takes turns.
 - and a save waits only for the git command running, not for the whole
   sync
 
-[test: syncs asked for while one waits are served by one tick : https://github.com/SpecDriven/specdriven-app/blob/main/tests/sync/hungGit.test.ts#L132 ]
-[test: ticks asked for at once on one folder take turns and both go through : https://github.com/SpecDriven/specdriven-app/blob/main/tests/sync/hungGit.test.ts#L166 ]
+[test: syncs asked for while one waits are served by one tick : https://github.com/SpecDriven/specdriven-app/blob/main/tests/sync/hungGit.test.ts#L135 ]
+[test: ticks asked for at once on one folder take turns and both go through : https://github.com/SpecDriven/specdriven-app/blob/main/tests/sync/hungGit.test.ts#L169 ]
 [test: ticks on one folder take turns; a save is not held up by a tick : https://github.com/SpecDriven/specdriven-app/blob/main/tests/sync/repoLock.test.ts#L68 ]
 [test: a task slower than the interval is never entered twice : https://github.com/SpecDriven/specdriven-app/blob/main/tests/reload.test.ts#L109 ]
 [test: a new frequency set while the task runs does not start a second one beside it : https://github.com/SpecDriven/specdriven-app/blob/main/tests/reload.test.ts#L120 ]
@@ -643,21 +643,21 @@ running after it. The desktop app ended its agent sessions without waiting
 for their records to be saved. What a shutdown cuts short is picked up by
 the next start: commits that were not pushed go up with its first sync.
 
-[test: SIGTERM ends the web server in order, which stops listening and exits with 143 : https://github.com/SpecDriven/specdriven-app/blob/main/tests/shutdown.test.ts#L495 ]
-[test: a git command that hangs does not hold the shutdown up and does not outlive the server : https://github.com/SpecDriven/specdriven-app/blob/main/tests/shutdown.test.ts#L510 ]
-[test: closing the locks waits for the git work that runs, then turns new work away : https://github.com/SpecDriven/specdriven-app/blob/main/tests/shutdown.test.ts#L77 ]
-[test: a sync that runs while the locks close still gets its git work done; the next one is turned away : https://github.com/SpecDriven/specdriven-app/blob/main/tests/shutdown.test.ts#L105 ]
-[test: git work that outlasts the wait is not waited for, and what it would do next does not begin : https://github.com/SpecDriven/specdriven-app/blob/main/tests/shutdown.test.ts#L139 ]
-[test: git work asked of the app after its locks closed is refused as shutting down : https://github.com/SpecDriven/specdriven-app/blob/main/tests/shutdown.test.ts#L209 ]
-[test: disposing the runtime interrupts what still waits on it, and nothing runs on it afterwards : https://github.com/SpecDriven/specdriven-app/blob/main/tests/shutdown.test.ts#L226 ]
-[test: a command still running at shutdown is stopped, and its run answers as a failed command : https://github.com/SpecDriven/specdriven-app/blob/main/tests/shutdown.test.ts#L245 ]
-[test: stages run one after another, the steps of a stage side by side : https://github.com/SpecDriven/specdriven-app/blob/main/tests/shutdown.test.ts#L258 ]
-[test: a step that fails or does not answer within its limit is reported, and the shutdown goes on : https://github.com/SpecDriven/specdriven-app/blob/main/tests/shutdown.test.ts#L289 ]
-[test: src/server/shutdown.ts loads first without a cycle through what it stops : https://github.com/SpecDriven/specdriven-app/blob/main/tests/importCycles.test.ts#L51 ]
-[test: the app's own shutdown stops the reload timer and a running command, and leaves nothing to run on : https://github.com/SpecDriven/specdriven-app/blob/main/tests/shutdown.test.ts#L313 ]
-[test: stopping the background work stops the reload timer, and may be asked for twice : https://github.com/SpecDriven/specdriven-app/blob/main/tests/shutdown.test.ts#L365 ]
-[test: the shutdown's limits add up to less than the five seconds a hosted gateway waits before it kills a worker : https://github.com/SpecDriven/specdriven-app/blob/main/tests/shutdown.test.ts#L374 ]
-[test: signal handlers asked for again by a hot reload are installed once and act for the reloaded code : https://github.com/SpecDriven/specdriven-app/blob/main/tests/shutdown.test.ts#L393 ]
+[test: SIGTERM ends the web server in order, which stops listening and exits with 143 : https://github.com/SpecDriven/specdriven-app/blob/main/tests/shutdown.test.ts#L498 ]
+[test: a git command that hangs does not hold the shutdown up and does not outlive the server : https://github.com/SpecDriven/specdriven-app/blob/main/tests/shutdown.test.ts#L513 ]
+[test: closing the locks waits for the git work that runs, then turns new work away : https://github.com/SpecDriven/specdriven-app/blob/main/tests/shutdown.test.ts#L80 ]
+[test: a sync that runs while the locks close still gets its git work done; the next one is turned away : https://github.com/SpecDriven/specdriven-app/blob/main/tests/shutdown.test.ts#L108 ]
+[test: git work that outlasts the wait is not waited for, and what it would do next does not begin : https://github.com/SpecDriven/specdriven-app/blob/main/tests/shutdown.test.ts#L142 ]
+[test: git work asked of the app after its locks closed is refused as shutting down : https://github.com/SpecDriven/specdriven-app/blob/main/tests/shutdown.test.ts#L212 ]
+[test: disposing the runtime interrupts what still waits on it, and nothing runs on it afterwards : https://github.com/SpecDriven/specdriven-app/blob/main/tests/shutdown.test.ts#L229 ]
+[test: a command still running at shutdown is stopped, and its run answers as a failed command : https://github.com/SpecDriven/specdriven-app/blob/main/tests/shutdown.test.ts#L248 ]
+[test: stages run one after another, the steps of a stage side by side : https://github.com/SpecDriven/specdriven-app/blob/main/tests/shutdown.test.ts#L261 ]
+[test: a step that fails or does not answer within its limit is reported, and the shutdown goes on : https://github.com/SpecDriven/specdriven-app/blob/main/tests/shutdown.test.ts#L292 ]
+[test: src/server/shutdown.ts loads first without a cycle through what it stops : https://github.com/SpecDriven/specdriven-app/blob/main/tests/importCycles.test.ts#L54 ]
+[test: the app's own shutdown stops the reload timer and a running command, and leaves nothing to run on : https://github.com/SpecDriven/specdriven-app/blob/main/tests/shutdown.test.ts#L316 ]
+[test: stopping the background work stops the reload timer, and may be asked for twice : https://github.com/SpecDriven/specdriven-app/blob/main/tests/shutdown.test.ts#L368 ]
+[test: the shutdown's limits add up to less than the five seconds a hosted gateway waits before it kills a worker : https://github.com/SpecDriven/specdriven-app/blob/main/tests/shutdown.test.ts#L377 ]
+[test: signal handlers asked for again by a hot reload are installed once and act for the reloaded code : https://github.com/SpecDriven/specdriven-app/blob/main/tests/shutdown.test.ts#L396 ]
 
 ## S19: A spec folder that cannot be pushed to opens read only @v1 [proposed]
 
@@ -705,8 +705,8 @@ stays editable; it used to open read only.
 [test: 200 takes pushes, asked at the receive-pack refs : https://github.com/SpecDriven/specdriven-app/blob/main/tests/repoReadOnly.test.ts#L295 ]
 [test: 401 is a no with the sign-in hint, 403 a no in the host's words : https://github.com/SpecDriven/specdriven-app/blob/main/tests/repoReadOnly.test.ts#L305 ]
 [test: a host that cannot be reached, or a credential in the url, says nothing : https://github.com/SpecDriven/specdriven-app/blob/main/tests/repoReadOnly.test.ts#L321 ]
-[test: a folder this account cannot push to opens read only with a dialog, and Check again unlocks it once access is granted : https://github.com/SpecDriven/specdriven-app/blob/main/tests/repoReadOnlyPage.test.tsx#L142 ]
-[test: the listing carries why the folder is read only, and null when it is not : https://github.com/SpecDriven/specdriven-app/blob/main/tests/repoReadOnlyPage.test.tsx#L214 ]
+[test: a folder this account cannot push to opens read only with a dialog, and Check again unlocks it once access is granted : https://github.com/SpecDriven/specdriven-app/blob/main/tests/repoReadOnlyPage.test.tsx#L145 ]
+[test: the listing carries why the folder is read only, and null when it is not : https://github.com/SpecDriven/specdriven-app/blob/main/tests/repoReadOnlyPage.test.tsx#L217 ]
 [test: an answer stands until Check again asks the remote afresh : https://github.com/SpecDriven/specdriven-app/blob/main/tests/repoReadOnly.test.ts#L219 ]
 [test: a credential written into the remote url never reaches the page : https://github.com/SpecDriven/specdriven-app/blob/main/tests/repoReadOnly.test.ts#L230 ]
 [test: a refused push names the remote as people read it and shows what it said : https://github.com/SpecDriven/specdriven-app/blob/main/tests/readOnlyRepoDialog.test.tsx#L93 ]
@@ -758,10 +758,10 @@ stays editable; it used to open read only.
 
 Git refuses a merge that has to update a file holding an uncommitted change. The sync's pull used to be refused that way, so nothing came in, and the commit and push that followed were turned down as behind the remote. It happened again on every sync for as long as the file was edited before the next one, and a publish failed outright with "Publish failed — git pull".
 
-[test: a sync merges a teammate's push into a file with an edit not committed yet, and its own push goes through : https://github.com/SpecDriven/specdriven-app/blob/main/tests/pullOverSaved.test.ts#L93 ]
-[test: a pull that may commit saved edits commits them only when the merge is refused for them : https://github.com/SpecDriven/specdriven-app/blob/main/tests/pullOverSaved.test.ts#L116 ]
-[test: a file not tracked yet that a teammate pushed too is committed and merged : https://github.com/SpecDriven/specdriven-app/blob/main/tests/pullOverSaved.test.ts#L144 ]
-[test: a remote out of reach is not asked twice, and the edit is left for the sync to commit : https://github.com/SpecDriven/specdriven-app/blob/main/tests/pullOverSaved.test.ts#L161 ]
-[test: a pull that may not commit is refused over an edit not committed yet, and changes nothing : https://github.com/SpecDriven/specdriven-app/blob/main/tests/pullOverSaved.test.ts#L174 ]
-[test: edits to the same line, one of them not committed yet, become a merge conflict to resolve : https://github.com/SpecDriven/specdriven-app/blob/main/tests/pullOverSaved.test.ts#L188 ]
-[test: publish over a concurrent edit merges when this side's last save is not committed yet : https://github.com/SpecDriven/specdriven-app/blob/main/tests/automerge/automergeSync.test.ts#L303 ]
+[test: a sync merges a teammate's push into a file with an edit not committed yet, and its own push goes through : https://github.com/SpecDriven/specdriven-app/blob/main/tests/pullOverSaved.test.ts#L96 ]
+[test: a pull that may commit saved edits commits them only when the merge is refused for them : https://github.com/SpecDriven/specdriven-app/blob/main/tests/pullOverSaved.test.ts#L119 ]
+[test: a file not tracked yet that a teammate pushed too is committed and merged : https://github.com/SpecDriven/specdriven-app/blob/main/tests/pullOverSaved.test.ts#L147 ]
+[test: a remote out of reach is not asked twice, and the edit is left for the sync to commit : https://github.com/SpecDriven/specdriven-app/blob/main/tests/pullOverSaved.test.ts#L164 ]
+[test: a pull that may not commit is refused over an edit not committed yet, and changes nothing : https://github.com/SpecDriven/specdriven-app/blob/main/tests/pullOverSaved.test.ts#L177 ]
+[test: edits to the same line, one of them not committed yet, become a merge conflict to resolve : https://github.com/SpecDriven/specdriven-app/blob/main/tests/pullOverSaved.test.ts#L191 ]
+[test: publish over a concurrent edit merges when this side's last save is not committed yet : https://github.com/SpecDriven/specdriven-app/blob/main/tests/automerge/automergeSync.test.ts#L306 ]

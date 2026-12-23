@@ -324,7 +324,7 @@ Clicking on it, renders:
 [test: publishing later refuses a repository that holds someone's work : https://github.com/SpecDriven/specdriven-app/blob/main/tests/extractPublish.test.ts#L334 ]
 [test: Publish to GitHub is a modal dialog that waits for the accounts : https://github.com/SpecDriven/specdriven-app/blob/main/tests/extractSpecsDialog.test.tsx#L497 ]
 [test: a folder that already pushes somewhere else is not published again : https://github.com/SpecDriven/specdriven-app/blob/main/tests/extractPublish.test.ts#L325 ]
-[test: once published, the folder is published from then on : https://github.com/SpecDriven/specdriven-app/blob/main/tests/extractionProgress.test.tsx#L205 ]
+[test: once published, the folder is published from then on : https://github.com/SpecDriven/specdriven-app/blob/main/tests/extractionProgress.test.tsx#L208 ]
 
 ## S18: The code project is linked in project-settings.yaml; the specs link is optional @v1 [proposed]
 
@@ -413,10 +413,10 @@ Clicking on it, renders:
 [test: no pill without a run; with one, its label : https://github.com/SpecDriven/specdriven-app/blob/main/tests/extractSpecsDialog.test.tsx#L479 ]
 [test: what is asked of it is a copy, so nothing a caller does to the answer reaches the run : https://github.com/SpecDriven/specdriven-app/blob/main/tests/intentExtraction.test.ts#L488 ]
 [test: cancel, retry and dismiss on a folder that has no run : https://github.com/SpecDriven/specdriven-app/blob/main/tests/intentExtraction.test.ts#L510 ]
-[test: asks once when a folder opens, and not at all without one : https://github.com/SpecDriven/specdriven-app/blob/main/tests/extractionProgress.test.tsx#L122 ]
-[test: asks again when a run was just started, and tells the sidebar of each feature written : https://github.com/SpecDriven/specdriven-app/blob/main/tests/extractionProgress.test.tsx#L137 ]
-[test: another folder starts from nothing : https://github.com/SpecDriven/specdriven-app/blob/main/tests/extractionProgress.test.tsx#L152 ]
-[test: keeps asking while a run is at work, and stops when it is over : https://github.com/SpecDriven/specdriven-app/blob/main/tests/extractionProgress.test.tsx#L162 ]
+[test: asks once when a folder opens, and not at all without one : https://github.com/SpecDriven/specdriven-app/blob/main/tests/extractionProgress.test.tsx#L125 ]
+[test: asks again when a run was just started, and tells the sidebar of each feature written : https://github.com/SpecDriven/specdriven-app/blob/main/tests/extractionProgress.test.tsx#L140 ]
+[test: another folder starts from nothing : https://github.com/SpecDriven/specdriven-app/blob/main/tests/extractionProgress.test.tsx#L155 ]
+[test: keeps asking while a run is at work, and stops when it is over : https://github.com/SpecDriven/specdriven-app/blob/main/tests/extractionProgress.test.tsx#L165 ]
 
 ## S23: Retry a folder; resume an interrupted run @v1 [proposed]
 
@@ -433,7 +433,7 @@ Clicking on it, renders:
 [test: a run at work is polled; one with something left can be taken up again : https://github.com/SpecDriven/specdriven-app/blob/main/tests/extractSpecsDialog.test.tsx#L458 ]
 [test: the list links each drafted feature, and offers Retry for a folder that failed : https://github.com/SpecDriven/specdriven-app/blob/main/tests/extractSpecsDialog.test.tsx#L469 ]
 [test: a retry that names a folder with nothing left says so : https://github.com/SpecDriven/specdriven-app/blob/main/tests/intentExtraction.test.ts#L518 ]
-[test: Cancel, Retry and Dismiss go to the server, and a refusal comes back in words : https://github.com/SpecDriven/specdriven-app/blob/main/tests/extractionProgress.test.tsx#L179 ]
+[test: Cancel, Retry and Dismiss go to the server, and a refusal comes back in words : https://github.com/SpecDriven/specdriven-app/blob/main/tests/extractionProgress.test.tsx#L182 ]
 
 ## S24: Answers are checked the same way for every agent @v1 [proposed]
 
@@ -604,9 +604,9 @@ Final result:
 [test: a folder with nothing extracted, no code repository or no agent says so in place of the fields : https://github.com/SpecDriven/specdriven-app/blob/main/tests/linkTestsDialog.test.tsx#L182 ]
 [test: the dialog waits for what could be linked before it offers anything : https://github.com/SpecDriven/specdriven-app/blob/main/tests/linkTestsDialog.test.tsx#L208 ]
 [test: the agent picked last time is the one the dialog starts on : https://github.com/SpecDriven/specdriven-app/blob/main/tests/linkTestsDialog.test.tsx#L191 ]
-[test: a run that drafted without linking offers to link the tests once it is over : https://github.com/SpecDriven/specdriven-app/blob/main/tests/extractionProgress.test.tsx#L231 ]
-[test: a run still at work or one that linked its tests does not offer it : https://github.com/SpecDriven/specdriven-app/blob/main/tests/extractionProgress.test.tsx#L241 ]
-[test: a run whose project has nowhere for links to point says why in place of the offer : https://github.com/SpecDriven/specdriven-app/blob/main/tests/extractionProgress.test.tsx#L250 ]
+[test: a run that drafted without linking offers to link the tests once it is over : https://github.com/SpecDriven/specdriven-app/blob/main/tests/extractionProgress.test.tsx#L234 ]
+[test: a run still at work or one that linked its tests does not offer it : https://github.com/SpecDriven/specdriven-app/blob/main/tests/extractionProgress.test.tsx#L244 ]
+[test: a run whose project has nowhere for links to point says why in place of the offer : https://github.com/SpecDriven/specdriven-app/blob/main/tests/extractionProgress.test.tsx#L253 ]
 [test: the open folder's repositories and extracted features are listed for linking : https://github.com/SpecDriven/specdriven-app/blob/main/tests/intentLinking.test.ts#L553 ]
 [test: the features extracted before get their tests linked : https://github.com/SpecDriven/specdriven-app/blob/main/tests/intentLinking.test.ts#L351 ]
 [test: a feature that was not extracted from code is left alone : https://github.com/SpecDriven/specdriven-app/blob/main/tests/intentLinking.test.ts#L385 ]
@@ -635,7 +635,7 @@ Final result:
 [test: a run that is cancelled stops linking and resumes where it stopped : https://github.com/SpecDriven/specdriven-app/blob/main/tests/intentLinking.test.ts#L427 ]
 [test: a failed linking turn leaves the drafted feature and is retried on its own : https://github.com/SpecDriven/specdriven-app/blob/main/tests/intentLinking.test.ts#L321 ]
 [test: with no agent to ask the run waits and says so : https://github.com/SpecDriven/specdriven-app/blob/main/tests/intentLinking.test.ts#L456 ]
-[test: a feature given its links is told to the page like a feature written : https://github.com/SpecDriven/specdriven-app/blob/main/tests/extractionProgress.test.tsx#L256 ]
+[test: a feature given its links is told to the page like a feature written : https://github.com/SpecDriven/specdriven-app/blob/main/tests/extractionProgress.test.tsx#L259 ]
 
 ## S33: The drafting prompt is shown before anything is made @v1 [proposed]
 

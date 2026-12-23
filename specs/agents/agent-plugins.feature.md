@@ -295,8 +295,8 @@ Warn the user, and give her the option to start the session anyway.
   fallen behind is not fast-forwarded first, and the folder is not said to be
   level with origin
 
-[test: a main ahead of origin is refused with what the pane warns about, naming the pull request's branch that holds its commits : https://github.com/SpecDriven/specdriven-app/blob/main/tests/agentWorktree.test.ts#L377 ]
-[test: started anyway, a worktree session branches off a main ahead of origin with its commits, and a diverged main is not moved : https://github.com/SpecDriven/specdriven-app/blob/main/tests/agentWorktree.test.ts#L403 ]
+[test: a main ahead of origin is refused with what the pane warns about, naming the pull request's branch that holds its commits : https://github.com/SpecDriven/specdriven-app/blob/main/tests/agentWorktree.test.ts#L380 ]
+[test: started anyway, a worktree session branches off a main ahead of origin with its commits, and a diverged main is not moved : https://github.com/SpecDriven/specdriven-app/blob/main/tests/agentWorktree.test.ts#L406 ]
 [test: commits ahead that a pull request's branch holds are named by that branch, and unpushed ones by none : https://github.com/SpecDriven/specdriven-app/blob/main/tests/agentSource.test.ts#L115 ]
 [test: a worktree session off a main ahead of origin is held behind a warning naming the pull request's branch, and Start anyway starts it : https://github.com/SpecDriven/specdriven-app/blob/main/tests/agentWorktreePane.test.tsx#L468 ]
 [test: in code repository mode a branch only ahead of origin is warned about with no pull offered, and Start anyway starts : https://github.com/SpecDriven/specdriven-app/blob/main/tests/agentWorktreePane.test.tsx#L523 ]
