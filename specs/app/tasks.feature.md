@@ -33,9 +33,9 @@ Integrate with Google Calendar
 
 **Updated by:** vydra
 
-- Given: a task is open, and "Google Calendar" is switched on in Settings —
-  off by default, stored like the Tasks switch, and off there is no calendar
-  button on any task
+- Given: a task is open, and "Google Calendar" is switched on in Settings →
+  Tasks — off by default, kept with the Tasks plugin's own settings, and off
+  there is no calendar button on any task
 - When: the user presses "Add to calendar" in the task's header
 - Then: a small dialog proposes how long the task will take — asked of the
   local `claude` CLI in one short turn, with no tools and no session record,
@@ -52,7 +52,12 @@ Integrate with Google Calendar
   text rather than being lost, and a task that already carries an estimate
   proposes that one instead of asking again
 
-[test: the Google Calendar setting is off unless explicitly turned on : https://github.com/SpecDriven/specdriven-app/blob/main/tests/state.test.ts#L280 ]
+[test: the Google Calendar setting is off unless explicitly turned on : https://github.com/SpecDriven/specdriven-app/blob/main/tests/estimate.test.ts#L242 ]
+[test: the Google Calendar switch the app kept is taken over once, and stays off when switched off : https://github.com/SpecDriven/specdriven-app/blob/main/tests/estimate.test.ts#L227 ]
+[test: the calendar chip shows only while Google Calendar is switched on : https://github.com/SpecDriven/specdriven-app/blob/main/tests/calendarChip.test.tsx#L98 ]
+[test: Settings → Tasks flips the Google Calendar switch : https://github.com/SpecDriven/specdriven-app/blob/main/tests/calendarChip.test.tsx#L110 ]
+[test: a task's calendar form opens on a model's estimate, and keeps the one it was made with : https://github.com/SpecDriven/specdriven-app/blob/main/tests/calendarChip.test.tsx#L120 ]
+[test: a task's calendar form opens empty when no model proposes, and on the task's own estimate without asking : https://github.com/SpecDriven/specdriven-app/blob/main/tests/calendarChip.test.tsx#L137 ]
 [test: the estimate route is 404 while Google Calendar is switched off : https://github.com/SpecDriven/specdriven-app/blob/main/tests/estimate.test.ts#L115 ]
 [test: the estimate route asks the agent once, with no tools, and answers in minutes : https://github.com/SpecDriven/specdriven-app/blob/main/tests/estimate.test.ts#L96 ]
 [test: the estimate route is 503 without an agent's CLI, 404 for a task that is not there, and 502 when the agent fails : https://github.com/SpecDriven/specdriven-app/blob/main/tests/estimate.test.ts#L123 ]
