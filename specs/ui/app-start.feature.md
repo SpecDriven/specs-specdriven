@@ -303,7 +303,7 @@ was beside it; a file a newer app wrote is read as it is.
 [test: the app's own checkout creates the home settings file when there is none : https://github.com/SpecDriven/specdriven-app/blob/main/tests/state.test.ts#L232 ]
 [test: the app's own checkout reads its old project settings until the first save moves them home : https://github.com/SpecDriven/specdriven-app/blob/main/tests/state.test.ts#L240 ]
 [test: another project's package.json does not count as the app's checkout : https://github.com/SpecDriven/specdriven-app/blob/main/tests/state.test.ts#L270 ]
-[test: a root whose package.json names this app is an app checkout, so the home file is the only one : https://github.com/SpecDriven/specdriven-app/blob/main/tests/persistence/settings.test.ts#L105 ]
+[test: a root whose package.json names this app is an app checkout, so the home file is the only one : https://github.com/SpecDriven/specdriven-app/blob/main/tests/persistence/settings.test.ts#L143 ]
 
 ## S17: a new app version upgrades the settings file @v1 [proposed]
 
@@ -470,9 +470,29 @@ was beside it; a file a newer app wrote is read as it is.
 - and a test run that has a home of its own saves there
 - and outside a test run the home file is written as ever — a released app is never a test run
 
-[test: a write that falls back to the home file is refused, and the file stays as it was : https://github.com/SpecDriven/specdriven-app/blob/main/tests/persistence/settings.test.ts#L143 ]
-[test: so is a write where the home file is the only one : https://github.com/SpecDriven/specdriven-app/blob/main/tests/persistence/settings.test.ts#L154 ]
-[test: the test's own project file is still written, and the home file is still read : https://github.com/SpecDriven/specdriven-app/blob/main/tests/persistence/settings.test.ts#L163 ]
-[test: a test run with a home of its own writes that home's file : https://github.com/SpecDriven/specdriven-app/blob/main/tests/persistence/settings.test.ts#L172 ]
-[test: outside a test run the home file is written as ever : https://github.com/SpecDriven/specdriven-app/blob/main/tests/persistence/settings.test.ts#L182 ]
-[test: writeState in a process under NODE_ENV=test with no SPECDRIVEN_HOME rejects, and says what to set : https://github.com/SpecDriven/specdriven-app/blob/main/tests/persistence/settings.test.ts#L191 ]
+[test: a write that falls back to the home file is refused, and the file stays as it was : https://github.com/SpecDriven/specdriven-app/blob/main/tests/persistence/settings.test.ts#L181 ]
+[test: so is a write where the home file is the only one : https://github.com/SpecDriven/specdriven-app/blob/main/tests/persistence/settings.test.ts#L192 ]
+[test: the test's own project file is still written, and the home file is still read : https://github.com/SpecDriven/specdriven-app/blob/main/tests/persistence/settings.test.ts#L201 ]
+[test: a test run with a home of its own writes that home's file : https://github.com/SpecDriven/specdriven-app/blob/main/tests/persistence/settings.test.ts#L210 ]
+[test: outside a test run the home file is written as ever : https://github.com/SpecDriven/specdriven-app/blob/main/tests/persistence/settings.test.ts#L220 ]
+[test: writeState in a process under NODE_ENV=test with no SPECDRIVEN_HOME rejects, and says what to set : https://github.com/SpecDriven/specdriven-app/blob/main/tests/persistence/settings.test.ts#L229 ]
+
+## S23: settings saved at the same time are all kept @v1 [proposed]
+
+- Given: the app is saving settings — a folder is being switched, a plugin stores its own settings, a start records what it installed
+- When: another part of the app saves different settings before the first has finished
+- Then: both are in the settings file afterwards: each save changes only the settings it set or removed, and leaves the rest as the file has them now
+- and two plugins saving their own settings at once both keep them
+- and where two saves change the same setting the later one stands; a list is one setting, a section such as the plugins' is gone into setting by setting
+- and settings saved while the file is missing, or cannot be read, are written whole
+
+[test: two plugins saving their settings at once both keep them : https://github.com/SpecDriven/specdriven-app/blob/main/tests/pluginSettings.test.ts#L140 ]
+[test: a plugin's settings saved while a Settings change is on its way are kept, and so is the change : https://github.com/SpecDriven/specdriven-app/blob/main/tests/pluginSettings.test.ts#L149 ]
+[test: a changed key is set, a removed one goes, and an untouched one stays as it is now : https://github.com/SpecDriven/specdriven-app/blob/main/tests/settingsMerge.test.ts#L15 ]
+[test: a section is merged key by key, and a list is one value : https://github.com/SpecDriven/specdriven-app/blob/main/tests/settingsMerge.test.ts#L31 ]
+[test: values are compared by what they hold, whatever the order of their keys : https://github.com/SpecDriven/specdriven-app/blob/main/tests/settingsMerge.test.ts#L52 ]
+[test: settings written back after another writer stored something keep both : https://github.com/SpecDriven/specdriven-app/blob/main/tests/settingsMerge.test.ts#L79 ]
+[test: settings put together afresh are written whole, and so are read ones once the file is gone or broken : https://github.com/SpecDriven/specdriven-app/blob/main/tests/settingsMerge.test.ts#L99 ]
+[test: changes made in one step at the same time all land, and one that answers null writes nothing : https://github.com/SpecDriven/specdriven-app/blob/main/tests/settingsMerge.test.ts#L119 ]
+[test: an update reads, changes and writes in one step, and two at once both land : https://github.com/SpecDriven/specdriven-app/blob/main/tests/persistence/settings.test.ts#L95 ]
+[test: an update of a file that does not parse is given null, as with no file : https://github.com/SpecDriven/specdriven-app/blob/main/tests/persistence/settings.test.ts#L116 ]

@@ -141,4 +141,4 @@ logs and the coding agents.
   runs no code
 
 [test: the Roadmap is installed from the marketplace at start; the Event Models, offered beside it, are not : https://github.com/SpecDriven/specdriven-app/blob/main/tests/readOnly.test.ts#L299 ]
-[test: the read-only site installs the Roadmap from its marketplace at start, and nothing else it offers : https://github.com/SpecDriven/specdriven-app/blob/main/tests/pluginMarketplace.test.ts#L779 ]
+[test: the read-only site installs the Roadmap from its marketplace at start, and nothing else it offers : https://github.com/SpecDriven/specdriven-app/blob/main/tests/pluginMarketplace.test.ts#L782 ]

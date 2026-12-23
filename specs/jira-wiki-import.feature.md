@@ -233,11 +233,11 @@ again into the feature they made.
   on, which shows the dialogs
 
 [test: switched off, none of its routes is there : https://github.com/SpecDriven/plugins/blob/main/plugins/import-specs/test/importRoutes.test.ts#L512 ]
-[test: a folder whose list is from before an installed self-enabling plugin gets it on, and a later switch-off holds : https://github.com/SpecDriven/specdriven-app/blob/main/tests/pluginProfile.test.ts#L250 ]
+[test: a folder whose list is from before an installed self-enabling plugin gets it on, and a later switch-off holds : https://github.com/SpecDriven/specdriven-app/blob/main/tests/pluginProfile.test.ts#L253 ]
 [test: Import here… is offered while a plugin reads Jira issues or Confluence pages, and opens on the folder : https://github.com/SpecDriven/plugins/blob/main/plugins/import-specs/test/client.test.tsx#L74 ]
 [test: unmounted, its items, commands and section go, and what it knew is forgotten : https://github.com/SpecDriven/plugins/blob/main/plugins/import-specs/test/client.test.tsx#L111 ]
 [test: the palette offers them only while the Specs tab, which draws the dialogs, is on : https://github.com/SpecDriven/plugins/blob/main/plugins/import-specs/test/client.test.tsx#L123 ]
-[test: each data folder keeps its own plugins, and a new one shows Specs alone : https://github.com/SpecDriven/specdriven-app/blob/main/tests/pluginProfile.test.ts#L114 ]
+[test: each data folder keeps its own plugins, and a new one shows Specs alone : https://github.com/SpecDriven/specdriven-app/blob/main/tests/pluginProfile.test.ts#L117 ]
 
 ## S10: An app that had the import built in installs it from the marketplace @v1 [proposed]
 
