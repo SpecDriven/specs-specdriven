@@ -187,11 +187,11 @@ Examples
   under its folder name as a title and gets its page the first time it is
   opened
 
-[test: only a subfolder's project.md is a project's page : https://github.com/SpecDriven/specdriven-app/blob/main/tests/taskProjects.test.ts#L57 ]
-[test: a new project starts with its page, which is not listed as a task : https://github.com/SpecDriven/specdriven-app/blob/main/tests/taskProjects.test.ts#L68 ]
-[test: a project is assigned on its page, and the listing names its owner : https://github.com/SpecDriven/specdriven-app/blob/main/tests/taskProjects.test.ts#L98 ]
-[test: a project's page is not renamed, moved or deleted as a task, and no task takes its name : https://github.com/SpecDriven/specdriven-app/blob/main/tests/taskProjects.test.ts#L119 ]
-[test: renaming a project renames its folder and its heading, and deleting it counts only tasks : https://github.com/SpecDriven/specdriven-app/blob/main/tests/taskProjects.test.ts#L140 ]
-[test: a folder made before projects gets its page the first time it is opened : https://github.com/SpecDriven/specdriven-app/blob/main/tests/taskProjects.test.ts#L176 ]
-[test: the sidebar's project header follows its page's heading and owner : https://github.com/SpecDriven/specdriven-app/blob/main/tests/taskProjects.test.ts#L195 ]
-[test: the tasks routes list projects and open a project's page : https://github.com/SpecDriven/specdriven-app/blob/main/tests/taskProjects.test.ts#L216 ]
+[test: only a subfolder's project.md is a project's page : https://github.com/SpecDriven/specdriven-app/blob/main/tests/taskProjects.test.ts#L56 ]
+[test: a new project starts with its page, which is not listed as a task : https://github.com/SpecDriven/specdriven-app/blob/main/tests/taskProjects.test.ts#L67 ]
+[test: a project is assigned on its page, and the listing names its owner : https://github.com/SpecDriven/specdriven-app/blob/main/tests/taskProjects.test.ts#L97 ]
+[test: a project's page is not renamed, moved or deleted as a task, and no task takes its name : https://github.com/SpecDriven/specdriven-app/blob/main/tests/taskProjects.test.ts#L118 ]
+[test: renaming a project renames its folder and its heading, and deleting it counts only tasks : https://github.com/SpecDriven/specdriven-app/blob/main/tests/taskProjects.test.ts#L139 ]
+[test: a folder made before projects gets its page the first time it is opened : https://github.com/SpecDriven/specdriven-app/blob/main/tests/taskProjects.test.ts#L175 ]
+[test: the sidebar's project header follows its page's heading and owner : https://github.com/SpecDriven/specdriven-app/blob/main/tests/taskProjects.test.ts#L194 ]
+[test: the tasks routes list projects and open a project's page : https://github.com/SpecDriven/specdriven-app/blob/main/tests/taskProjects.test.ts#L215 ]

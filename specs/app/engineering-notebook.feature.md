@@ -77,7 +77,7 @@ it does.
   setting off the url goes home
 
 [test: an entry url round-trips to its file, and a foreign url does not : https://github.com/SpecDriven/specdriven-app/blob/main/tests/notebook.test.ts#L269 ]
-[test: notebook routes match by method : https://github.com/SpecDriven/specdriven-app/blob/main/tests/api.test.ts#L83 ]
+[test: notebook routes match by method : https://github.com/SpecDriven/specdriven-app/blob/main/tests/api.test.ts#L86 ]
 
 ## S3: Entries are shared through git @v1 [proposed]
 
@@ -222,7 +222,7 @@ it does.
 
 [test: the notebook setting is on unless explicitly turned off : https://github.com/SpecDriven/specdriven-app/blob/main/tests/notebook.test.ts#L74 ]
 [test: a sync tick never creates the notebook folder : https://github.com/SpecDriven/specdriven-app/blob/main/tests/notebook.test.ts#L84 ]
-[test: a fresh install shows Specs alone without a settings write : https://github.com/SpecDriven/specdriven-app/blob/main/tests/pluginProfile.test.ts#L97 ]
+[test: a fresh install shows Specs alone without a settings write : https://github.com/SpecDriven/specdriven-app/blob/main/tests/pluginProfile.test.ts#L98 ]
 [test: an older file with a folder but no plugin list keeps the Notebook on in that folder : https://github.com/SpecDriven/specdriven-app/blob/main/tests/pluginProfile.test.ts#L185 ]
 
 ## S9: Write an entry @v1 [proposed]

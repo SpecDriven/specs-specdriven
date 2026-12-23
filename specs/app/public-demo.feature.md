@@ -32,7 +32,7 @@ plugins in tab order"). What a demo could show next is on the roadmap
 - and the pane marks the session as a simulation, and the whole session
   writes nothing into the demo's files
 
-[test: the coding agent pane is on and is the only target on offer : https://github.com/SpecDriven/specdriven-app/blob/main/tests/demo.test.ts#L117 ]
+[test: the coding agent pane is on and is the only target on offer : https://github.com/SpecDriven/specdriven-app/blob/main/tests/demo.test.ts#L118 ]
 [test: a demo session starts and plays a scripted Claude Code turn : https://github.com/SpecDriven/specdriven-app/blob/main/tests/demoAgent.test.ts#L215 ]
 [test: readBrief pulls the name and the specs out of the generated prompt : https://github.com/SpecDriven/specdriven-app/blob/main/tests/demoAgent.test.ts#L140 ]
 [test: the script streams its text before settling it : https://github.com/SpecDriven/specdriven-app/blob/main/tests/demoAgent.test.ts#L164 ]
@@ -55,11 +55,11 @@ plugins in tab order"). What a demo could show next is on the roadmap
   shows it as it was
 - and page loads at the same moment each end up on a complete copy
 
-[test: a page load reseeds — the edit is gone, the folder is a new generation : https://github.com/SpecDriven/specdriven-app/blob/main/tests/demo.test.ts#L214 ]
-[test: edits land in the working copy; the pristine snapshot is untouched : https://github.com/SpecDriven/specdriven-app/blob/main/tests/demo.test.ts#L197 ]
-[test: publishing a feature succeeds locally and stays inside the working copy : https://github.com/SpecDriven/specdriven-app/blob/main/tests/demo.test.ts#L236 ]
-[test: a roadmap edit lands in the working copy; the snapshot is untouched : https://github.com/SpecDriven/specdriven-app/blob/main/tests/demo.test.ts#L180 ]
-[test: concurrent page loads serialize into consistent generations : https://github.com/SpecDriven/specdriven-app/blob/main/tests/demo.test.ts#L228 ]
+[test: a page load reseeds — the edit is gone, the folder is a new generation : https://github.com/SpecDriven/specdriven-app/blob/main/tests/demo.test.ts#L217 ]
+[test: edits land in the working copy; the pristine snapshot is untouched : https://github.com/SpecDriven/specdriven-app/blob/main/tests/demo.test.ts#L200 ]
+[test: publishing a feature succeeds locally and stays inside the working copy : https://github.com/SpecDriven/specdriven-app/blob/main/tests/demo.test.ts#L239 ]
+[test: a roadmap edit lands in the working copy; the snapshot is untouched : https://github.com/SpecDriven/specdriven-app/blob/main/tests/demo.test.ts#L181 ]
+[test: concurrent page loads serialize into consistent generations : https://github.com/SpecDriven/specdriven-app/blob/main/tests/demo.test.ts#L231 ]
 
 ## S3: Nothing in the demo reaches GitHub or the visitor's machine @v1 [proposed]
 
@@ -77,11 +77,11 @@ plugins in tab order"). What a demo could show next is on the roadmap
 - and switching plugins on and off, and every cosmetic setting, still saves
   as on the desktop
 
-[test: GitHub sign-in routes refuse in demo mode : https://github.com/SpecDriven/specdriven-app/blob/main/tests/demo.test.ts#L309 ]
-[test: the data directory, git engine and sync server are pinned (403) : https://github.com/SpecDriven/specdriven-app/blob/main/tests/demo.test.ts#L252 ]
-[test: plugin folders, trust and marketplaces are pinned (403); switching plugins still saves : https://github.com/SpecDriven/specdriven-app/blob/main/tests/demo.test.ts#L274 ]
-[test: no native folder chooser — /api/choose-folder is 501 : https://github.com/SpecDriven/specdriven-app/blob/main/tests/demo.test.ts#L352 ]
-[test: the demo tracks the app repo's issues and refuses every write : https://github.com/SpecDriven/specdriven-app/blob/main/tests/demo.test.ts#L328 ]
+[test: GitHub sign-in routes refuse in demo mode : https://github.com/SpecDriven/specdriven-app/blob/main/tests/demo.test.ts#L312 ]
+[test: the data directory, git engine and sync server are pinned (403) : https://github.com/SpecDriven/specdriven-app/blob/main/tests/demo.test.ts#L255 ]
+[test: plugin folders, trust and marketplaces are pinned (403); switching plugins still saves : https://github.com/SpecDriven/specdriven-app/blob/main/tests/demo.test.ts#L277 ]
+[test: no native folder chooser — /api/choose-folder is 501 : https://github.com/SpecDriven/specdriven-app/blob/main/tests/demo.test.ts#L355 ]
+[test: the demo tracks the app repo's issues and refuses every write : https://github.com/SpecDriven/specdriven-app/blob/main/tests/demo.test.ts#L331 ]
 
 ## S4: The demo opens on its own dataset @v1 [proposed]
 
@@ -98,12 +98,12 @@ plugins in tab order"). What a demo could show next is on the roadmap
   switched off, and the dataset has content for each one a visitor turns
   on
 
-[test: boot state names the demo — ephemeral folder, no chooser, js git, no cron : https://github.com/SpecDriven/specdriven-app/blob/main/tests/demo.test.ts#L103 ]
-[test: the demo user is Test User, not the OS account : https://github.com/SpecDriven/specdriven-app/blob/main/tests/demo.test.ts#L369 ]
-[test: state carries the app version — the demo shows it beside the user : https://github.com/SpecDriven/specdriven-app/blob/main/tests/demo.test.ts#L357 ]
-[test: state carries the source url of the running version : https://github.com/SpecDriven/specdriven-app/blob/main/tests/demo.test.ts#L364 ]
-[test: Specs alone, and every other optional setting on except IntelliJ IDEA : https://github.com/SpecDriven/specdriven-app/blob/main/tests/demo.test.ts#L143 ]
-[test: a visitor turns the roadmap on and it lists the dataset's pages : https://github.com/SpecDriven/specdriven-app/blob/main/tests/demo.test.ts#L128 ]
+[test: boot state names the demo — ephemeral folder, no chooser, js git, no cron : https://github.com/SpecDriven/specdriven-app/blob/main/tests/demo.test.ts#L104 ]
+[test: the demo user is Test User, not the OS account : https://github.com/SpecDriven/specdriven-app/blob/main/tests/demo.test.ts#L372 ]
+[test: state carries the app version — the demo shows it beside the user : https://github.com/SpecDriven/specdriven-app/blob/main/tests/demo.test.ts#L360 ]
+[test: state carries the source url of the running version : https://github.com/SpecDriven/specdriven-app/blob/main/tests/demo.test.ts#L367 ]
+[test: Specs alone, and every other optional setting on except IntelliJ IDEA : https://github.com/SpecDriven/specdriven-app/blob/main/tests/demo.test.ts#L145 ]
+[test: a visitor turns the roadmap on and it lists the dataset's pages : https://github.com/SpecDriven/specdriven-app/blob/main/tests/demo.test.ts#L130 ]
 
 ## S5: The hosted image runs the demo when DEMO_MODE is set @v1 [proposed]
 

@@ -114,7 +114,7 @@ folder — `../acme-app` — which holds for every teammate with the same layout
   without the controls
 
 [test: where the settings are read-only, the rows show and the controls do not : https://github.com/SpecDriven/specdriven-app/blob/main/tests/projectSettingsPage.test.tsx#L372 ]
-[test: project settings routes match GET and PUT, and the specs link its POST : https://github.com/SpecDriven/specdriven-app/blob/main/tests/api.test.ts#L26 ]
+[test: project settings routes match GET and PUT, and the specs link its POST : https://github.com/SpecDriven/specdriven-app/blob/main/tests/api.test.ts#L27 ]
 
 ## S6: The settings file is created for every data folder @v1 [proposed]
 

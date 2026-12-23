@@ -156,7 +156,7 @@ Tests is a plugin in the SpecDriven marketplace, tagged `experimental`. It was b
 - and it does so once: a Tests removed from Settings → Plugins stays removed
 - and a start that cannot reach the marketplace, or finds no Tests in it, installs nothing, says so in the log, and tries again next start
 - and an app that never had Tests on installs nothing: it is there to install from the marketplace, and a folder with test data no longer switches it on by itself
-- and the hosted app has no Tests, as it runs no server half of a marketplace plugin; the test data stays in the data folder
+- and the hosted app has no Tests, as its image does not carry the plugin; the test data stays in the data folder
 - and the demo installs it for a visitor to switch on
 
 [test: Tests on from when it was built in is installed though its row is tagged experimental, and only there : https://github.com/SpecDriven/specdriven-app/blob/main/tests/retiredAutoInstall.test.ts#L213 ]

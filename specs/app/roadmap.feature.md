@@ -20,7 +20,7 @@ On Sync, commit all files in this folder.
 [test: the Roadmap setting is off unless explicitly turned on : https://github.com/SpecDriven/specdriven-app/blob/main/tests/roadmap.test.ts#L61 ]
 [test: ensurePageFolder creates the roadmap folder once : https://github.com/SpecDriven/specdriven-app/blob/main/tests/roadmap.test.ts#L69 ]
 [test: a sync tick creates the folder only when the setting is on : https://github.com/SpecDriven/specdriven-app/blob/main/tests/roadmap.test.ts#L79 ]
-[test: a sync tick commits and pushes every file in the roadmap folder : https://github.com/SpecDriven/specdriven-app/blob/main/tests/roadmap.test.ts#L95 ]
+[test: a sync tick commits and pushes every file in the roadmap folder : https://github.com/SpecDriven/specdriven-app/blob/main/tests/roadmap.test.ts#L92 ]
 
 ## S2: Reorder roadmap pages @v1 [proposed]
 
@@ -41,9 +41,9 @@ On Sync, commit all files in this folder.
   folder here, Rename, Delete — with a "+ New folder" button beside
   "+ New page"
 
-[test: the roadmap tab and folder keep an order of their own : https://github.com/SpecDriven/specdriven-app/blob/main/tests/roadmapOrder.test.ts#L48 ]
-[test: roadmap pages move up and down one place, the next-to-last to the bottom : https://github.com/SpecDriven/specdriven-app/blob/main/tests/roadmapOrder.test.ts#L53 ]
-[test: the roadmap routes list folders and move a page to the bottom : https://github.com/SpecDriven/specdriven-app/blob/main/tests/roadmapOrder.test.ts#L98 ]
+[test: the roadmap folder keeps an order of its own : https://github.com/SpecDriven/specdriven-app/blob/main/tests/roadmapOrder.test.ts#L47 ]
+[test: roadmap pages move up and down one place, the next-to-last to the bottom : https://github.com/SpecDriven/specdriven-app/blob/main/tests/roadmapOrder.test.ts#L51 ]
+[test: the roadmap routes list folders and move a page to the bottom : https://github.com/SpecDriven/specdriven-app/blob/main/tests/roadmapOrder.test.ts#L96 ]
 
 ## S3: The roadmap follows the data folder @v1 [proposed]
 
@@ -122,12 +122,28 @@ On Sync, commit all files in this folder.
   the page back on the next sync
 - and only the roadmap's pages are archived; the read-only site lists none
 
-[test: archiving removes the markdown and keeps the document, in one pushed commit : https://github.com/SpecDriven/specdriven-app/blob/main/tests/roadmapArchive.test.ts#L54 ]
-[test: a restored page comes back as it was, last in its folder, pushed : https://github.com/SpecDriven/specdriven-app/blob/main/tests/roadmapArchive.test.ts#L87 ]
-[test: an archived page is deleted for good with its document, pushed : https://github.com/SpecDriven/specdriven-app/blob/main/tests/roadmapArchive.test.ts#L115 ]
-[test: archiving takes in an edit the sync tick has not absorbed yet : https://github.com/SpecDriven/specdriven-app/blob/main/tests/roadmapArchive.test.ts#L129 ]
-[test: an archived page's name is not taken by another page, nor saved over : https://github.com/SpecDriven/specdriven-app/blob/main/tests/roadmapArchive.test.ts#L144 ]
-[test: markdown put back beside an archived document brings the page back : https://github.com/SpecDriven/specdriven-app/blob/main/tests/roadmapArchive.test.ts#L161 ]
-[test: deleting a folder keeps the archived pages that were in it : https://github.com/SpecDriven/specdriven-app/blob/main/tests/roadmapArchive.test.ts#L172 ]
-[test: only the roadmap's pages are archived : https://github.com/SpecDriven/specdriven-app/blob/main/tests/roadmapArchive.test.ts#L185 ]
-[test: the roadmap routes archive, list, restore and delete a page : https://github.com/SpecDriven/specdriven-app/blob/main/tests/roadmapArchive.test.ts#L191 ]
+[test: archiving removes the markdown and keeps the document, in one pushed commit : https://github.com/SpecDriven/specdriven-app/blob/main/tests/roadmapArchive.test.ts#L55 ]
+[test: a restored page comes back as it was, last in its folder, pushed : https://github.com/SpecDriven/specdriven-app/blob/main/tests/roadmapArchive.test.ts#L88 ]
+[test: an archived page is deleted for good with its document, pushed : https://github.com/SpecDriven/specdriven-app/blob/main/tests/roadmapArchive.test.ts#L116 ]
+[test: archiving takes in an edit the sync tick has not absorbed yet : https://github.com/SpecDriven/specdriven-app/blob/main/tests/roadmapArchive.test.ts#L130 ]
+[test: an archived page's name is not taken by another page, nor saved over : https://github.com/SpecDriven/specdriven-app/blob/main/tests/roadmapArchive.test.ts#L145 ]
+[test: markdown put back beside an archived document brings the page back : https://github.com/SpecDriven/specdriven-app/blob/main/tests/roadmapArchive.test.ts#L162 ]
+[test: deleting a folder keeps the archived pages that were in it : https://github.com/SpecDriven/specdriven-app/blob/main/tests/roadmapArchive.test.ts#L173 ]
+[test: only the roadmap's pages are archived : https://github.com/SpecDriven/specdriven-app/blob/main/tests/roadmapArchive.test.ts#L186 ]
+[test: the roadmap routes archive, list, restore and delete a page : https://github.com/SpecDriven/specdriven-app/blob/main/tests/roadmapArchive.test.ts#L192 ]
+
+## S6: An app that had Roadmap on installs it from the marketplace @v1 [proposed]
+
+- Given: Roadmap was on — in a folder's plugins, or by the Roadmap switch from before plugins — and the app no longer has it built in (after 0.1.341)
+- When: the app starts and finds Roadmap is not installed
+- Then: it installs Roadmap from the SpecDriven marketplace, and Roadmap is on where it was, with the pages, their order and the archived ones as they were
+- and it does so once: a Roadmap removed from Settings → Plugins stays removed, and the pages stay in the data folder
+- and a start that cannot reach the marketplace, or finds no Roadmap in it, installs nothing, says so in the log, and tries again next start
+- and an app that never had Roadmap on installs nothing: it is there to install from the marketplace, and a folder with roadmap pages no longer switches it on by itself
+- and the hosted app has Roadmap from its image, on where it was
+- and the demo installs it for a visitor to switch on, and the public specs site shows it
+
+[test: the Roadmap on from when it was built in is installed, and only there : https://github.com/SpecDriven/specdriven-app/blob/main/tests/retiredAutoInstall.test.ts#L229 ]
+[test: a marketplace that cannot be reached, or a failed install, means another try next start : https://github.com/SpecDriven/specdriven-app/blob/main/tests/retiredAutoInstall.test.ts#L122 ]
+[test: a settings file with the old switches is rewritten as the profile on start, and works as it did : https://github.com/SpecDriven/specdriven-app/blob/main/tests/pluginProfile.test.ts#L70 ]
+[test: the image takes them in where its workers look, and Excalidraw is one : https://github.com/SpecDriven/specdriven-app/blob/main/tests/imagePluginRelease.test.ts#L82 ]
