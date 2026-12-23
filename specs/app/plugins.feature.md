@@ -97,10 +97,10 @@ its folder is.
   another name — shows the same consent, naming what it replaces, and on
   confirmation swaps a fresh copy at the ref the index names in for the
   installed folder, the plugin on as before
-- and in the hosted demo none of this is offered: it installs the Event
-  Models from the SpecDriven marketplace itself when it starts, and a
-  visitor browses the marketplace, the Event Models marked installed, with
-  no Install, Update, Remove or Refresh
+- and in the hosted demo none of this is offered: it installs the plugins
+  it shows from the SpecDriven marketplace itself when it starts, the Event
+  Models not among them, and a visitor browses the marketplace, those
+  plugins marked installed, with no Install, Update, Remove or Refresh
 
 [test: a subdirectory plugin is staged and described first, and installed only on confirmation : https://github.com/SpecDriven/specdriven-app/blob/main/tests/pluginMarketplace.test.ts#L344 ]
 [test: a plugin is reinstalled from a marketplace that was removed and added back under another name : https://github.com/SpecDriven/specdriven-app/blob/main/tests/pluginMarketplace.test.ts#L395 ]
@@ -108,7 +108,7 @@ its folder is.
 [test: Remove deletes the whole folder while another process is still deleting files in it : https://github.com/SpecDriven/specdriven-app/blob/main/tests/pluginMarketplace.test.ts#L521 ]
 [test: a plugin the app cannot run is refused with the reason and nothing is left behind : https://github.com/SpecDriven/specdriven-app/blob/main/tests/pluginMarketplace.test.ts#L429 ]
 [test: the hosted demo browses the marketplaces, never refreshed, and changes nothing : https://github.com/SpecDriven/specdriven-app/blob/main/tests/pluginMarketplace.test.ts#L717 ]
-[test: the hosted demo installs the Event Models and qTest from the marketplace at start and lists them on : https://github.com/SpecDriven/specdriven-app/blob/main/tests/pluginMarketplace.test.ts#L745 ]
+[test: the hosted demo installs its plugins from the marketplace at start, and not the Event Models : https://github.com/SpecDriven/specdriven-app/blob/main/tests/pluginMarketplace.test.ts#L745 ]
 
 ## S3: A plugin is scaffolded, built and linked from the command line @v1 [proposed]
 
@@ -126,6 +126,8 @@ its folder is.
 - and `specdriven plugin build [dir]` bundles `src/` into `dist/host.js` and
   `dist/client.js`, the browser half over the app's own React, so the
   desktop app can load it
+- and the plugin's own code and its libraries get that same React, whichever
+  way they import or require it
 - and `specdriven plugin link <dir>` adds the folder to this machine's
   profile sources, from where the app finds it like any other folder
 - and a bad id, a folder already in use or an unknown command are refused
@@ -133,6 +135,8 @@ its folder is.
 
 [test: plugin new, build and link take a plugin from nothing to a mounted tab : https://github.com/SpecDriven/specdriven-app/blob/main/tests/pluginCli.test.ts#L56 ]
 [test: plugin new refuses a bad id or a folder in use, and an unknown command shows the usage : https://github.com/SpecDriven/specdriven-app/blob/main/tests/pluginCli.test.ts#L98 ]
+[test: a browser half that takes React's default export loads over the app's React : https://github.com/SpecDriven/specdriven-app/blob/main/tests/pluginClientBuild.test.tsx#L58 ]
+[test: a browser half's libraries share the app's React, one that requires it and one that imports it : https://github.com/SpecDriven/specdriven-app/blob/main/tests/pluginClientBuild.test.tsx#L71 ]
 
 ## S4: A plugin loads from a local folder @v1 [proposed]
 
@@ -274,7 +278,7 @@ its folder is.
 - and an id in the list that no source provides is reported on the
   Plugins page and otherwise ignored
 - and the hosted demo starts with Specs alone (and Excalidraw, which it
-  installs from the marketplace): the other built-in plugins, and the Event Models, qTest, Tests and Roadmap
+  installs from the marketplace): the other built-in plugins, and qTest, Tests and Roadmap
   it installs from there too, are listed on the
   Plugins page switched off, for a visitor to turn on
 - and the list is device-local, like the switches it replaces: it does not
@@ -330,8 +334,8 @@ its folder is.
 - and neither the hosted app, the hosted demo nor the read-only site pulls
   at all
 
-[test: a start pulls the marketplaces when an external plugin is installed : https://github.com/SpecDriven/specdriven-app/blob/main/tests/pluginMarketplace.test.ts#L848 ]
-[test: a start leaves the marketplaces alone with the built-ins only : https://github.com/SpecDriven/specdriven-app/blob/main/tests/pluginMarketplace.test.ts#L850 ]
+[test: a start pulls the marketplaces when an external plugin is installed : https://github.com/SpecDriven/specdriven-app/blob/main/tests/pluginMarketplace.test.ts#L851 ]
+[test: a start leaves the marketplaces alone with the built-ins only : https://github.com/SpecDriven/specdriven-app/blob/main/tests/pluginMarketplace.test.ts#L853 ]
 [test: the start's refresh pulls the default marketplace always and the others only when an external plugin is installed, and logs one it cannot reach : https://github.com/SpecDriven/specdriven-app/blob/main/tests/autoInstall.test.ts#L206 ]
 [test: the default marketplace is known by its url, whatever its name : https://github.com/SpecDriven/specdriven-app/blob/main/tests/pluginUpdates.test.ts#L39 ]
 
@@ -422,7 +426,7 @@ its folder is.
 [test: a plugin whose index row is newer, or pinned to another ref, is offered; nothing else is : https://github.com/SpecDriven/specdriven-app/blob/main/tests/pluginUpdates.test.ts#L64 ]
 [test: versions compare part by part, a pre-release before its release : https://github.com/SpecDriven/specdriven-app/blob/main/tests/pluginUpdates.test.ts#L30 ]
 [test: the start's check reads the installed plugins against the indexes it is handed : https://github.com/SpecDriven/specdriven-app/blob/main/tests/pluginUpdates.test.ts#L91 ]
-[test: a start pulls the marketplaces when an external plugin is installed : https://github.com/SpecDriven/specdriven-app/blob/main/tests/pluginMarketplace.test.ts#L848 ]
+[test: a start pulls the marketplaces when an external plugin is installed : https://github.com/SpecDriven/specdriven-app/blob/main/tests/pluginMarketplace.test.ts#L851 ]
 [test: lists each plugin ticked, with the version installed and the one offered : https://github.com/SpecDriven/specdriven-app/blob/main/tests/pluginUpdatesDialog.test.tsx#L84 ]
 [test: Update runs the ticked plugins in order and closes once all are updated : https://github.com/SpecDriven/specdriven-app/blob/main/tests/pluginUpdatesDialog.test.tsx#L95 ]
 [test: a failure is shown beside its row, the others still update, and Close answers : https://github.com/SpecDriven/specdriven-app/blob/main/tests/pluginUpdatesDialog.test.tsx#L107 ]

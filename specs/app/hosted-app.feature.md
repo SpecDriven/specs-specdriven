@@ -836,10 +836,10 @@ version (app/open-source-license.feature.md).
 [test: the token handed out is for the repository GitHub named, by its id, and never for another : https://github.com/SpecDriven/specdriven-app/blob/main/tests/gatewayGithubApp.test.ts#L184 ]
 [test: a refusal says the same whether the app is not installed or the person has no access : https://github.com/SpecDriven/specdriven-app/blob/main/tests/gatewayGithubApp.test.ts#L206 ]
 [test: when a worker stops, the tokens it was given end, and one still being made is never handed out : https://github.com/SpecDriven/specdriven-app/blob/main/tests/gatewayGithubApp.test.ts#L382 ]
-[test: git's helper answers git with the repository's token, and with nothing when there is none to ask for : https://github.com/SpecDriven/specdriven-app/blob/main/tests/gatewayTokenSocket.test.ts#L153 ]
-[test: a real git clones and pushes with the token its helper fetched, which is nowhere in its environment : https://github.com/SpecDriven/specdriven-app/blob/main/tests/gatewayTokenSocket.test.ts#L165 ]
-[test: the bundled engine asks the gateway the same way, with no git installed : https://github.com/SpecDriven/specdriven-app/blob/main/tests/gatewayTokenSocket.test.ts#L219 ]
-[test: the repository is the first two parts of a url's path : https://github.com/SpecDriven/specdriven-app/blob/main/tests/gatewayTokenSocket.test.ts#L145 ]
+[test: git's helper answers git with the repository's token, and with nothing when there is none to ask for : https://github.com/SpecDriven/specdriven-app/blob/main/tests/gatewayTokenSocket.test.ts#L179 ]
+[test: a real git clones and pushes with the token its helper fetched, which is nowhere in its environment : https://github.com/SpecDriven/specdriven-app/blob/main/tests/gatewayTokenSocket.test.ts#L191 ]
+[test: the bundled engine asks the gateway the same way, with no git installed : https://github.com/SpecDriven/specdriven-app/blob/main/tests/gatewayTokenSocket.test.ts#L245 ]
+[test: the repository is the first two parts of a url's path : https://github.com/SpecDriven/specdriven-app/blob/main/tests/gatewayTokenSocket.test.ts#L171 ]
 [test: with the service's GitHub App, the sign-in is who the person is and holds no token : https://github.com/SpecDriven/specdriven-app/blob/main/tests/hostedMode.test.ts#L130 ]
 [test: what a failed sync says to do names the app where the service has one : https://github.com/SpecDriven/specdriven-app/blob/main/tests/hostedMode.test.ts#L144 ]
 [test: where the service has a GitHub App, the hint names the app and the connected account, not a token : https://github.com/SpecDriven/specdriven-app/blob/main/tests/hostedStartNav.test.tsx#L40 ]
@@ -864,13 +864,13 @@ version (app/open-source-license.feature.md).
 - and the socket goes when the worker stops, and a worker that asks a
   moment before its gateway listens waits for it
 
-[test: the gateway's uid listens in a folder only that worker can enter, and answers that worker's uid alone : https://github.com/SpecDriven/specdriven-app/blob/main/tests/gatewayTokenSocket.test.ts#L262 ]
-[test: the kernel says which uid is on the other end of a socket : https://github.com/SpecDriven/specdriven-app/blob/main/tests/gatewayTokenSocket.test.ts#L321 ]
-[test: only the worker's uid is answered, and anyone else on the other end is hung up on unheard : https://github.com/SpecDriven/specdriven-app/blob/main/tests/gatewayTokenSocket.test.ts#L98 ]
-[test: a worker asks for one repository and gets its token, or the reason there is none : https://github.com/SpecDriven/specdriven-app/blob/main/tests/gatewayTokenSocket.test.ts#L78 ]
-[test: one request a connection, so what is not a request gets no token and nothing after the first line is read : https://github.com/SpecDriven/specdriven-app/blob/main/tests/gatewayTokenSocket.test.ts#L87 ]
-[test: the socket goes with the worker, and one that is not there yet is waited for a moment : https://github.com/SpecDriven/specdriven-app/blob/main/tests/gatewayTokenSocket.test.ts#L132 ]
-[test: a gateway that hangs up before the request is sent gives no token either, and that is what is said : https://github.com/SpecDriven/specdriven-app/blob/main/tests/gatewayTokenSocket.test.ts#L114 ]
+[test: the gateway's uid listens in a folder only that worker can enter, and answers that worker's uid alone : https://github.com/SpecDriven/specdriven-app/blob/main/tests/gatewayTokenSocket.test.ts#L288 ]
+[test: the kernel says which uid is on the other end of a socket : https://github.com/SpecDriven/specdriven-app/blob/main/tests/gatewayTokenSocket.test.ts#L347 ]
+[test: only the worker's uid is answered, and anyone else on the other end is hung up on unheard : https://github.com/SpecDriven/specdriven-app/blob/main/tests/gatewayTokenSocket.test.ts#L99 ]
+[test: a worker asks for one repository and gets its token, or the reason there is none : https://github.com/SpecDriven/specdriven-app/blob/main/tests/gatewayTokenSocket.test.ts#L79 ]
+[test: one request a connection, so what is not a request gets no token and nothing after the first line is read : https://github.com/SpecDriven/specdriven-app/blob/main/tests/gatewayTokenSocket.test.ts#L88 ]
+[test: the socket goes with the worker, and one that is not there yet is waited for a moment : https://github.com/SpecDriven/specdriven-app/blob/main/tests/gatewayTokenSocket.test.ts#L158 ]
+[test: a gateway that hangs up before the request is sent gives no token either, and that is what is said : https://github.com/SpecDriven/specdriven-app/blob/main/tests/gatewayTokenSocket.test.ts#L132 ]
 
 ## S37: Start AI Session opens Claude Code with the prompt @v1 [proposed]
 

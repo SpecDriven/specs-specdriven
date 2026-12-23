@@ -39,8 +39,8 @@ The app keeps a log of its own work: sync ticks, git commands, document saves, p
 - and the GitHub CLI's account and hosts, which the settings read reports and the CLI answers over the network, are asked for together as the app starts, so the page's first read does not wait for them one after the other
 - Otherwise: the demo and the read-only site, whose pages report nothing
 
-[test: opening a folder is logged with its sync and how long the first read waited : https://github.com/SpecDriven/specdriven-app/blob/main/tests/appStartSync.test.ts#L161 ]
+[test: opening a folder is logged with its sync and how long the first read waited : https://github.com/SpecDriven/specdriven-app/blob/main/tests/appStartSync.test.ts#L188 ]
 [test: POST /api/logs/open writes the page's timings as one line, numbers only : https://github.com/SpecDriven/specdriven-app/blob/main/tests/logs.test.ts#L233 ]
 [test: posts the phases in whole milliseconds : https://github.com/SpecDriven/specdriven-app/blob/main/tests/bootStateRetry.test.ts#L96 ]
 [test: a server that cannot be told is nobody's concern : https://github.com/SpecDriven/specdriven-app/blob/main/tests/bootStateRetry.test.ts#L117 ]
-[test: the GitHub CLI is asked for its account and hosts as the app starts, not by the page : https://github.com/SpecDriven/specdriven-app/blob/main/tests/appStartSync.test.ts#L208 ]
+[test: the GitHub CLI is asked for its account and hosts as the app starts, not by the page : https://github.com/SpecDriven/specdriven-app/blob/main/tests/appStartSync.test.ts#L241 ]

@@ -93,8 +93,8 @@ was beside it; a file a newer app wrote is read as it is.
   list is the latest data
 - and a folder that is not a git repo, or whose pull fails, is still selected
 
-[test: picking a data folder pulls it before the client reads it : https://github.com/SpecDriven/specdriven-app/blob/main/tests/appStartSync.test.ts#L92 ]
-[test: a data folder that is not a git repo is still selectable : https://github.com/SpecDriven/specdriven-app/blob/main/tests/appStartSync.test.ts#L111 ]
+[test: picking a data folder pulls it before the client reads it : https://github.com/SpecDriven/specdriven-app/blob/main/tests/appStartSync.test.ts#L117 ]
+[test: a data folder that is not a git repo is still selectable : https://github.com/SpecDriven/specdriven-app/blob/main/tests/appStartSync.test.ts#L138 ]
 
 ## S4: a profile folder keeps a dev run's settings apart @v1 [proposed]
 
@@ -231,7 +231,7 @@ was beside it; a file a newer app wrote is read as it is.
   next reload tick rather than an app that never opens
 - and a pull that fails is logged; the app still opens on the data on disk
 
-[test: the data repo is pulled on app start, before the first read : https://github.com/SpecDriven/specdriven-app/blob/main/tests/appStartSync.test.ts#L82 ]
+[test: the data repo is pulled on app start, before the first read : https://github.com/SpecDriven/specdriven-app/blob/main/tests/appStartSync.test.ts#L107 ]
 
 ## S13: the first-run clone lands in the repos folder on Windows too @v1 [proposed]
 
@@ -456,7 +456,7 @@ was beside it; a file a newer app wrote is read as it is.
   on every later sync tick
 - and a sync that fails, or never begins, does not leave the page waiting
 
-[test: the first read does not wait for the commit and push of what was saved : https://github.com/SpecDriven/specdriven-app/blob/main/tests/appStartSync.test.ts#L129 ]
+[test: the first read does not wait for the commit and push of what was saved : https://github.com/SpecDriven/specdriven-app/blob/main/tests/appStartSync.test.ts#L156 ]
 [test: a tick says the folder can be read before it commits and pushes : https://github.com/SpecDriven/specdriven-app/blob/main/tests/reload.test.ts#L218 ]
 [test: a reader who asks while a tick waits its turn is told by that tick, once : https://github.com/SpecDriven/specdriven-app/blob/main/tests/reload.test.ts#L260 ]
 [test: a tick that fails still lets its reader go : https://github.com/SpecDriven/specdriven-app/blob/main/tests/reload.test.ts#L281 ]
