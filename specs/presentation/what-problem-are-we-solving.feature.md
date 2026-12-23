@@ -6,7 +6,7 @@
 
 What problem are we trying to solve ?
 
-## S1: Where are specs now? @v1 [proposed]
+## S1: Where are specs now? @v1 [published]
 
 **Created by:** David Vydra
 
@@ -15,7 +15,7 @@ What problem are we trying to solve ?
 PM: Aha!, Figma
 UX: Figma
 PM, Eng, Test: Jira, Wiki, Teams chats, Meeting notes
-Test: qTest, X
+Test: qTest, XRay
 
 ![tower-of-babel.excalidraw](/.images/tower-of-babel-excalidraw-1803c5ef.svg)
 
