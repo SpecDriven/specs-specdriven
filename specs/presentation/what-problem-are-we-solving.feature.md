@@ -2,7 +2,7 @@
 
 **Created by:** David Vydra
 
-**Updated by:** David Vydra
+**Updated by:** vydra
 
 What problem are we trying to solve ?
 
@@ -10,14 +10,14 @@ What problem are we trying to solve ?
 
 **Created by:** David Vydra
 
-**Updated by:** David Vydra
+**Updated by:** vydra
 
 PM: Aha!, Figma
 UX: Figma
 PM, Eng, Test: Jira, Wiki, Teams chats, Meeting notes
 Test: qTest
 
-![tower-of-babel.excalidraw](/.images/tower-of-babel-excalidraw-25316346.svg)
+![tower-of-babel.excalidraw](/.images/tower-of-babel-excalidraw-1803c5ef.svg)
 
 ## S2: Where they should be @v1 [proposed]
 
