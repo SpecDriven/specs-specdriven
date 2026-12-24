@@ -98,8 +98,7 @@ version (app/open-source-license.feature.md).
 - and outside the hosted image, where the gateway cannot change user ids,
   the workers share its user and the gateway logs a warning
 
-[test: each worker runs as its own uid, owning its folders alone : https://github.com/SpecDriven/specdriven-app/blob/main/tests/gatewayWorkers.test.ts#L217 ]
-[test: the worker command drops to the user's uid with no way back, under its caps : https://github.com/SpecDriven/specdriven-app/blob/main/tests/gatewayWorkers.test.ts#L588 ]
+[test: the worker command drops to the user's uid with no way back, under its caps : https://github.com/SpecDriven/specdriven-app/blob/main/tests/gatewayWorkers.test.ts#L193 ]
 [test: a data repo's code-repo path is ignored, so it cannot point into another user's folder : https://github.com/SpecDriven/specdriven-app/blob/main/tests/hostedMode.test.ts#L172 ]
 
 ## S5: Accounts survive a redeploy @v1 [proposed]
@@ -132,7 +131,7 @@ version (app/open-source-license.feature.md).
 [test: a push that loses a race to another writer is redone on top of it : https://github.com/SpecDriven/specdriven-app/blob/main/tests/gatewayDatastore.test.ts#L209 ]
 [test: the token and repo come from the environment; no token means no datastore : https://github.com/SpecDriven/specdriven-app/blob/main/tests/gatewayDatastore.test.ts#L67 ]
 [test: the token reaches git through the credential helper's environment, not argv : https://github.com/SpecDriven/specdriven-app/blob/main/tests/gatewayDatastore.test.ts#L78 ]
-[test: the worker environment carries the user's folders and secrets, not the gateway's keys : https://github.com/SpecDriven/specdriven-app/blob/main/tests/gatewayWorkers.test.ts#L68 ]
+[test: the worker environment carries the user's folders and secrets, not the gateway's keys : https://github.com/SpecDriven/specdriven-app/blob/main/tests/gatewayWorkers.test.ts#L65 ]
 
 ## S6: Admins give and take the admin role @v1 [proposed]
 
@@ -192,8 +191,7 @@ version (app/open-source-license.feature.md).
 [test: when an account's folder cannot be deleted, the account stays, signed out : https://github.com/SpecDriven/specdriven-app/blob/main/tests/gatewayServer.test.ts#L504 ]
 [test: an admin may delete another account, but not their own, a missing one or the last admin : https://github.com/SpecDriven/specdriven-app/blob/main/tests/gatewayAdmin.test.ts#L131 ]
 [test: deleting an account takes everything tied to it, and its allowed entries stay without who added them : https://github.com/SpecDriven/specdriven-app/blob/main/tests/gatewayAdmin.test.ts#L145 ]
-[test: a deleted account's folder goes once its worker is stopped, and never while it runs : https://github.com/SpecDriven/specdriven-app/blob/main/tests/gatewaySpawner.test.ts#L240 ]
-[test: deleting an account ends its uid's processes and deletes its folder, and touches no one else's : https://github.com/SpecDriven/specdriven-app/blob/main/tests/gatewayWorkers.test.ts#L387 ]
+[test: a deleted account's folder goes once its worker is stopped, and never while it runs : https://github.com/SpecDriven/specdriven-app/blob/main/tests/gatewaySpawner.test.ts#L237 ]
 
 ## S9: Change the password on the account page @v1 [proposed]
 
@@ -224,10 +222,10 @@ version (app/open-source-license.feature.md).
 [test: signed in, the app's pages come from the gateway and its API from the worker : https://github.com/SpecDriven/specdriven-app/blob/main/tests/gatewayServer.test.ts#L230 ]
 [test: two users reach two different workers : https://github.com/SpecDriven/specdriven-app/blob/main/tests/gatewayServer.test.ts#L239 ]
 [test: request bodies pass through and streamed answers stream : https://github.com/SpecDriven/specdriven-app/blob/main/tests/gatewayServer.test.ts#L249 ]
-[test: two users get two workers with separate settings, folders and environments : https://github.com/SpecDriven/specdriven-app/blob/main/tests/gatewayWorkers.test.ts#L106 ]
-[test: restart stops the worker; the next request starts a fresh one : https://github.com/SpecDriven/specdriven-app/blob/main/tests/gatewayWorkers.test.ts#L133 ]
-[test: idle workers are stopped by the sweep : https://github.com/SpecDriven/specdriven-app/blob/main/tests/gatewayWorkers.test.ts#L180 ]
-[test: user ids that are not UUIDs never become paths : https://github.com/SpecDriven/specdriven-app/blob/main/tests/gatewayWorkers.test.ts#L102 ]
+[test: two users get two workers with separate settings, folders and environments : https://github.com/SpecDriven/specdriven-app/blob/main/tests/gatewayWorkers.test.ts#L103 ]
+[test: restart stops the worker; the next request starts a fresh one : https://github.com/SpecDriven/specdriven-app/blob/main/tests/gatewayWorkers.test.ts#L130 ]
+[test: idle workers are stopped by the sweep : https://github.com/SpecDriven/specdriven-app/blob/main/tests/gatewayWorkers.test.ts#L177 ]
+[test: user ids that are not UUIDs never become paths : https://github.com/SpecDriven/specdriven-app/blob/main/tests/gatewayWorkers.test.ts#L99 ]
 [test: page paths get the shell : https://github.com/SpecDriven/specdriven-app/blob/main/tests/gatewayAppShell.test.ts#L26 ]
 [test: bundled assets are served immutable, and nothing outside the build is : https://github.com/SpecDriven/specdriven-app/blob/main/tests/gatewayAppShell.test.ts#L34 ]
 [test: the API, plugin bundles and writes are the worker's : https://github.com/SpecDriven/specdriven-app/blob/main/tests/gatewayAppShell.test.ts#L42 ]
@@ -423,7 +421,7 @@ version (app/open-source-license.feature.md).
 [test: a ciphertext moved to another user or name, or altered, does not open : https://github.com/SpecDriven/specdriven-app/blob/main/tests/gatewaySecrets.test.ts#L33 ]
 [test: a different master key cannot open the secret : https://github.com/SpecDriven/specdriven-app/blob/main/tests/gatewaySecrets.test.ts#L43 ]
 [test: the store keeps ciphertext only and lists hints, never values : https://github.com/SpecDriven/specdriven-app/blob/main/tests/gatewaySecrets.test.ts#L55 ]
-[test: the worker environment carries the user's folders and secrets, not the gateway's keys : https://github.com/SpecDriven/specdriven-app/blob/main/tests/gatewayWorkers.test.ts#L68 ]
+[test: the worker environment carries the user's folders and secrets, not the gateway's keys : https://github.com/SpecDriven/specdriven-app/blob/main/tests/gatewayWorkers.test.ts#L65 ]
 [test: the env token backend reads the gateway's record and refuses to change it : https://github.com/SpecDriven/specdriven-app/blob/main/tests/hostedMode.test.ts#L118 ]
 
 ## S21: Signing in opens the page that was asked for, and never another site @v1 [proposed]
@@ -463,12 +461,10 @@ version (app/open-source-license.feature.md).
   that worker from starting; folders from before this rule are brought in
   line on each worker's next start
 
-[test: links a worker leaves in its folders lead the gateway nowhere : https://github.com/SpecDriven/specdriven-app/blob/main/tests/gatewayWorkers.test.ts#L281 ]
-[test: a folder that is a link, or another uid's, stops the worker from starting : https://github.com/SpecDriven/specdriven-app/blob/main/tests/gatewayWorkers.test.ts#L316 ]
 [test: the worker names its account as git's author, in a file of its own : https://github.com/SpecDriven/specdriven-app/blob/main/tests/gatewayWorkerStart.test.ts#L35 ]
 [test: a link where the git author goes is replaced, and what it points at is untouched : https://github.com/SpecDriven/specdriven-app/blob/main/tests/gatewayWorkerStart.test.ts#L43 ]
 [test: the worker writes the remembered repos into a settings file that is missing, and keeps one that is there : https://github.com/SpecDriven/specdriven-app/blob/main/tests/gatewayWorkerStart.test.ts#L53 ]
-[test: a command the gateway runs for a worker carries none of the gateway's environment : https://github.com/SpecDriven/specdriven-app/blob/main/tests/gatewayLimits.test.ts#L126 ]
+[test: a command the gateway runs for a worker carries none of the gateway's environment : https://github.com/SpecDriven/specdriven-app/blob/main/tests/gatewayLimits.test.ts#L111 ]
 
 ## S23: Stopping a worker ends everything it started @v1 [proposed]
 
@@ -482,9 +478,7 @@ version (app/open-source-license.feature.md).
 - **And** a process that ends whatever is sent to end it is ended all the
   same
 
-[test: stopping a worker ends every process of its uid, and no one else's : https://github.com/SpecDriven/specdriven-app/blob/main/tests/gatewayWorkers.test.ts#L344 ]
-[test: only a worker's uid can have its processes ended : https://github.com/SpecDriven/specdriven-app/blob/main/tests/gatewayWorkers.test.ts#L558 ]
-[test: a process that ends whatever is sent to end it is ended all the same : https://github.com/SpecDriven/specdriven-app/blob/main/tests/gatewayWorkers.test.ts#L541 ]
+[test: only a worker's uid can have its processes ended : https://github.com/SpecDriven/specdriven-app/blob/main/tests/gatewayWorkers.test.ts#L183 ]
 
 ## S24: A repository's contents cannot make a hosted worker run code @v1 [proposed]
 
@@ -524,13 +518,11 @@ version (app/open-source-license.feature.md).
 - **And** the service's variables set these numbers; the two budgets are off
   unless set
 
-[test: a worker starts under the kernel's caps on processes and open files : https://github.com/SpecDriven/specdriven-app/blob/main/tests/gatewayWorkers.test.ts#L568 ]
 [test: limits come from the environment; what is unset or not a number keeps its default : https://github.com/SpecDriven/specdriven-app/blob/main/tests/gatewayLimits.test.ts#L40 ]
 [test: a folder's size and the volume's free space are measured; what is not there is not : https://github.com/SpecDriven/specdriven-app/blob/main/tests/gatewayLimits.test.ts#L55 ]
 [test: no worker starts while the volume is nearly full : https://github.com/SpecDriven/specdriven-app/blob/main/tests/gatewayLimits.test.ts#L66 ]
 [test: a worker whose folder is over its budget is stopped, and starts again once it is under : https://github.com/SpecDriven/specdriven-app/blob/main/tests/gatewayLimits.test.ts#L80 ]
-[test: a worker holding more memory than its budget is stopped, and starts again when asked : https://github.com/SpecDriven/specdriven-app/blob/main/tests/gatewayLimits.test.ts#L105 ]
-[test: where there is no /proc entry, a process's memory is not known : https://github.com/SpecDriven/specdriven-app/blob/main/tests/gatewayLimits.test.ts#L119 ]
+[test: where there is no /proc entry, a process's memory is not known : https://github.com/SpecDriven/specdriven-app/blob/main/tests/gatewayLimits.test.ts#L104 ]
 
 ## S26: A worker's answer cannot act on the gateway's pages @v1 [proposed]
 
@@ -568,18 +560,16 @@ version (app/open-source-license.feature.md).
   connection to it
 - **And** on a developer's machine there is one process, and it says so
 
-[test: started as root, the gateway that answers requests is not root, and a person's worker runs as their own uid : https://github.com/SpecDriven/specdriven-app/blob/main/tests/gatewaySpawner.test.ts#L322 ]
-[test: the spawner starts a worker only for a user id that is one and a uid that is a worker's : https://github.com/SpecDriven/specdriven-app/blob/main/tests/gatewaySpawner.test.ts#L57 ]
-[test: the spawner takes an environment of plain names and text, and caps and a port that are numbers in range : https://github.com/SpecDriven/specdriven-app/blob/main/tests/gatewaySpawner.test.ts#L77 ]
-[test: the spawner's socket answers only a connection that says the key, and only messages of its own kind : https://github.com/SpecDriven/specdriven-app/blob/main/tests/gatewaySpawner.test.ts#L131 ]
-[test: a wrong key is refused, a worker's end reaches the gateway, and a lost spawner is noticed : https://github.com/SpecDriven/specdriven-app/blob/main/tests/gatewaySpawner.test.ts#L190 ]
-[test: a settings file filled to break the spawner's connection fails that one answer and nothing else : https://github.com/SpecDriven/specdriven-app/blob/main/tests/gatewaySpawner.test.ts#L167 ]
-[test: a worker started through the spawner's socket serves its person, and stops when asked : https://github.com/SpecDriven/specdriven-app/blob/main/tests/gatewaySpawner.test.ts#L209 ]
-[test: the gateway's folder on the volume takes in the database and datastore an older volume kept beside it : https://github.com/SpecDriven/specdriven-app/blob/main/tests/gatewaySpawner.test.ts#L277 ]
-[test: root hands the gateway's folder to the gateway's uid once, and stays out of it afterwards : https://github.com/SpecDriven/specdriven-app/blob/main/tests/gatewaySpawner.test.ts#L302 ]
+[test: the spawner starts a worker only for a user id that is one and a uid that is a worker's : https://github.com/SpecDriven/specdriven-app/blob/main/tests/gatewaySpawner.test.ts#L54 ]
+[test: the spawner takes an environment of plain names and text, and caps and a port that are numbers in range : https://github.com/SpecDriven/specdriven-app/blob/main/tests/gatewaySpawner.test.ts#L74 ]
+[test: the spawner's socket answers only a connection that says the key, and only messages of its own kind : https://github.com/SpecDriven/specdriven-app/blob/main/tests/gatewaySpawner.test.ts#L128 ]
+[test: a wrong key is refused, a worker's end reaches the gateway, and a lost spawner is noticed : https://github.com/SpecDriven/specdriven-app/blob/main/tests/gatewaySpawner.test.ts#L187 ]
+[test: a settings file filled to break the spawner's connection fails that one answer and nothing else : https://github.com/SpecDriven/specdriven-app/blob/main/tests/gatewaySpawner.test.ts#L164 ]
+[test: a worker started through the spawner's socket serves its person, and stops when asked : https://github.com/SpecDriven/specdriven-app/blob/main/tests/gatewaySpawner.test.ts#L206 ]
+[test: the gateway's folder on the volume takes in the database and datastore an older volume kept beside it : https://github.com/SpecDriven/specdriven-app/blob/main/tests/gatewaySpawner.test.ts#L274 ]
 [test: a worker's settings are read as text by one side and made sense of by the other : https://github.com/SpecDriven/specdriven-app/blob/main/tests/gatewayRepos.test.ts#L96 ]
-[test: the launcher becomes the program it is told to, in its folder and with its environment alone : https://github.com/SpecDriven/specdriven-app/blob/main/tests/gatewaySandbox.test.ts#L160 ]
-[test: the worker command drops to the user's uid with no way back, under its caps : https://github.com/SpecDriven/specdriven-app/blob/main/tests/gatewayWorkers.test.ts#L588 ]
+[test: the launcher becomes the program it is told to, in its folder and with its environment alone : https://github.com/SpecDriven/specdriven-app/blob/main/tests/gatewaySandbox.test.ts#L159 ]
+[test: the worker command drops to the user's uid with no way back, under its caps : https://github.com/SpecDriven/specdriven-app/blob/main/tests/gatewayWorkers.test.ts#L193 ]
 
 ## S28: A worker serves only its own gateway's requests @v1 [proposed]
 
@@ -596,8 +586,7 @@ version (app/open-source-license.feature.md).
   worker's socket and nothing else in the person's folder; no other
   person's worker reaches the socket
 
-[test: a worker refuses a request that does not carry its own key : https://github.com/SpecDriven/specdriven-app/blob/main/tests/gatewayWorkers.test.ts#L145 ]
-[test: the gateway's uid reaches a worker's socket; another worker's uid does not : https://github.com/SpecDriven/specdriven-app/blob/main/tests/gatewayWorkers.test.ts#L414 ]
+[test: a worker refuses a request that does not carry its own key : https://github.com/SpecDriven/specdriven-app/blob/main/tests/gatewayWorkers.test.ts#L142 ]
 [test: a hosted worker given a key answers only a request that carries it : https://github.com/SpecDriven/specdriven-app/blob/main/tests/hostedMode.test.ts#L188 ]
 
 ## S29: The account pages have a host of their own @v1 [proposed]
@@ -702,16 +691,15 @@ version (app/open-source-license.feature.md).
 - **And** the service's variables can add hosts to the proxy's list, and can
   turn the confinement off, leaving the user id of its own
 
-[test: a worker is confined to its own folders and the proxy's port, and gets only its own environment : https://github.com/SpecDriven/specdriven-app/blob/main/tests/gatewayWorkers.test.ts#L452 ]
-[test: the worker's environment sends git and its own requests through the gateway's proxy, when there is one : https://github.com/SpecDriven/specdriven-app/blob/main/tests/gatewayWorkers.test.ts#L166 ]
-[test: a worker's plan gives it its own folders, the system and the app's code to read, and one port : https://github.com/SpecDriven/specdriven-app/blob/main/tests/gatewaySandbox.test.ts#L33 ]
-[test: the file rights follow the kernel's Landlock version, and the code is never writable : https://github.com/SpecDriven/specdriven-app/blob/main/tests/gatewaySandbox.test.ts#L47 ]
-[test: TCP is confined from Landlock 4, and only when there is a port to allow : https://github.com/SpecDriven/specdriven-app/blob/main/tests/gatewaySandbox.test.ts#L72 ]
-[test: the %s system-call filter lets a program's everyday calls through : https://github.com/SpecDriven/specdriven-app/blob/main/tests/gatewaySandbox.test.ts#L79 ]
-[test: the %s filter refuses the calls that reach other processes, mounts, namespaces and the kernel : https://github.com/SpecDriven/specdriven-app/blob/main/tests/gatewaySandbox.test.ts#L86 ]
-[test: the %s filter lets a thread or a child be made, never a namespace : https://github.com/SpecDriven/specdriven-app/blob/main/tests/gatewaySandbox.test.ts#L100 ]
-[test: the %s filter leaves a worker unix sockets and TCP, and no other kind : https://github.com/SpecDriven/specdriven-app/blob/main/tests/gatewaySandbox.test.ts#L115 ]
-[test: a call made as another architecture ends the process, and x86-64's second numbering is refused : https://github.com/SpecDriven/specdriven-app/blob/main/tests/gatewaySandbox.test.ts#L149 ]
+[test: the worker's environment sends git and its own requests through the gateway's proxy, when there is one : https://github.com/SpecDriven/specdriven-app/blob/main/tests/gatewayWorkers.test.ts#L163 ]
+[test: a worker's plan gives it its own folders, the system and the app's code to read, and one port : https://github.com/SpecDriven/specdriven-app/blob/main/tests/gatewaySandbox.test.ts#L32 ]
+[test: the file rights follow the kernel's Landlock version, and the code is never writable : https://github.com/SpecDriven/specdriven-app/blob/main/tests/gatewaySandbox.test.ts#L46 ]
+[test: TCP is confined from Landlock 4, and only when there is a port to allow : https://github.com/SpecDriven/specdriven-app/blob/main/tests/gatewaySandbox.test.ts#L71 ]
+[test: the %s system-call filter lets a program's everyday calls through : https://github.com/SpecDriven/specdriven-app/blob/main/tests/gatewaySandbox.test.ts#L78 ]
+[test: the %s filter refuses the calls that reach other processes, mounts, namespaces and the kernel : https://github.com/SpecDriven/specdriven-app/blob/main/tests/gatewaySandbox.test.ts#L85 ]
+[test: the %s filter lets a thread or a child be made, never a namespace : https://github.com/SpecDriven/specdriven-app/blob/main/tests/gatewaySandbox.test.ts#L99 ]
+[test: the %s filter leaves a worker unix sockets and TCP, and no other kind : https://github.com/SpecDriven/specdriven-app/blob/main/tests/gatewaySandbox.test.ts#L114 ]
+[test: a call made as another architecture ends the process, and x86-64's second numbering is refused : https://github.com/SpecDriven/specdriven-app/blob/main/tests/gatewaySandbox.test.ts#L148 ]
 [test: workers may reach GitHub and its API, a stand-in the environment names, and what the operator adds : https://github.com/SpecDriven/specdriven-app/blob/main/tests/gatewayEgress.test.ts#L53 ]
 [test: a tunnel to a host on the list is opened, and bytes pass both ways : https://github.com/SpecDriven/specdriven-app/blob/main/tests/gatewayEgress.test.ts#L70 ]
 [test: a tunnel anywhere else is refused, and the refusal is logged : https://github.com/SpecDriven/specdriven-app/blob/main/tests/gatewayEgress.test.ts#L79 ]
@@ -735,11 +723,10 @@ version (app/open-source-license.feature.md).
 - **And** `bun src/gateway/index.ts probe` prints the same line on any
   machine
 
-[test: on this kernel, a confined process keeps to its folder and its one port : https://github.com/SpecDriven/specdriven-app/blob/main/tests/gatewaySandbox.test.ts#L242 ]
-[test: what holds a worker is said in one line, and so is what does not : https://github.com/SpecDriven/specdriven-app/blob/main/tests/gatewaySandbox.test.ts#L182 ]
-[test: asking what this kernel offers changes nothing, and the answer names what is missing : https://github.com/SpecDriven/specdriven-app/blob/main/tests/gatewaySandbox.test.ts#L207 ]
-[test: where the system has no way to confine a worker, nothing is applied and that is said : https://github.com/SpecDriven/specdriven-app/blob/main/tests/gatewaySandbox.test.ts#L227 ]
-[test: the confinement is on unless the service is told otherwise : https://github.com/SpecDriven/specdriven-app/blob/main/tests/gatewaySandbox.test.ts#L233 ]
+[test: what holds a worker is said in one line, and so is what does not : https://github.com/SpecDriven/specdriven-app/blob/main/tests/gatewaySandbox.test.ts#L181 ]
+[test: asking what this kernel offers changes nothing, and the answer names what is missing : https://github.com/SpecDriven/specdriven-app/blob/main/tests/gatewaySandbox.test.ts#L206 ]
+[test: where the system has no way to confine a worker, nothing is applied and that is said : https://github.com/SpecDriven/specdriven-app/blob/main/tests/gatewaySandbox.test.ts#L226 ]
+[test: the confinement is on unless the service is told otherwise : https://github.com/SpecDriven/specdriven-app/blob/main/tests/gatewaySandbox.test.ts#L232 ]
 
 ## S34: A person connects their GitHub account instead of pasting a token @v1 [proposed]
 
@@ -836,10 +823,10 @@ version (app/open-source-license.feature.md).
 [test: the token handed out is for the repository GitHub named, by its id, and never for another : https://github.com/SpecDriven/specdriven-app/blob/main/tests/gatewayGithubApp.test.ts#L184 ]
 [test: a refusal says the same whether the app is not installed or the person has no access : https://github.com/SpecDriven/specdriven-app/blob/main/tests/gatewayGithubApp.test.ts#L206 ]
 [test: when a worker stops, the tokens it was given end, and one still being made is never handed out : https://github.com/SpecDriven/specdriven-app/blob/main/tests/gatewayGithubApp.test.ts#L382 ]
-[test: git's helper answers git with the repository's token, and with nothing when there is none to ask for : https://github.com/SpecDriven/specdriven-app/blob/main/tests/gatewayTokenSocket.test.ts#L195 ]
-[test: a real git clones and pushes with the token its helper fetched, which is nowhere in its environment : https://github.com/SpecDriven/specdriven-app/blob/main/tests/gatewayTokenSocket.test.ts#L207 ]
-[test: the bundled engine asks the gateway the same way, with no git installed : https://github.com/SpecDriven/specdriven-app/blob/main/tests/gatewayTokenSocket.test.ts#L261 ]
-[test: the repository is the first two parts of a url's path : https://github.com/SpecDriven/specdriven-app/blob/main/tests/gatewayTokenSocket.test.ts#L187 ]
+[test: git's helper answers git with the repository's token, and with nothing when there is none to ask for : https://github.com/SpecDriven/specdriven-app/blob/main/tests/gatewayTokenSocket.test.ts#L193 ]
+[test: a real git clones and pushes with the token its helper fetched, which is nowhere in its environment : https://github.com/SpecDriven/specdriven-app/blob/main/tests/gatewayTokenSocket.test.ts#L205 ]
+[test: the bundled engine asks the gateway the same way, with no git installed : https://github.com/SpecDriven/specdriven-app/blob/main/tests/gatewayTokenSocket.test.ts#L259 ]
+[test: the repository is the first two parts of a url's path : https://github.com/SpecDriven/specdriven-app/blob/main/tests/gatewayTokenSocket.test.ts#L185 ]
 [test: with the service's GitHub App, the sign-in is who the person is and holds no token : https://github.com/SpecDriven/specdriven-app/blob/main/tests/hostedMode.test.ts#L130 ]
 [test: what a failed sync says to do names the app where the service has one : https://github.com/SpecDriven/specdriven-app/blob/main/tests/hostedMode.test.ts#L144 ]
 [test: where the service has a GitHub App, the hint names the app and the connected account, not a token : https://github.com/SpecDriven/specdriven-app/blob/main/tests/hostedStartNav.test.tsx#L40 ]
@@ -864,13 +851,11 @@ version (app/open-source-license.feature.md).
 - and the socket goes when the worker stops, and a worker that asks a
   moment before its gateway listens waits for it
 
-[test: the gateway's uid listens in a folder only that worker can enter, and answers that worker's uid alone : https://github.com/SpecDriven/specdriven-app/blob/main/tests/gatewayTokenSocket.test.ts#L304 ]
-[test: the kernel says which uid is on the other end of a socket : https://github.com/SpecDriven/specdriven-app/blob/main/tests/gatewayTokenSocket.test.ts#L363 ]
-[test: only the worker's uid is answered, and anyone else on the other end is hung up on unheard : https://github.com/SpecDriven/specdriven-app/blob/main/tests/gatewayTokenSocket.test.ts#L99 ]
-[test: a worker asks for one repository and gets its token, or the reason there is none : https://github.com/SpecDriven/specdriven-app/blob/main/tests/gatewayTokenSocket.test.ts#L79 ]
-[test: one request a connection, so what is not a request gets no token and nothing after the first line is read : https://github.com/SpecDriven/specdriven-app/blob/main/tests/gatewayTokenSocket.test.ts#L88 ]
-[test: the socket goes with the worker, and one that is not there yet is waited for a moment : https://github.com/SpecDriven/specdriven-app/blob/main/tests/gatewayTokenSocket.test.ts#L158 ]
-[test: a gateway that hangs up before the request is sent gives no token either, and that is what is said : https://github.com/SpecDriven/specdriven-app/blob/main/tests/gatewayTokenSocket.test.ts#L132 ]
+[test: only the worker's uid is answered, and anyone else on the other end is hung up on unheard : https://github.com/SpecDriven/specdriven-app/blob/main/tests/gatewayTokenSocket.test.ts#L97 ]
+[test: a worker asks for one repository and gets its token, or the reason there is none : https://github.com/SpecDriven/specdriven-app/blob/main/tests/gatewayTokenSocket.test.ts#L77 ]
+[test: one request a connection, so what is not a request gets no token and nothing after the first line is read : https://github.com/SpecDriven/specdriven-app/blob/main/tests/gatewayTokenSocket.test.ts#L86 ]
+[test: the socket goes with the worker, and one that is not there yet is waited for a moment : https://github.com/SpecDriven/specdriven-app/blob/main/tests/gatewayTokenSocket.test.ts#L156 ]
+[test: a gateway that hangs up before the request is sent gives no token either, and that is what is said : https://github.com/SpecDriven/specdriven-app/blob/main/tests/gatewayTokenSocket.test.ts#L130 ]
 
 ## S37: Start AI Session opens Claude Code with the prompt @v1 [proposed]
 
