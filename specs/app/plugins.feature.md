@@ -704,7 +704,7 @@ one by hand.
 [test: a url that is not a feature's is not the Specs tab's : https://github.com/SpecDriven/specdriven-app/blob/main/tests/specsRoute.test.ts#L25 ]
 [test: a tab with no home view always has its door, and the door is home : https://github.com/SpecDriven/specdriven-app/blob/main/tests/specsRoute.test.ts#L29 ]
 [test: switched off with a feature open and on again, Specs has let the feature go : https://github.com/SpecDriven/specdriven-app/blob/main/tests/specsPlugin.test.tsx#L416 ]
-[test: a reload tick shows the open feature as the folder now has it, and nothing of it with Specs off : https://github.com/SpecDriven/specdriven-app/blob/main/tests/specsPlugin.test.tsx#L524 ]
+[test: a reload tick shows the open feature as the folder now has it, and nothing of it with Specs off : https://github.com/SpecDriven/specdriven-app/blob/main/tests/specsPlugin.test.tsx#L546 ]
 
 ## S25: A folder's plugins are picked from its data the first time it opens @v1 [proposed]
 
@@ -1122,5 +1122,7 @@ The GitHub issues plugin was `issues` and is now `github-issues`. A list saved u
 - **When** the app reads the list
 - **Then** GitHub issues is on for that folder, as `github-issues`
 - and a list that names both has it once
+- and the Issues tab, when it was the one left open, is still the one shown, and issues opened lately are still under Recent in the command palette
 
 [test: a list that names the Issues plugin by its old id has GitHub issues on : https://github.com/SpecDriven/specdriven-app/blob/main/tests/pluginProfile.test.ts#L373 ]
+[test: the Issues tab left open and a Recent issue are kept from before the plugin's id changed : https://github.com/SpecDriven/specdriven-app/blob/main/tests/specsPlugin.test.tsx#L507 ]

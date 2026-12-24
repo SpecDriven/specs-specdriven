@@ -149,7 +149,7 @@ leave the window blank).
 [test: a file that is not there in a synced folder is a stale link : https://github.com/SpecDriven/specdriven-app/blob/main/tests/linkSync.test.ts#L55 ]
 [test: a miss behind a failed pull names the pull, not the link : https://github.com/SpecDriven/specdriven-app/blob/main/tests/linkSync.test.ts#L59 ]
 [test: any other answer is reported as what it is : https://github.com/SpecDriven/specdriven-app/blob/main/tests/linkSync.test.ts#L69 ]
-[test: a link to a feature that is not there says so and opens home : https://github.com/SpecDriven/specdriven-app/blob/main/tests/specsPlugin.test.tsx#L547 ]
+[test: a link to a feature that is not there says so and opens home : https://github.com/SpecDriven/specdriven-app/blob/main/tests/specsPlugin.test.tsx#L569 ]
 
 ## S5: link to a missing scenario @v1 [proposed]
 
