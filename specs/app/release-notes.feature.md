@@ -72,4 +72,4 @@ merged since the release before it, each linked to its pull request.
 [test: the installed version's release is marked as installed : https://github.com/SpecDriven/specdriven-app/blob/main/tests/whatsNewPage.test.tsx#L84 ]
 [test: the build carries the notes for the version it is : https://github.com/SpecDriven/specdriven-app/blob/main/tests/whatsNewPage.test.tsx#L94 ]
 [test: What's new reads back every release the file lists, newest first : https://github.com/SpecDriven/specdriven-app/blob/main/tests/releaseNotes.test.ts#L94 ]
-[test: What's new has its own url : https://github.com/SpecDriven/specdriven-app/blob/main/tests/route.test.ts#L320 ]
+[test: What's new has its own url : https://github.com/SpecDriven/specdriven-app/blob/main/tests/route.test.ts#L304 ]

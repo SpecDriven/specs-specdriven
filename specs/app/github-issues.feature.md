@@ -79,14 +79,14 @@ Allow to access GitHub issues from the app.
   draft; a form emptied by hand leaves no draft behind
 - and the demo, which creates no issues, keeps no drafts
 
-[test: a draft is saved per repository, host included, and read back : https://github.com/SpecDriven/specdriven-app/blob/main/tests/issueDraft.test.tsx#L77 ]
-[test: a blank form is no draft, so saving it clears the saved one : https://github.com/SpecDriven/specdriven-app/blob/main/tests/issueDraft.test.tsx#L86 ]
-[test: clearing forgets it; a garbled entry or an unknown repo reads as none : https://github.com/SpecDriven/specdriven-app/blob/main/tests/issueDraft.test.tsx#L94 ]
-[test: names the draft and offers Resume and Discard : https://github.com/SpecDriven/specdriven-app/blob/main/tests/issueDraft.test.tsx#L106 ]
-[test: an untitled draft says so : https://github.com/SpecDriven/specdriven-app/blob/main/tests/issueDraft.test.tsx#L116 ]
-[test: a failed create keeps the draft; the form brings it back; a later create clears it : https://github.com/SpecDriven/specdriven-app/blob/main/tests/issueDraft.test.tsx#L208 ]
-[test: the list shows the draft; Discard deletes it after a confirm : https://github.com/SpecDriven/specdriven-app/blob/main/tests/issueDraft.test.tsx#L242 ]
-[test: Discard draft on the form empties it, and only on a yes : https://github.com/SpecDriven/specdriven-app/blob/main/tests/issueDraft.test.tsx#L257 ]
+[test: a draft is saved per repository, host included, and read back : https://github.com/SpecDriven/plugins/blob/main/plugins/github-issues/test/issueDraft.test.tsx#L77 ]
+[test: a blank form is no draft, so saving it clears the saved one : https://github.com/SpecDriven/plugins/blob/main/plugins/github-issues/test/issueDraft.test.tsx#L86 ]
+[test: clearing forgets it; a garbled entry or an unknown repo reads as none : https://github.com/SpecDriven/plugins/blob/main/plugins/github-issues/test/issueDraft.test.tsx#L94 ]
+[test: names the draft and offers Resume and Discard : https://github.com/SpecDriven/plugins/blob/main/plugins/github-issues/test/issueDraft.test.tsx#L106 ]
+[test: an untitled draft says so : https://github.com/SpecDriven/plugins/blob/main/plugins/github-issues/test/issueDraft.test.tsx#L116 ]
+[test: a failed create keeps the draft; the form brings it back; a later create clears it : https://github.com/SpecDriven/plugins/blob/main/plugins/github-issues/test/issueDraft.test.tsx#L208 ]
+[test: the list shows the draft; Discard deletes it after a confirm : https://github.com/SpecDriven/plugins/blob/main/plugins/github-issues/test/issueDraft.test.tsx#L242 ]
+[test: Discard draft on the form empties it, and only on a yes : https://github.com/SpecDriven/plugins/blob/main/plugins/github-issues/test/issueDraft.test.tsx#L257 ]
 
 ## S5: GitHub issues are controlled by a switch in user settings @v1 [proposed]
 
@@ -125,6 +125,9 @@ Allow to access GitHub issues from the app.
   while an issues view is on screen — an idle app spends none of GitHub's
   rate limit
 
+[test: the issues' urls are not the core's : https://github.com/SpecDriven/specdriven-app/blob/main/tests/route.test.ts#L39 ]
+[test: the tab's urls name their views, and back : https://github.com/SpecDriven/plugins/blob/main/plugins/github-issues/test/route.test.ts#L6 ]
+
 ## S7: Pasted images in an issue are uploaded to GitHub @v1 [proposed]
 
 - Given: the user writes an issue, a change to one, or a comment whose body
@@ -143,11 +146,11 @@ Allow to access GitHub issues from the app.
   rather than failing the issue, and a body that embeds no such image is sent
   to GitHub untouched
 
-[test: a stored image is committed to the repo and its url rewritten : https://github.com/SpecDriven/specdriven-app/blob/main/tests/issues.test.ts#L305 ]
-[test: an already-committed image reuses its url without a second commit : https://github.com/SpecDriven/specdriven-app/blob/main/tests/issues.test.ts#L322 ]
-[test: an image with no bytes on disk is left as-is : https://github.com/SpecDriven/specdriven-app/blob/main/tests/issues.test.ts#L336 ]
-[test: a refused upload keeps the local link rather than failing the issue : https://github.com/SpecDriven/specdriven-app/blob/main/tests/issues.test.ts#L347 ]
-[test: a body with no app image is sent untouched, no contents call : https://github.com/SpecDriven/specdriven-app/blob/main/tests/issues.test.ts#L360 ]
+[test: a stored image is committed to the repo and its url rewritten : https://github.com/SpecDriven/plugins/blob/main/plugins/github-issues/test/issues.test.ts#L221 ]
+[test: an already-committed image reuses its url without a second commit : https://github.com/SpecDriven/plugins/blob/main/plugins/github-issues/test/issues.test.ts#L238 ]
+[test: an image with no bytes on disk is left as-is : https://github.com/SpecDriven/plugins/blob/main/plugins/github-issues/test/issues.test.ts#L252 ]
+[test: a refused upload keeps the local link rather than failing the issue : https://github.com/SpecDriven/plugins/blob/main/plugins/github-issues/test/issues.test.ts#L263 ]
+[test: a body with no app image is sent untouched, no contents call : https://github.com/SpecDriven/plugins/blob/main/plugins/github-issues/test/issues.test.ts#L276 ]
 
 ## S8: Requests to GitHub carry the user's sign-in @v1 [proposed]
 
@@ -169,6 +172,8 @@ Allow to access GitHub issues from the app.
   issues to show, and every write is refused: no New issue, Edit, Close,
   Reopen or Comment is offered, and the routes behind them answer 403
 
+[test: a refusal keeps its status and says what to do about it : https://github.com/SpecDriven/specdriven-app/blob/main/tests/issues.test.ts#L173 ]
+
 ## S9: Requests to GitHub go to the code repo's host @v1 [proposed]
 
 - Given: the code repo lives on github.com or on a GitHub Enterprise host,
@@ -188,12 +193,12 @@ Allow to access GitHub issues from the app.
 - and a GitHub Enterprise code repo gets an Issues tab when the app is signed
   in on its host, with its origin in any spelling git writes
 
-[test: issues of a GitHub Enterprise repository are read from its host's API with its token : https://github.com/SpecDriven/specdriven-app/blob/main/tests/issuesTokenHost.test.ts#L119 ]
-[test: a GitHub Enterprise token never reaches another host : https://github.com/SpecDriven/specdriven-app/blob/main/tests/issuesTokenHost.test.ts#L127 ]
-[test: a github.com sign-in goes to github.com only : https://github.com/SpecDriven/specdriven-app/blob/main/tests/issuesTokenHost.test.ts#L142 ]
-[test: with the GitHub CLI as the Git access, gh's token goes to each host gh is logged in to : https://github.com/SpecDriven/specdriven-app/blob/main/tests/issuesTokenHost.test.ts#L151 ]
-[test: an Enterprise code repo has issues when the app is signed in on its host : https://github.com/SpecDriven/specdriven-app/blob/main/tests/issuesTokenHost.test.ts#L175 ]
-[test: Enterprise remotes in every spelling name the repo on the sign-in's host only : https://github.com/SpecDriven/specdriven-app/blob/main/tests/issuesTokenHost.test.ts#L189 ]
+[test: issues of a GitHub Enterprise repository are read from its host's API with its token : https://github.com/SpecDriven/specdriven-app/blob/main/tests/issuesTokenHost.test.ts#L122 ]
+[test: a GitHub Enterprise token never reaches another host : https://github.com/SpecDriven/specdriven-app/blob/main/tests/issuesTokenHost.test.ts#L130 ]
+[test: a github.com sign-in goes to github.com only : https://github.com/SpecDriven/specdriven-app/blob/main/tests/issuesTokenHost.test.ts#L145 ]
+[test: with the GitHub CLI as the Git access, gh's token goes to each host gh is logged in to : https://github.com/SpecDriven/specdriven-app/blob/main/tests/issuesTokenHost.test.ts#L154 ]
+[test: an Enterprise code repo has issues when the app is signed in on its host : https://github.com/SpecDriven/specdriven-app/blob/main/tests/issuesTokenHost.test.ts#L178 ]
+[test: Enterprise remotes in every spelling name the repo on the sign-in's host only : https://github.com/SpecDriven/specdriven-app/blob/main/tests/issuesTokenHost.test.ts#L192 ]
 
 ## S10: The Issues tab shows the code repo's GitHub issues @v1 [proposed]
 
@@ -221,6 +226,8 @@ Allow to access GitHub issues from the app.
   worktree's too — so it works on every git engine, including the built-in
   one on a machine with no git
 
+[test: the features listing names the repository the issues are in, or none : https://github.com/SpecDriven/specdriven-app/blob/main/tests/issues.test.ts#L129 ]
+
 ## S11: Update an issue @v1 [proposed]
 
 **Created by:** vydra
@@ -237,3 +244,21 @@ Allow to access GitHub issues from the app.
   row — asks for a new title in a dialog and saves it
 - and while an edit or a comment is being typed, the reload tick leaves the
   issues alone
+
+## S12: An app that had GitHub issues on installs it from the marketplace @v1 [proposed]
+
+- Given: GitHub issues was on — in a folder's plugins, as `github-issues` or under its old id `issues`, or by the GitHub issues switch from before plugins — and the app no longer has it built in (after 0.1.346)
+- When: the app starts and finds GitHub issues is not installed
+- Then: it installs GitHub issues from the SpecDriven marketplace, and the Issues tab is there where it was
+- and it does so once: GitHub issues removed from Settings → Plugins stays removed
+- and a start that cannot reach the marketplace, or finds no GitHub issues in it, installs nothing, says so in the log, and tries again next start
+- and an app that never had GitHub issues on installs nothing: it is there to install from the marketplace
+- and the hosted app has GitHub issues from its image, on where it was
+- and the demo installs it for a visitor to switch on
+
+[test: GitHub issues on from when they were built in are installed, under the plugin's old id too, and only there : https://github.com/SpecDriven/specdriven-app/blob/main/tests/retiredAutoInstall.test.ts#L255 ]
+[test: a marketplace that cannot be reached, or a failed install, means another try next start : https://github.com/SpecDriven/specdriven-app/blob/main/tests/retiredAutoInstall.test.ts#L122 ]
+[test: a settings file with the old switches is rewritten as the profile on start, and works as it did : https://github.com/SpecDriven/specdriven-app/blob/main/tests/pluginProfile.test.ts#L73 ]
+[test: the image takes them in where its workers look, and Excalidraw is one : https://github.com/SpecDriven/specdriven-app/blob/main/tests/imagePluginRelease.test.ts#L82 ]
+[test: the routes read and write the code repo's issues, and leave with the plugin : https://github.com/SpecDriven/plugins/blob/main/plugins/github-issues/test/plugin.test.ts#L107 ]
+[test: the tab is there while the folder has a GitHub code repo, and goes with the plugin : https://github.com/SpecDriven/plugins/blob/main/plugins/github-issues/test/plugin.test.ts#L157 ]

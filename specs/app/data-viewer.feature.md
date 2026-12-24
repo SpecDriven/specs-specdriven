@@ -104,7 +104,7 @@ repo.
 [test: specs are flattened with their feature, publishedBody read as text, nested values wrapped : https://github.com/SpecDriven/specdriven-app/blob/main/tests/dataViewer.test.ts#L143 ]
 [test: the documents table carries identity, heads, chunks and sizes : https://github.com/SpecDriven/specdriven-app/blob/main/tests/dataViewer.test.ts#L159 ]
 [test: the testing document's maps and a plugin's document become rows : https://github.com/SpecDriven/specdriven-app/blob/main/tests/dataViewer.test.ts#L174 ]
-[test: Data has its own url : https://github.com/SpecDriven/specdriven-app/blob/main/tests/route.test.ts#L310 ]
+[test: Data has its own url : https://github.com/SpecDriven/specdriven-app/blob/main/tests/route.test.ts#L294 ]
 [test: listDocDirs finds every document directory and nothing else : https://github.com/SpecDriven/specdriven-app/blob/main/tests/automerge/automergeStore.test.ts#L296 ]
 [test: a local save is seen by the next request : https://github.com/SpecDriven/specdriven-app/blob/main/tests/dataViewer.test.ts#L266 ]
 [test: a plugin's own folder is a document, not an event model : https://github.com/SpecDriven/specdriven-app/blob/main/tests/dataViewer.test.ts#L188 ]

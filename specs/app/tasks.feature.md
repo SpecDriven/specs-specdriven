@@ -52,24 +52,24 @@ Integrate with Google Calendar
   text rather than being lost, and a task that already carries an estimate
   proposes that one instead of asking again
 
-[test: the Google Calendar setting is off unless explicitly turned on : https://github.com/SpecDriven/specdriven-app/blob/main/tests/estimate.test.ts#L242 ]
-[test: the Google Calendar switch the app kept is taken over once, and stays off when switched off : https://github.com/SpecDriven/specdriven-app/blob/main/tests/estimate.test.ts#L227 ]
-[test: the calendar chip shows only while Google Calendar is switched on : https://github.com/SpecDriven/specdriven-app/blob/main/tests/calendarChip.test.tsx#L98 ]
-[test: Settings → Tasks flips the Google Calendar switch : https://github.com/SpecDriven/specdriven-app/blob/main/tests/calendarChip.test.tsx#L110 ]
-[test: a task's calendar form opens on a model's estimate, and keeps the one it was made with : https://github.com/SpecDriven/specdriven-app/blob/main/tests/calendarChip.test.tsx#L120 ]
-[test: a task's calendar form opens empty when no model proposes, and on the task's own estimate without asking : https://github.com/SpecDriven/specdriven-app/blob/main/tests/calendarChip.test.tsx#L137 ]
-[test: the estimate route is 404 while Google Calendar is switched off : https://github.com/SpecDriven/specdriven-app/blob/main/tests/estimate.test.ts#L115 ]
-[test: the estimate route asks the agent once, with no tools, and answers in minutes : https://github.com/SpecDriven/specdriven-app/blob/main/tests/estimate.test.ts#L96 ]
-[test: the estimate route is 503 without an agent's CLI, 404 for a task that is not there, and 502 when the agent fails : https://github.com/SpecDriven/specdriven-app/blob/main/tests/estimate.test.ts#L123 ]
-[test: a turn the API refused carries its own words : https://github.com/SpecDriven/specdriven-app/blob/main/tests/estimate.test.ts#L143 ]
-[test: a proposal that is not a number is refused : https://github.com/SpecDriven/specdriven-app/blob/main/tests/estimate.test.ts#L150 ]
-[test: an agent exiting without an answer is 502, and the prompt asks for minutes only : https://github.com/SpecDriven/specdriven-app/blob/main/tests/estimate.test.ts#L208 ]
-[test: falls back to the presets when no proposal comes : https://github.com/SpecDriven/specdriven-app/blob/main/tests/addToCalendarForm.test.tsx#L47 ]
-[test: says when Claude proposed the estimate, and asks while it thinks : https://github.com/SpecDriven/specdriven-app/blob/main/tests/addToCalendarForm.test.tsx#L39 ]
-[test: offers the stored estimate, a start time, and the Google Calendar link : https://github.com/SpecDriven/specdriven-app/blob/main/tests/addToCalendarForm.test.tsx#L27 ]
-[test: an estimate that does not parse disables the link : https://github.com/SpecDriven/specdriven-app/blob/main/tests/addToCalendarForm.test.tsx#L59 ]
-[test: the default start is the next quarter hour : https://github.com/SpecDriven/specdriven-app/blob/main/tests/calendar.test.ts#L78 ]
-[test: the Google Calendar link carries the title, UTC start and end, and the details : https://github.com/SpecDriven/specdriven-app/blob/main/tests/calendar.test.ts#L60 ]
+[test: the Google Calendar setting is off unless explicitly turned on : https://github.com/SpecDriven/plugins/blob/main/plugins/tasks/test/estimate.test.ts#L242 ]
+[test: the Google Calendar switch the app kept is taken over once, and stays off when switched off : https://github.com/SpecDriven/plugins/blob/main/plugins/tasks/test/estimate.test.ts#L227 ]
+[test: the calendar chip shows only while Google Calendar is switched on : https://github.com/SpecDriven/plugins/blob/main/plugins/tasks/test/calendarChip.test.tsx#L98 ]
+[test: Settings → Tasks flips the Google Calendar switch : https://github.com/SpecDriven/plugins/blob/main/plugins/tasks/test/calendarChip.test.tsx#L110 ]
+[test: a task's calendar form opens on a model's estimate, and keeps the one it was made with : https://github.com/SpecDriven/plugins/blob/main/plugins/tasks/test/calendarChip.test.tsx#L120 ]
+[test: a task's calendar form opens empty when no model proposes, and on the task's own estimate without asking : https://github.com/SpecDriven/plugins/blob/main/plugins/tasks/test/calendarChip.test.tsx#L137 ]
+[test: the estimate route is 404 while Google Calendar is switched off : https://github.com/SpecDriven/plugins/blob/main/plugins/tasks/test/estimate.test.ts#L115 ]
+[test: the estimate route asks the agent once, with no tools, and answers in minutes : https://github.com/SpecDriven/plugins/blob/main/plugins/tasks/test/estimate.test.ts#L96 ]
+[test: the estimate route is 503 without an agent's CLI, 404 for a task that is not there, and 502 when the agent fails : https://github.com/SpecDriven/plugins/blob/main/plugins/tasks/test/estimate.test.ts#L123 ]
+[test: a turn the API refused carries its own words : https://github.com/SpecDriven/plugins/blob/main/plugins/tasks/test/estimate.test.ts#L143 ]
+[test: a proposal that is not a number is refused : https://github.com/SpecDriven/plugins/blob/main/plugins/tasks/test/estimate.test.ts#L150 ]
+[test: an agent exiting without an answer is 502, and the prompt asks for minutes only : https://github.com/SpecDriven/plugins/blob/main/plugins/tasks/test/estimate.test.ts#L208 ]
+[test: falls back to the presets when no proposal comes : https://github.com/SpecDriven/plugins/blob/main/plugins/tasks/test/addToCalendarForm.test.tsx#L47 ]
+[test: says when Claude proposed the estimate, and asks while it thinks : https://github.com/SpecDriven/plugins/blob/main/plugins/tasks/test/addToCalendarForm.test.tsx#L39 ]
+[test: offers the stored estimate, a start time, and the Google Calendar link : https://github.com/SpecDriven/plugins/blob/main/plugins/tasks/test/addToCalendarForm.test.tsx#L27 ]
+[test: an estimate that does not parse disables the link : https://github.com/SpecDriven/plugins/blob/main/plugins/tasks/test/addToCalendarForm.test.tsx#L59 ]
+[test: the default start is the next quarter hour : https://github.com/SpecDriven/plugins/blob/main/plugins/tasks/test/calendar.test.ts#L75 ]
+[test: the Google Calendar link carries the title, UTC start and end, and the details : https://github.com/SpecDriven/plugins/blob/main/plugins/tasks/test/calendar.test.ts#L57 ]
 [test: an estimate parses minutes, hours and both, and formats back canonically : https://github.com/SpecDriven/specdriven-app/blob/main/tests/taskEstimate.test.ts#L10 ]
 [test: an estimate outside one minute to a week, or in words, is not one : https://github.com/SpecDriven/specdriven-app/blob/main/tests/taskEstimate.test.ts#L27 ]
 [test: the Estimate line is read and written like the assignment's : https://github.com/SpecDriven/specdriven-app/blob/main/tests/taskEstimate.test.ts#L38 ]
@@ -195,3 +195,21 @@ Examples
 [test: a folder made before projects gets its page the first time it is opened : https://github.com/SpecDriven/specdriven-app/blob/main/tests/taskProjects.test.ts#L174 ]
 [test: the sidebar's project header follows its page's heading and owner : https://github.com/SpecDriven/specdriven-app/blob/main/tests/taskProjects.test.ts#L193 ]
 [test: the tasks routes list projects and open a project's page : https://github.com/SpecDriven/specdriven-app/blob/main/tests/taskProjects.test.ts#L214 ]
+
+## S8: An app that had Tasks on installs it from the marketplace @v1 [proposed]
+
+- Given: Tasks was on — in a folder's plugins, or by the Tasks switch from before plugins — and the app no longer has it built in (after 0.1.345)
+- When: the app starts and finds Tasks is not installed
+- Then: it installs Tasks from the SpecDriven marketplace, and Tasks is on where it was, with the tasks, their order, their projects and the Google Calendar switch as they were
+- and it does so once: Tasks removed from Settings → Plugins stays removed, and the pages stay in the data folder
+- and a start that cannot reach the marketplace, or finds no Tasks in it, installs nothing, says so in the log, and tries again next start
+- and an app that never had Tasks on installs nothing: it is there to install from the marketplace, and a folder with tasks no longer switches it on by itself
+- and the hosted app has Tasks from its image, on where it was
+- and the demo installs it for a visitor to switch on
+
+[test: Tasks on from when they were built in are installed, and only there : https://github.com/SpecDriven/specdriven-app/blob/main/tests/retiredAutoInstall.test.ts#L242 ]
+[test: a marketplace that cannot be reached, or a failed install, means another try next start : https://github.com/SpecDriven/specdriven-app/blob/main/tests/retiredAutoInstall.test.ts#L122 ]
+[test: a settings file with the old switches is rewritten as the profile on start, and works as it did : https://github.com/SpecDriven/specdriven-app/blob/main/tests/pluginProfile.test.ts#L73 ]
+[test: the image takes them in where its workers look, and Excalidraw is one : https://github.com/SpecDriven/specdriven-app/blob/main/tests/imagePluginRelease.test.ts#L82 ]
+[test: the routes list the tasks with their projects, save one, and leave with the plugin : https://github.com/SpecDriven/plugins/blob/main/plugins/tasks/test/plugin.test.ts#L49 ]
+[test: the tab claims /tasks and Settings has its section while the plugin is mounted : https://github.com/SpecDriven/plugins/blob/main/plugins/tasks/test/plugin.test.ts#L69 ]

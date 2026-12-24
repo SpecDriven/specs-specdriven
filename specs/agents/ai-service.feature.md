@@ -29,7 +29,7 @@ A plugin says in its manifest that it requires the service (`requires: { "ai": "
 
 [test: every use follows the default, and a use with a pick of its own follows that : https://github.com/SpecDriven/specdriven-app/blob/main/tests/aiService.test.ts#L125 ]
 [test: a change in the settings is followed at the next call, with nothing declared again : https://github.com/SpecDriven/specdriven-app/blob/main/tests/aiService.test.ts#L153 ]
-[test: the estimate asks the agent Settings → AI names, no longer Claude alone : https://github.com/SpecDriven/specdriven-app/blob/main/tests/estimate.test.ts#L165 ]
+[test: the estimate asks the agent Settings → AI names, no longer Claude alone : https://github.com/SpecDriven/plugins/blob/main/plugins/tasks/test/estimate.test.ts#L165 ]
 [test: with no agent named the import asks the one Settings → AI keeps for it, on its model : https://github.com/SpecDriven/plugins/blob/main/plugins/import-specs/test/importRoutes.test.ts#L247 ]
 
 ## S3: A pick whose agent is gone is passed over @v1 [proposed]
