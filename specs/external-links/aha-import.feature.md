@@ -47,8 +47,8 @@ again into the feature it made.
 [test: offers the url and key fields, the key as a password : https://github.com/SpecDriven/plugins/blob/main/plugins/import-specs/test/ahaDialogs.test.tsx#L67 ]
 [test: is the origin of the site url, or of any record url of it : https://github.com/SpecDriven/specdriven-app/blob/main/tests/ahaUrl.test.ts#L82 ]
 [test: two urls are the same site by origin, whatever the case : https://github.com/SpecDriven/specdriven-app/blob/main/tests/ahaUrl.test.ts#L88 ]
-[test: each kind keeps its own file, and a kind gives the same store every time : https://github.com/SpecDriven/specdriven-app/blob/main/tests/persistence/siteTokens.test.ts#L122 ]
-[test: two tokens saved at the same moment are both kept : https://github.com/SpecDriven/specdriven-app/blob/main/tests/persistence/siteTokens.test.ts#L180 ]
+[test: each kind keeps its own file, and a kind gives the same store every time : https://github.com/SpecDriven/specdriven-app/blob/main/tests/persistence/siteTokens.test.ts#L121 ]
+[test: two tokens saved at the same moment are both kept : https://github.com/SpecDriven/specdriven-app/blob/main/tests/persistence/siteTokens.test.ts#L179 ]
 [test: one kind's tokens are not another's : https://github.com/SpecDriven/specdriven-app/blob/main/tests/siteTokens.test.ts#L74 ]
 
 ## S2: Import a feature by its url @v1 [proposed]

@@ -12,8 +12,8 @@ and push the damage to the whole team, so it must notice and stop.
 The data folder says which format it is in, in
 `.specdriven/data-format.yaml`:
 
-    format: 4
-    minAppVersion: "0.1.296"
+    format: 5
+    minAppVersion: "0.1.345"
 
 `format` is a number raised by hand only when a release changes the data in a
 way an older release would misread — a document schema bump, a layout
@@ -42,6 +42,10 @@ Formats so far:
   `.specdriven/data-format.yaml` (project-settings.feature.md "A settings file
   from before YAML is converted"). An earlier release cannot see either: it
   would make an empty `project-settings.json` and push it.
+- 5: every link of a feature or scenario is in one list, whatever the tool
+  ("Every link moves into one list" below). An earlier release looks for the
+  tickets and the qTest test case where they used to be, finds none, and
+  would write the files without them.
 
 ## S1: A blocked app does not push @v1 [proposed]
 
@@ -175,3 +179,34 @@ on backend:
 [test: a folder in the first format is raised to this app's : https://github.com/SpecDriven/specdriven-app/blob/main/tests/dataFormat.test.ts#L76 ]
 [test: whichever marker names the higher format is the folder's : https://github.com/SpecDriven/specdriven-app/blob/main/tests/dataFormat.test.ts#L99 ]
 [test: a YAML marker git left conflict markers in reads as its highest format : https://github.com/SpecDriven/specdriven-app/blob/main/tests/dataFormat.test.ts#L142 ]
+
+## S7: Every link moves into one list @v1 [proposed]
+
+- Given: a data folder from before format 5, where a feature's tickets and
+  its qTest test case were kept apart
+- When: this app opens it or syncs it for the first time
+- Then: each feature and scenario has one list with the same links, and what
+  qTest's publishing remembered of a feature is kept
+- and the `.feature.md` files are not touched, whichever way "Publish
+  external links" is set
+- and published scenarios stay published, at the same version
+- and a link line that stood in a scenario's text only because the scenario
+  already had a link becomes a link, when it is of another tool
+- and two people opening the folder at the same time end with the same
+  links, each once, and with what each of them changes next
+- and a link set in an earlier release that had not synced yet is taken in
+  when it arrives
+
+[test: the tickets, the test case and its module's parent, each under a key of its own as format 4 had them : https://github.com/SpecDriven/specdriven-app/blob/main/tests/automerge/linkConversion.test.ts#L59 ]
+[test: the feature's one ticket, from before several : https://github.com/SpecDriven/specdriven-app/blob/main/tests/automerge/linkConversion.test.ts#L79 ]
+[test: no link at all, and no scenario : https://github.com/SpecDriven/specdriven-app/blob/main/tests/automerge/linkConversion.test.ts#L86 ]
+[test: schema 2's `scenarios`, and schema 1's flags for the status : https://github.com/SpecDriven/specdriven-app/blob/main/tests/automerge/linkConversion.test.ts#L92 ]
+[test: under a published scenario becomes its link, and the scenario is still published as it reads : https://github.com/SpecDriven/specdriven-app/blob/main/tests/automerge/linkConversion.test.ts#L108 ]
+[test: a second line of the same tool stays text : https://github.com/SpecDriven/specdriven-app/blob/main/tests/automerge/linkConversion.test.ts#L123 ]
+[test: a feature's second test case joins its links : https://github.com/SpecDriven/specdriven-app/blob/main/tests/automerge/linkConversion.test.ts#L129 ]
+[test: the file keeps its bytes, and the next save keeps the conversion : https://github.com/SpecDriven/specdriven-app/blob/main/tests/automerge/linkConversion.test.ts#L185 ]
+[test: with Publish external links off the file stays without links, and none is lost : https://github.com/SpecDriven/specdriven-app/blob/main/tests/automerge/linkConversion.test.ts#L200 ]
+[test: converting the same document make the very same change, and keep what each edits next : https://github.com/SpecDriven/specdriven-app/blob/main/tests/automerge/linkConversion.test.ts#L222 ]
+[test: converting copies that had moved apart end the same, with every link once : https://github.com/SpecDriven/specdriven-app/blob/main/tests/automerge/linkConversion.test.ts#L237 ]
+[test: one still on the old format has the links it set afterwards taken in : https://github.com/SpecDriven/specdriven-app/blob/main/tests/automerge/linkConversion.test.ts#L246 ]
+[test: a document from before the list is migrated by the first change : https://github.com/SpecDriven/specdriven-app/blob/main/tests/featureTickets.test.ts#L118 ]

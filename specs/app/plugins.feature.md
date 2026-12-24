@@ -256,7 +256,7 @@ its folder is.
 
 [test: each marketplace is cloned through the git engine and its index listed; a broken one is reported on its own row : https://github.com/SpecDriven/specdriven-app/blob/main/tests/pluginMarketplace.test.ts#L255 ]
 [test: marketplace.json is read as an index, and refused when it is not one : https://github.com/SpecDriven/specdriven-app/blob/main/tests/pluginMarketplace.test.ts#L187 ]
-[test: Browse reads the cache, and Refresh afterwards pulls : https://github.com/SpecDriven/specdriven-app/blob/main/tests/pluginMarketplacePage.test.tsx#L125 ]
+[test: Browse reads the cache, and Refresh afterwards pulls : https://github.com/SpecDriven/specdriven-app/blob/main/tests/pluginMarketplacePage.test.tsx#L126 ]
 [test: the settings carry the marketplaces, and GET /api/state lists them : https://github.com/SpecDriven/specdriven-app/blob/main/tests/pluginMarketplace.test.ts#L573 ]
 
 ## S8: The profile lists enabled plugins in tab order @v1 [proposed]
@@ -337,7 +337,7 @@ its folder is.
 [test: a start pulls the marketplaces when an external plugin is installed : https://github.com/SpecDriven/specdriven-app/blob/main/tests/pluginMarketplace.test.ts#L858 ]
 [test: a start leaves the marketplaces alone with the built-ins only : https://github.com/SpecDriven/specdriven-app/blob/main/tests/pluginMarketplace.test.ts#L860 ]
 [test: the start's refresh pulls the default marketplace always and the others only when an external plugin is installed, and logs one it cannot reach : https://github.com/SpecDriven/specdriven-app/blob/main/tests/autoInstall.test.ts#L206 ]
-[test: the default marketplace is known by its url, whatever its name : https://github.com/SpecDriven/specdriven-app/blob/main/tests/pluginUpdates.test.ts#L39 ]
+[test: the default marketplace is known by its url, whatever its name : https://github.com/SpecDriven/specdriven-app/blob/main/tests/pluginUpdates.test.ts#L40 ]
 
 ## S11: Refresh clones a marketplace afresh when its copy can no longer be pulled @v1 [proposed]
 
@@ -358,8 +358,8 @@ its folder is.
   but never throws a copy away to clone it afresh
 
 [test: Refresh clones a marketplace afresh when its history was rewritten upstream, and one that cannot be reached keeps its copy : https://github.com/SpecDriven/specdriven-app/blob/main/tests/pluginMarketplace.test.ts#L305 ]
-[test: offers Refresh before the list is browsed, and no Re-clone : https://github.com/SpecDriven/specdriven-app/blob/main/tests/pluginMarketplacePage.test.tsx#L107 ]
-[test: Refresh before browsing opens the list with a single pulling read : https://github.com/SpecDriven/specdriven-app/blob/main/tests/pluginMarketplacePage.test.tsx#L115 ]
+[test: offers Refresh before the list is browsed, and no Re-clone : https://github.com/SpecDriven/specdriven-app/blob/main/tests/pluginMarketplacePage.test.tsx#L108 ]
+[test: Refresh before browsing opens the list with a single pulling read : https://github.com/SpecDriven/specdriven-app/blob/main/tests/pluginMarketplacePage.test.tsx#L116 ]
 [test: the hosted demo browses the marketplaces, never refreshed, and changes nothing : https://github.com/SpecDriven/specdriven-app/blob/main/tests/pluginMarketplace.test.ts#L717 ]
 
 ## S12: A tab's sidebar uses the section head @v1 [proposed]
@@ -423,9 +423,9 @@ its folder is.
   linked from a folder or shipped with the data folder, or in the hosted
   app, the hosted demo or the read-only site, no dialog appears
 
-[test: a plugin whose index row is newer, or pinned to another ref, is offered; nothing else is : https://github.com/SpecDriven/specdriven-app/blob/main/tests/pluginUpdates.test.ts#L64 ]
-[test: versions compare part by part, a pre-release before its release : https://github.com/SpecDriven/specdriven-app/blob/main/tests/pluginUpdates.test.ts#L30 ]
-[test: the start's check reads the installed plugins against the indexes it is handed : https://github.com/SpecDriven/specdriven-app/blob/main/tests/pluginUpdates.test.ts#L91 ]
+[test: a plugin whose index row is newer, or pinned to another ref, is offered; nothing else is : https://github.com/SpecDriven/specdriven-app/blob/main/tests/pluginUpdates.test.ts#L65 ]
+[test: versions compare part by part, a pre-release before its release : https://github.com/SpecDriven/specdriven-app/blob/main/tests/pluginUpdates.test.ts#L31 ]
+[test: the start's check reads the installed plugins against the indexes it is handed : https://github.com/SpecDriven/specdriven-app/blob/main/tests/pluginUpdates.test.ts#L105 ]
 [test: a start pulls the marketplaces when an external plugin is installed : https://github.com/SpecDriven/specdriven-app/blob/main/tests/pluginMarketplace.test.ts#L858 ]
 [test: lists each plugin ticked, with the version installed and the one offered : https://github.com/SpecDriven/specdriven-app/blob/main/tests/pluginUpdatesDialog.test.tsx#L84 ]
 [test: Update runs the ticked plugins in order and closes once all are updated : https://github.com/SpecDriven/specdriven-app/blob/main/tests/pluginUpdatesDialog.test.tsx#L95 ]
@@ -481,8 +481,8 @@ its folder is.
 [test: this app reads a zip the system's zip wrote, folders and all : https://github.com/SpecDriven/specdriven-app/blob/main/tests/pluginZip.test.ts#L160 ]
 [test: a zip is unpacked into a folder, its subfolders made : https://github.com/SpecDriven/specdriven-app/blob/main/tests/pluginZip.test.ts#L68 ]
 [test: the checksum is the one every zip tool computes : https://github.com/SpecDriven/specdriven-app/blob/main/tests/pluginZip.test.ts#L75 ]
-[test: releases.json is read newest first, and refused when it is not a list of zips with checksums : https://github.com/SpecDriven/specdriven-app/blob/main/tests/pluginUpdates.test.ts#L111 ]
-[test: a release is named after its plugin and version, a scope folded into the name : https://github.com/SpecDriven/specdriven-app/blob/main/tests/pluginUpdates.test.ts#L149 ]
+[test: releases.json is read newest first, and refused when it is not a list of zips with checksums : https://github.com/SpecDriven/specdriven-app/blob/main/tests/pluginUpdates.test.ts#L125 ]
+[test: a release is named after its plugin and version, a scope folded into the name : https://github.com/SpecDriven/specdriven-app/blob/main/tests/pluginUpdates.test.ts#L163 ]
 [test: the marketplace lists a plugin's released versions, newest first, with why this app cannot run one : https://github.com/SpecDriven/specdriven-app/blob/main/tests/pluginReleases.test.ts#L212 ]
 
 ## S17: Any released version of a plugin can be installed @v1 [proposed]
@@ -503,11 +503,11 @@ its folder is.
 - and a plugin with no release folder has no chip and installs from its
   folder as before
 
-[test: the chip names the newest version this app can run, and its menu the others with why one cannot be picked : https://github.com/SpecDriven/specdriven-app/blob/main/tests/pluginMarketplacePage.test.tsx#L210 ]
-[test: the version picked is the one Install stages and confirms : https://github.com/SpecDriven/specdriven-app/blob/main/tests/pluginMarketplacePage.test.tsx#L233 ]
-[test: an installed plugin switches to the version picked at once; held, it says so and Update names where it goes : https://github.com/SpecDriven/specdriven-app/blob/main/tests/pluginMarketplacePage.test.tsx#L259 ]
-[test: the menu's rows say what each version is; the newest offered passes over what this app cannot run : https://github.com/SpecDriven/specdriven-app/blob/main/tests/pluginMarketplacePage.test.tsx#L303 ]
-[test: a switch asks the server for the version by the plugin's id, a scope encoded : https://github.com/SpecDriven/specdriven-app/blob/main/tests/pluginMarketplacePage.test.tsx#L328 ]
+[test: the chip names the newest version this app can run, and its menu the others with why one cannot be picked : https://github.com/SpecDriven/specdriven-app/blob/main/tests/pluginMarketplacePage.test.tsx#L211 ]
+[test: the version picked is the one Install stages and confirms : https://github.com/SpecDriven/specdriven-app/blob/main/tests/pluginMarketplacePage.test.tsx#L234 ]
+[test: an installed plugin switches to the version picked at once; held, it says so and Update names where it goes : https://github.com/SpecDriven/specdriven-app/blob/main/tests/pluginMarketplacePage.test.tsx#L273 ]
+[test: the menu's rows say what each version is; the newest offered passes over what this app cannot run : https://github.com/SpecDriven/specdriven-app/blob/main/tests/pluginMarketplacePage.test.tsx#L317 ]
+[test: a switch asks the server for the version by the plugin's id, a scope encoded : https://github.com/SpecDriven/specdriven-app/blob/main/tests/pluginMarketplacePage.test.tsx#L342 ]
 [test: any released version can be installed, and an older one is held with no update offered : https://github.com/SpecDriven/specdriven-app/blob/main/tests/pluginReleases.test.ts#L282 ]
 
 ## S18: A plugin rolled back to an older version stays there until the user updates it @v1 [proposed]
@@ -529,9 +529,9 @@ its folder is.
 [test: a plugin rolled back is held at that version and remembers the one it replaced; Update moves it on : https://github.com/SpecDriven/specdriven-app/blob/main/tests/pluginReleases.test.ts#L308 ]
 [test: a version this machine already has the zip of is put back without the network : https://github.com/SpecDriven/specdriven-app/blob/main/tests/pluginReleases.test.ts#L333 ]
 [test: a plugin on a version that was withdrawn is offered the newest good one at start, held or not : https://github.com/SpecDriven/specdriven-app/blob/main/tests/pluginReleases.test.ts#L350 ]
-[test: a released plugin is offered the newest version this app runs — unless held — and moved off a withdrawn one : https://github.com/SpecDriven/specdriven-app/blob/main/tests/pluginUpdates.test.ts#L201 ]
-[test: an install record keeps the checksum, the version it replaced and the hold : https://github.com/SpecDriven/specdriven-app/blob/main/tests/pluginUpdates.test.ts#L188 ]
-[test: on the newest version this app runs there is no Update; on a withdrawn one, Move names the way off : https://github.com/SpecDriven/specdriven-app/blob/main/tests/pluginMarketplacePage.test.tsx#L289 ]
+[test: a released plugin is offered the newest version this app runs — unless held — and moved off a withdrawn one : https://github.com/SpecDriven/specdriven-app/blob/main/tests/pluginUpdates.test.ts#L215 ]
+[test: an install record keeps the checksum, the version it replaced and the hold : https://github.com/SpecDriven/specdriven-app/blob/main/tests/pluginUpdates.test.ts#L202 ]
+[test: on the newest version this app runs there is no Update; on a withdrawn one, Move names the way off : https://github.com/SpecDriven/specdriven-app/blob/main/tests/pluginMarketplacePage.test.tsx#L303 ]
 
 ## S19: A plugin that fails after an update offers its previous version @v1 [proposed]
 
@@ -591,7 +591,7 @@ its folder is.
   the newest one needs
 
 [test: Install unpacks the newest version this app can run from its zip : https://github.com/SpecDriven/specdriven-app/blob/main/tests/pluginReleases.test.ts#L257 ]
-[test: a release this app cannot run says why; the newest it can run is what Install means : https://github.com/SpecDriven/specdriven-app/blob/main/tests/pluginUpdates.test.ts#L167 ]
+[test: a release this app cannot run says why; the newest it can run is what Install means : https://github.com/SpecDriven/specdriven-app/blob/main/tests/pluginUpdates.test.ts#L181 ]
 
 ## S22: An empty repository is initialized as a marketplace @v1 [proposed]
 
@@ -630,8 +630,8 @@ one by hand.
 [test: a marketplace's owner is read from its url : https://github.com/SpecDriven/specdriven-app/blob/main/tests/pluginMarketplace.test.ts#L710 ]
 [test: the cli engine publishes the first branch of an empty repository : https://github.com/SpecDriven/specdriven-app/blob/main/tests/gitEngine.test.ts#L374 ]
 [test: a repository that already has a branch gets the commit on that branch : https://github.com/SpecDriven/specdriven-app/blob/main/tests/gitEngine.test.ts#L398 ]
-[test: Initialize posts the url and adds the marketplace once the server has pushed it : https://github.com/SpecDriven/specdriven-app/blob/main/tests/pluginMarketplacePage.test.tsx#L387 ]
-[test: a refused initialization is shown and nothing is added : https://github.com/SpecDriven/specdriven-app/blob/main/tests/pluginMarketplacePage.test.tsx#L399 ]
+[test: Initialize posts the url and adds the marketplace once the server has pushed it : https://github.com/SpecDriven/specdriven-app/blob/main/tests/pluginMarketplacePage.test.tsx#L401 ]
+[test: a refused initialization is shown and nothing is added : https://github.com/SpecDriven/specdriven-app/blob/main/tests/pluginMarketplacePage.test.tsx#L413 ]
 [test: the hosted demo browses the marketplaces, never refreshed, and changes nothing : https://github.com/SpecDriven/specdriven-app/blob/main/tests/pluginMarketplace.test.ts#L717 ]
 
 ## S23: The SpecDriven marketplace cannot be removed @v1 [proposed]
@@ -650,10 +650,15 @@ one by hand.
   list; one that lists it under another name keeps that name and place
 - and a marketplace that took its name for another url is listed under
   that name with a number after it
+- and a plugin installed from it while it had its own name still belongs to
+  it when the settings now call it something else: the marketplace list
+  shows the plugin as installed, and it is offered its updates as before
 
+[test: a plugin installed while the SpecDriven marketplace had its own name is offered its update under the name it has now : https://github.com/SpecDriven/specdriven-app/blob/main/tests/pluginUpdates.test.ts#L92 ]
+[test: a plugin installed while the marketplace had another name is still shown as installed, with its update : https://github.com/SpecDriven/specdriven-app/blob/main/tests/pluginMarketplacePage.test.tsx#L260 ]
 [test: the settings name the marketplaces, and the SpecDriven index is always among them : https://github.com/SpecDriven/specdriven-app/blob/main/tests/pluginMarketplace.test.ts#L223 ]
 [test: the SpecDriven marketplace stays on the list whatever the settings say; the others can go : https://github.com/SpecDriven/specdriven-app/blob/main/tests/pluginMarketplace.test.ts#L584 ]
-[test: the SpecDriven marketplace has no Remove; another one does : https://github.com/SpecDriven/specdriven-app/blob/main/tests/pluginMarketplacePage.test.tsx#L380 ]
+[test: the SpecDriven marketplace has no Remove; another one does : https://github.com/SpecDriven/specdriven-app/blob/main/tests/pluginMarketplacePage.test.tsx#L394 ]
 
 ## S24: Specs is a built-in plugin @v1 [proposed]
 
@@ -779,7 +784,7 @@ one by hand.
 - and a token saved when the integration was built into the app is the
   same file, so it still counts
 
-[test: a kind with no backend of its own is kept by the factory's, until one is handed to it : https://github.com/SpecDriven/specdriven-app/blob/main/tests/persistence/siteTokens.test.ts#L242 ]
+[test: a kind with no backend of its own is kept by the factory's, until one is handed to it : https://github.com/SpecDriven/specdriven-app/blob/main/tests/persistence/siteTokens.test.ts#L241 ]
 [test: a plugin's kind is kept by the desktop's factory, named after the kind : https://github.com/SpecDriven/specdriven-app/blob/main/tests/siteTokens.test.ts#L98 ]
 
 ## S29: A plugin reads a kind of source for the import @v1 [proposed]
@@ -931,8 +936,8 @@ one by hand.
 - and on a yes the plugin is removed as any other, and the ones that needed it wait
 - Otherwise: nothing installed needs it and the question reads as before
 
-[test: the question says which installed plugins need it, and nothing is deleted on a no : https://github.com/SpecDriven/specdriven-app/blob/main/tests/pluginMarketplacePage.test.tsx#L482 ]
-[test: a plugin nothing needs is asked about as before, and a yes deletes it : https://github.com/SpecDriven/specdriven-app/blob/main/tests/pluginMarketplacePage.test.tsx#L491 ]
+[test: the question says which installed plugins need it, and nothing is deleted on a no : https://github.com/SpecDriven/specdriven-app/blob/main/tests/pluginMarketplacePage.test.tsx#L496 ]
+[test: a plugin nothing needs is asked about as before, and a yes deletes it : https://github.com/SpecDriven/specdriven-app/blob/main/tests/pluginMarketplacePage.test.tsx#L505 ]
 
 ## S39: Plugins are classified by tags, and the experimental ones are listed when asked for @v1 [proposed]
 
@@ -956,12 +961,12 @@ one by hand.
 [test: picked tags show the rows that carry all of them, and an experimental row waits for its own tag : https://github.com/SpecDriven/specdriven-app/blob/main/tests/pluginMarketplaceTags.test.ts#L63 ]
 [test: an experimental row that is kept — installed, or asked for — is listed, but still narrowed by the other tags : https://github.com/SpecDriven/specdriven-app/blob/main/tests/pluginMarketplaceTags.test.ts#L78 ]
 [test: each listed tag has a hue of its own, well apart from its neighbours and from experimental's amber : https://github.com/SpecDriven/specdriven-app/blob/main/tests/pluginMarketplaceTags.test.ts#L85 ]
-[test: a row shows its tags, each tag in a colour of its own, and the tags in use are offered above the lists : https://github.com/SpecDriven/specdriven-app/blob/main/tests/pluginMarketplacePage.test.tsx#L571 ]
-[test: experimental plugins are not listed until the experimental tag is picked : https://github.com/SpecDriven/specdriven-app/blob/main/tests/pluginMarketplacePage.test.tsx#L596 ]
-[test: picking tags narrows the lists to the plugins that carry all of them, from the bar or from a row : https://github.com/SpecDriven/specdriven-app/blob/main/tests/pluginMarketplacePage.test.tsx#L616 ]
-[test: an experimental plugin that is installed, or was asked for by name, is listed without its tag picked : https://github.com/SpecDriven/specdriven-app/blob/main/tests/pluginMarketplacePage.test.tsx#L640 ]
-[test: marketplaces whose rows carry no tags have no filter, and the browse-only list filters as any other : https://github.com/SpecDriven/specdriven-app/blob/main/tests/pluginMarketplacePage.test.tsx#L670 ]
-[test: before the list is browsed there are no tags to pick : https://github.com/SpecDriven/specdriven-app/blob/main/tests/pluginMarketplacePage.test.tsx#L683 ]
+[test: a row shows its tags, each tag in a colour of its own, and the tags in use are offered above the lists : https://github.com/SpecDriven/specdriven-app/blob/main/tests/pluginMarketplacePage.test.tsx#L585 ]
+[test: experimental plugins are not listed until the experimental tag is picked : https://github.com/SpecDriven/specdriven-app/blob/main/tests/pluginMarketplacePage.test.tsx#L610 ]
+[test: picking tags narrows the lists to the plugins that carry all of them, from the bar or from a row : https://github.com/SpecDriven/specdriven-app/blob/main/tests/pluginMarketplacePage.test.tsx#L630 ]
+[test: an experimental plugin that is installed, or was asked for by name, is listed without its tag picked : https://github.com/SpecDriven/specdriven-app/blob/main/tests/pluginMarketplacePage.test.tsx#L654 ]
+[test: marketplaces whose rows carry no tags have no filter, and the browse-only list filters as any other : https://github.com/SpecDriven/specdriven-app/blob/main/tests/pluginMarketplacePage.test.tsx#L684 ]
+[test: before the list is browsed there are no tags to pick : https://github.com/SpecDriven/specdriven-app/blob/main/tests/pluginMarketplacePage.test.tsx#L697 ]
 [test: an agent plugin tagged experimental is neither installed for its command nor offered : https://github.com/SpecDriven/specdriven-app/blob/main/tests/autoInstall.test.ts#L249 ]
 
 ## S40: A plugin adds a tool for the images in a text @v1 [proposed]
@@ -1073,16 +1078,39 @@ one by hand.
 - and a scenario's card shows the link under that tool, opening in a new tab
 - and the plugin can link the feature, link the scenario or remove either link; the ticket and every other link stay as they are, and the link lands in the `.feature.md` like any other
 - and a field with something typed that is no link yet stops Propose and Publish, and shows why
-- and the app's own qTest chip and field step aside for a plugin that claims qTest, and are back when it is switched off
+- and once the plugin is off, its links show among the tickets (external-links/project-management-jira-linear-etc.feature.md "A link no plugin claims shows among the tickets")
+- and the plugin can keep a record of its own on the feature, which is not written into the `.feature.md`
 - Otherwise: a ticket entered under that tool, or the tool named as the project management tool, is refused with the plugin's reason
 - and with the plugin off, nothing is refused on its behalf, and a file reads the same whether it is on or off
 
-[test: the plugin's chip takes the place of the app's own, and saves and removes the feature's link : https://github.com/SpecDriven/specdriven-app/blob/main/tests/linkPrograms.test.tsx#L248 ]
+[test: the plugin's chip saves and removes the feature's link : https://github.com/SpecDriven/specdriven-app/blob/main/tests/linkPrograms.test.tsx#L249 ]
 [test: the plugin's field makes the scenario's link, and a half-filled one stops Publish with its reason : https://github.com/SpecDriven/specdriven-app/blob/main/tests/linkPrograms.test.tsx#L266 ]
-[test: a ticket can't go under the plugin's tool, and without the plugin the app's own chip and field are back : https://github.com/SpecDriven/specdriven-app/blob/main/tests/linkPrograms.test.tsx#L295 ]
+[test: a ticket can't go under the plugin's tool, and without the plugin its links are tickets like any other : https://github.com/SpecDriven/specdriven-app/blob/main/tests/linkPrograms.test.tsx#L294 ]
 [test: is read by the tool's name, whatever its case, on a feature and on a scenario : https://github.com/SpecDriven/specdriven-app/blob/main/tests/programLinks.test.ts#L29 ]
 [test: is set, replaced and cleared with every other link left alone, and the file round-trips : https://github.com/SpecDriven/specdriven-app/blob/main/tests/programLinks.test.ts#L38 ]
-[test: is refused when it is no link, or another tool's, or the scenario's one ticket is : https://github.com/SpecDriven/specdriven-app/blob/main/tests/programLinks.test.ts#L53 ]
-[test: answers by name, for the folders the plugin is on in, until it is taken away : https://github.com/SpecDriven/specdriven-app/blob/main/tests/programLinks.test.ts#L63 ]
-[test: a claimed tool is neither the project management tool nor a ticket's, with the plugin's sentence : https://github.com/SpecDriven/specdriven-app/blob/main/tests/programLinks.test.ts#L118 ]
-[test: a plugin's record is kept with the feature, out of the file, and one there is no place for is refused : https://github.com/SpecDriven/specdriven-app/blob/main/tests/programLinks.test.ts#L130 ]
+[test: is refused when it is no link, or another tool's : https://github.com/SpecDriven/specdriven-app/blob/main/tests/programLinks.test.ts#L52 ]
+[test: answers by name, for the folders the plugin is on in, until it is taken away : https://github.com/SpecDriven/specdriven-app/blob/main/tests/programLinks.test.ts#L61 ]
+[test: a claimed tool is neither the project management tool nor a ticket's, with the plugin's sentence : https://github.com/SpecDriven/specdriven-app/blob/main/tests/programLinks.test.ts#L116 ]
+[test: a plugin's record is kept with the feature, out of the file, each plugin its own : https://github.com/SpecDriven/specdriven-app/blob/main/tests/programLinks.test.ts#L128 ]
+
+## S45: A plugin too old for the app is updated by itself @v1 [proposed]
+
+Some versions of a plugin would do harm in a newer app: qTest before 2.0.0 looks for a feature's test cases where the app no longer keeps them, so publishing would create every test case again and delete the ones made before. For such a plugin the app names the oldest version it works with.
+
+- Given: an installed plugin is older than the oldest version the app works with
+- When: the app starts
+- Then: the plugin does not run — wherever it comes from: the marketplace, a linked folder or the data folder
+- and one from a marketplace is updated to the newest version the app can run, without asking, also when the user had held it at the old version, or the settings have given the marketplace another name since; then it runs as before
+- and the other plugins with an update are still asked about first
+- Otherwise: when no update can be fetched, the plugin stays off, Settings → Plugins shows it with the version needed and the version there, the log says why, and the next start tries again
+- and the version list in Settings → Plugins does not offer a version that old, and asking for one leaves the installed version in place
+
+[test: a start updates it before it ever runs, one held at the old version too, and asks nothing : https://github.com/SpecDriven/specdriven-app/blob/main/tests/pluginTooOld.test.ts#L147 ]
+[test: offline it stays off with the reason, and a later start that reaches the marketplace updates it : https://github.com/SpecDriven/specdriven-app/blob/main/tests/pluginTooOld.test.ts#L174 ]
+[test: one installed while the marketplace had another name is updated from it all the same : https://github.com/SpecDriven/specdriven-app/blob/main/tests/pluginTooOld.test.ts#L202 ]
+[test: a marketplace that has no newer one leaves it off, and says so in the log : https://github.com/SpecDriven/specdriven-app/blob/main/tests/pluginTooOld.test.ts#L218 ]
+[test: an update that fails is logged and leaves the plugin off : https://github.com/SpecDriven/specdriven-app/blob/main/tests/pluginTooOld.test.ts#L230 ]
+[test: it never runs from a linked folder or a data folder's own plugins either : https://github.com/SpecDriven/specdriven-app/blob/main/tests/pluginTooOld.test.ts#L249 ]
+[test: a running copy put back to an old version stops with the rebuild : https://github.com/SpecDriven/specdriven-app/blob/main/tests/pluginTooOld.test.ts#L267 ]
+[test: an old version can't be picked in the marketplace list, and asking for it leaves the newer one : https://github.com/SpecDriven/specdriven-app/blob/main/tests/pluginTooOld.test.ts#L280 ]
+[test: only qTest names a minimum, and a copy that names no version is below it : https://github.com/SpecDriven/specdriven-app/blob/main/tests/pluginTooOld.test.ts#L138 ]

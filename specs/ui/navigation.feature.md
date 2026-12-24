@@ -345,7 +345,7 @@ Allow to collapse and expand the outline.
   or "(clone 2)", "(clone 3)"… when that name is taken, and opens in the editor
   pane, ready to be renamed and changed
 - And: the copy carries the scenario's body, feature flags, custom attributes
-  and polarity, but not its tests, ticket, qTest case, pull request, Aha! or
+  and polarity, but not its tests, links, pull request, Aha! or
   Figma links or stored files — those belong to the original
 - And: the original is left exactly as it was
 
