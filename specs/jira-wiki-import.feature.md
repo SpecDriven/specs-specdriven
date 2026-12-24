@@ -210,11 +210,11 @@ again into the feature they made.
 [test: both on shows the combined heading, field and placeholder (the default) : https://github.com/SpecDriven/plugins/blob/main/plugins/import-specs/test/importDialog.test.tsx#L206 ]
 [test: Jira only shows the Jira heading and field, and a Confluence url is refused : https://github.com/SpecDriven/plugins/blob/main/plugins/import-specs/test/importDialog.test.tsx#L214 ]
 [test: Confluence only shows the Confluence heading and field, and a Jira url is refused : https://github.com/SpecDriven/plugins/blob/main/plugins/import-specs/test/importDialog.test.tsx#L230 ]
-[test: a start with Jira on from when it was built in installs it, mounts it and reads Jira for the import again : https://github.com/SpecDriven/specdriven-app/blob/main/tests/retiredAutoInstall.test.ts#L407 ]
+[test: a start with Jira on from when it was built in installs it, mounts it and reads Jira for the import again : https://github.com/SpecDriven/specdriven-app/blob/main/tests/retiredAutoInstall.test.ts#L420 ]
 [test: Jira off refuses a Jira url and a combined set; Confluence still works : https://github.com/SpecDriven/plugins/blob/main/plugins/import-specs/test/importRoutes.test.ts#L378 ]
 [test: Confluence off refuses a page url and a combined set; Jira still works : https://github.com/SpecDriven/plugins/blob/main/plugins/import-specs/test/importRoutes.test.ts#L388 ]
 [test: create refuses the off side : https://github.com/SpecDriven/plugins/blob/main/plugins/import-specs/test/importRoutes.test.ts#L398 ]
-[test: a start with Confluence on from when it was built in installs it, mounts it and reads wiki pages for the import again : https://github.com/SpecDriven/specdriven-app/blob/main/tests/retiredAutoInstall.test.ts#L426 ]
+[test: a start with Confluence on from when it was built in installs it, mounts it and reads wiki pages for the import again : https://github.com/SpecDriven/specdriven-app/blob/main/tests/retiredAutoInstall.test.ts#L439 ]
 
 ## S9: The import is a plugin that switches itself on @v1 [proposed]
 

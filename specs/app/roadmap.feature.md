@@ -122,15 +122,15 @@ On Sync, commit all files in this folder.
   the page back on the next sync
 - and only the roadmap's pages are archived; the read-only site lists none
 
-[test: archiving removes the markdown and keeps the document, in one pushed commit : https://github.com/SpecDriven/specdriven-app/blob/main/tests/roadmapArchive.test.ts#L55 ]
-[test: a restored page comes back as it was, last in its folder, pushed : https://github.com/SpecDriven/specdriven-app/blob/main/tests/roadmapArchive.test.ts#L88 ]
-[test: an archived page is deleted for good with its document, pushed : https://github.com/SpecDriven/specdriven-app/blob/main/tests/roadmapArchive.test.ts#L116 ]
-[test: archiving takes in an edit the sync tick has not absorbed yet : https://github.com/SpecDriven/specdriven-app/blob/main/tests/roadmapArchive.test.ts#L130 ]
-[test: an archived page's name is not taken by another page, nor saved over : https://github.com/SpecDriven/specdriven-app/blob/main/tests/roadmapArchive.test.ts#L145 ]
-[test: markdown put back beside an archived document brings the page back : https://github.com/SpecDriven/specdriven-app/blob/main/tests/roadmapArchive.test.ts#L162 ]
-[test: deleting a folder keeps the archived pages that were in it : https://github.com/SpecDriven/specdriven-app/blob/main/tests/roadmapArchive.test.ts#L173 ]
-[test: only the roadmap's pages are archived : https://github.com/SpecDriven/specdriven-app/blob/main/tests/roadmapArchive.test.ts#L186 ]
-[test: the roadmap routes archive, list, restore and delete a page : https://github.com/SpecDriven/specdriven-app/blob/main/tests/roadmapArchive.test.ts#L192 ]
+[test: archiving removes the markdown and keeps the document, in one pushed commit : https://github.com/SpecDriven/specdriven-app/blob/main/tests/roadmapArchive.test.ts#L54 ]
+[test: a restored page comes back as it was, last in its folder, pushed : https://github.com/SpecDriven/specdriven-app/blob/main/tests/roadmapArchive.test.ts#L87 ]
+[test: an archived page is deleted for good with its document, pushed : https://github.com/SpecDriven/specdriven-app/blob/main/tests/roadmapArchive.test.ts#L115 ]
+[test: archiving takes in an edit the sync tick has not absorbed yet : https://github.com/SpecDriven/specdriven-app/blob/main/tests/roadmapArchive.test.ts#L129 ]
+[test: an archived page's name is not taken by another page, nor saved over : https://github.com/SpecDriven/specdriven-app/blob/main/tests/roadmapArchive.test.ts#L144 ]
+[test: markdown put back beside an archived document brings the page back : https://github.com/SpecDriven/specdriven-app/blob/main/tests/roadmapArchive.test.ts#L161 ]
+[test: deleting a folder keeps the archived pages that were in it : https://github.com/SpecDriven/specdriven-app/blob/main/tests/roadmapArchive.test.ts#L172 ]
+[test: only the roadmap's pages are archived : https://github.com/SpecDriven/specdriven-app/blob/main/tests/roadmapArchive.test.ts#L185 ]
+[test: the roadmap routes archive, list, restore and delete a page : https://github.com/SpecDriven/specdriven-app/blob/main/tests/roadmapArchive.test.ts#L191 ]
 
 ## S6: An app that had Roadmap on installs it from the marketplace @v1 [proposed]
 

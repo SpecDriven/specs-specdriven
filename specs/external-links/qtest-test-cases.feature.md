@@ -93,7 +93,7 @@ plugin goes.
 
 [test: its routes answer while qTest is on, and 404 while it is off : https://github.com/SpecDriven/plugins/blob/main/plugins/qtest/test/qtestPlugin.test.tsx#L85 ]
 [test: a settings file from when qTest was built in keeps it on, in every folder's list : https://github.com/SpecDriven/specdriven-app/blob/main/tests/pluginProfile.test.ts#L545 ]
-[test: turning qTest on in Settings → Plugins installs the plugin and mounts it : https://github.com/SpecDriven/specdriven-app/blob/main/tests/retiredAutoInstall.test.ts#L384 ]
+[test: turning qTest on in Settings → Plugins installs the plugin and mounts it : https://github.com/SpecDriven/specdriven-app/blob/main/tests/retiredAutoInstall.test.ts#L397 ]
 
 ## S6: The links survive everything the markdown does @v1 [proposed]
 
@@ -432,10 +432,10 @@ plugin goes.
   itself")
 - and neither the hosted app nor the demo installs anything this way
 
-[test: a start with qTest on from when it was built in installs it, mounts it and records it : https://github.com/SpecDriven/specdriven-app/blob/main/tests/retiredAutoInstall.test.ts#L363 ]
+[test: a start with qTest on from when it was built in installs it, mounts it and records it : https://github.com/SpecDriven/specdriven-app/blob/main/tests/retiredAutoInstall.test.ts#L376 ]
 [test: a folder's list with qTest on installs it, once, and remembers it : https://github.com/SpecDriven/specdriven-app/blob/main/tests/retiredAutoInstall.test.ts#L85 ]
 [test: a settings file from when qTest was built in, with its switch on, installs it : https://github.com/SpecDriven/specdriven-app/blob/main/tests/retiredAutoInstall.test.ts#L105 ]
 [test: an installed qTest is left as it is : https://github.com/SpecDriven/specdriven-app/blob/main/tests/retiredAutoInstall.test.ts#L116 ]
 [test: a marketplace that cannot be reached, or a failed install, means another try next start : https://github.com/SpecDriven/specdriven-app/blob/main/tests/retiredAutoInstall.test.ts#L122 ]
-[test: turning qTest on in Settings → Plugins installs the plugin and mounts it : https://github.com/SpecDriven/specdriven-app/blob/main/tests/retiredAutoInstall.test.ts#L384 ]
+[test: turning qTest on in Settings → Plugins installs the plugin and mounts it : https://github.com/SpecDriven/specdriven-app/blob/main/tests/retiredAutoInstall.test.ts#L397 ]
 [test: a switch turned on installs it again, whatever was installed before : https://github.com/SpecDriven/specdriven-app/blob/main/tests/retiredAutoInstall.test.ts#L140 ]

@@ -58,7 +58,7 @@ it does.
 - and removing the line from the newer entry, in the app or on GitHub,
   removes the badge on the next sync
 
-[test: a decision supersedes an earlier one without touching it : https://github.com/SpecDriven/specdriven-app/blob/main/tests/notebook.test.ts#L241 ]
+[test: a decision supersedes an earlier one without touching it : https://github.com/SpecDriven/specdriven-app/blob/main/tests/notebook.test.ts#L239 ]
 
 ## S2: Deep links @v1 [proposed]
 
@@ -76,7 +76,7 @@ it does.
 - and an entry that does not exist shows the not-found page, and with the
   setting off the url goes home
 
-[test: an entry url round-trips to its file, and a foreign url does not : https://github.com/SpecDriven/specdriven-app/blob/main/tests/notebook.test.ts#L272 ]
+[test: an entry url round-trips to its file, and a foreign url does not : https://github.com/SpecDriven/specdriven-app/blob/main/tests/notebook.test.ts#L270 ]
 [test: notebook routes match by method : https://github.com/SpecDriven/specdriven-app/blob/main/tests/api.test.ts#L86 ]
 
 ## S3: Entries are shared through git @v1 [proposed]
@@ -96,11 +96,11 @@ it does.
   hides the tab, it does not stop the sync — so nothing is lost by turning
   it off and on again
 
-[test: entries reach the other clone on a sync tick : https://github.com/SpecDriven/specdriven-app/blob/main/tests/notebook.test.ts#L286 ]
-[test: the sync tick absorbs notebook drift whatever the other switches say : https://github.com/SpecDriven/specdriven-app/blob/main/tests/notebook.test.ts#L306 ]
-[test: two clones editing one entry merge instead of conflicting : https://github.com/SpecDriven/specdriven-app/blob/main/tests/notebook.test.ts#L344 ]
-[test: a merged entry holds each side's edit exactly once : https://github.com/SpecDriven/specdriven-app/blob/main/tests/notebook.test.ts#L376 ]
-[test: an entry edited outside the app is absorbed on the next tick : https://github.com/SpecDriven/specdriven-app/blob/main/tests/notebook.test.ts#L322 ]
+[test: entries reach the other clone on a sync tick : https://github.com/SpecDriven/specdriven-app/blob/main/tests/notebook.test.ts#L284 ]
+[test: the sync tick absorbs notebook drift whatever the other switches say : https://github.com/SpecDriven/specdriven-app/blob/main/tests/notebook.test.ts#L304 ]
+[test: two clones editing one entry merge instead of conflicting : https://github.com/SpecDriven/specdriven-app/blob/main/tests/notebook.test.ts#L342 ]
+[test: a merged entry holds each side's edit exactly once : https://github.com/SpecDriven/specdriven-app/blob/main/tests/notebook.test.ts#L374 ]
+[test: an entry edited outside the app is absorbed on the next tick : https://github.com/SpecDriven/specdriven-app/blob/main/tests/notebook.test.ts#L320 ]
 
 ## S4: Renaming an entry keeps its date and its links @v1 [proposed]
 
@@ -133,12 +133,12 @@ it does.
   only the heading — the way an entry whose heading has drifted from its file
   name is repaired
 
-[test: renaming an entry keeps its date and takes the new title's slug : https://github.com/SpecDriven/specdriven-app/blob/main/tests/notebook.test.ts#L454 ]
-[test: renaming an entry carries its document along : https://github.com/SpecDriven/specdriven-app/blob/main/tests/notebook.test.ts#L481 ]
-[test: renaming an entry validates, and an unchanged slug only repairs the heading : https://github.com/SpecDriven/specdriven-app/blob/main/tests/notebook.test.ts#L502 ]
-[test: the slug a renamed entry gave up is free for a new entry : https://github.com/SpecDriven/specdriven-app/blob/main/tests/notebook.test.ts#L535 ]
-[test: supersedes links and body links follow a renamed entry : https://github.com/SpecDriven/specdriven-app/blob/main/tests/notebook.test.ts#L552 ]
-[test: renaming an entry is a git mv, committed and pushed : https://github.com/SpecDriven/specdriven-app/blob/main/tests/notebook.test.ts#L614 ]
+[test: renaming an entry keeps its date and takes the new title's slug : https://github.com/SpecDriven/specdriven-app/blob/main/tests/notebook.test.ts#L452 ]
+[test: renaming an entry carries its document along : https://github.com/SpecDriven/specdriven-app/blob/main/tests/notebook.test.ts#L479 ]
+[test: renaming an entry validates, and an unchanged slug only repairs the heading : https://github.com/SpecDriven/specdriven-app/blob/main/tests/notebook.test.ts#L500 ]
+[test: the slug a renamed entry gave up is free for a new entry : https://github.com/SpecDriven/specdriven-app/blob/main/tests/notebook.test.ts#L533 ]
+[test: supersedes links and body links follow a renamed entry : https://github.com/SpecDriven/specdriven-app/blob/main/tests/notebook.test.ts#L550 ]
+[test: renaming an entry is a git mv, committed and pushed : https://github.com/SpecDriven/specdriven-app/blob/main/tests/notebook.test.ts#L612 ]
 
 ## S5: Search and the command palette @v1 [proposed]
 
@@ -220,8 +220,8 @@ it does.
 - and the switch is stored in `.specdriven/settings.yaml` on this machine
   like the roadmap's, so it does not follow the user to another device
 
-[test: the notebook setting is on unless explicitly turned off : https://github.com/SpecDriven/specdriven-app/blob/main/tests/notebook.test.ts#L77 ]
-[test: a sync tick never creates the notebook folder : https://github.com/SpecDriven/specdriven-app/blob/main/tests/notebook.test.ts#L87 ]
+[test: the notebook setting is on unless explicitly turned off : https://github.com/SpecDriven/specdriven-app/blob/main/tests/notebook.test.ts#L75 ]
+[test: a sync tick never creates the notebook folder : https://github.com/SpecDriven/specdriven-app/blob/main/tests/notebook.test.ts#L85 ]
 [test: a fresh install shows Specs alone without a settings write : https://github.com/SpecDriven/specdriven-app/blob/main/tests/pluginProfile.test.ts#L101 ]
 [test: an older file with a folder but no plugin list keeps the Notebook on in that folder : https://github.com/SpecDriven/specdriven-app/blob/main/tests/pluginProfile.test.ts#L188 ]
 
@@ -251,9 +251,9 @@ it does.
   editing the metadata line; the author and date are set by the app and
   shown, not edited
 
-[test: the notebook is flat — a slash in the title makes no subfolder : https://github.com/SpecDriven/specdriven-app/blob/main/tests/notebook.test.ts#L209 ]
-[test: an entry is created dated, signed and pushed : https://github.com/SpecDriven/specdriven-app/blob/main/tests/notebook.test.ts#L163 ]
-[test: a duplicate slug for the same day is refused, and so is a blank title : https://github.com/SpecDriven/specdriven-app/blob/main/tests/notebook.test.ts#L190 ]
-[test: an entry's kind is changed through its document : https://github.com/SpecDriven/specdriven-app/blob/main/tests/notebook.test.ts#L223 ]
-[test: an entry parses into its metadata and body, and serializes back : https://github.com/SpecDriven/specdriven-app/blob/main/tests/notebook.test.ts#L109 ]
-[test: a hand-written file is still an entry, dated by its file name : https://github.com/SpecDriven/specdriven-app/blob/main/tests/notebook.test.ts#L137 ]
+[test: the notebook is flat — a slash in the title makes no subfolder : https://github.com/SpecDriven/specdriven-app/blob/main/tests/notebook.test.ts#L207 ]
+[test: an entry is created dated, signed and pushed : https://github.com/SpecDriven/specdriven-app/blob/main/tests/notebook.test.ts#L161 ]
+[test: a duplicate slug for the same day is refused, and so is a blank title : https://github.com/SpecDriven/specdriven-app/blob/main/tests/notebook.test.ts#L188 ]
+[test: an entry's kind is changed through its document : https://github.com/SpecDriven/specdriven-app/blob/main/tests/notebook.test.ts#L221 ]
+[test: an entry parses into its metadata and body, and serializes back : https://github.com/SpecDriven/specdriven-app/blob/main/tests/notebook.test.ts#L107 ]
+[test: a hand-written file is still an entry, dated by its file name : https://github.com/SpecDriven/specdriven-app/blob/main/tests/notebook.test.ts#L135 ]

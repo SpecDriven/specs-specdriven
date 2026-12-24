@@ -70,12 +70,12 @@ Integrate with Google Calendar
 [test: an estimate that does not parse disables the link : https://github.com/SpecDriven/specdriven-app/blob/main/tests/addToCalendarForm.test.tsx#L59 ]
 [test: the default start is the next quarter hour : https://github.com/SpecDriven/specdriven-app/blob/main/tests/calendar.test.ts#L78 ]
 [test: the Google Calendar link carries the title, UTC start and end, and the details : https://github.com/SpecDriven/specdriven-app/blob/main/tests/calendar.test.ts#L60 ]
-[test: an estimate parses minutes, hours and both, and formats back canonically : https://github.com/SpecDriven/specdriven-app/blob/main/tests/calendar.test.ts#L20 ]
-[test: an estimate outside one minute to a week, or in words, is not one : https://github.com/SpecDriven/specdriven-app/blob/main/tests/calendar.test.ts#L38 ]
-[test: the Estimate line is read and written like the assignment's : https://github.com/SpecDriven/specdriven-app/blob/main/tests/calendar.test.ts#L49 ]
-[test: a page parses its Estimate line in any order, and writes it before the status : https://github.com/SpecDriven/specdriven-app/blob/main/tests/tasks.test.ts#L162 ]
-[test: a page with an estimate it cannot read keeps the line as body : https://github.com/SpecDriven/specdriven-app/blob/main/tests/tasks.test.ts#L173 ]
-[test: a task's estimate is saved and cleared through its document : https://github.com/SpecDriven/specdriven-app/blob/main/tests/tasks.test.ts#L227 ]
+[test: an estimate parses minutes, hours and both, and formats back canonically : https://github.com/SpecDriven/specdriven-app/blob/main/tests/taskEstimate.test.ts#L10 ]
+[test: an estimate outside one minute to a week, or in words, is not one : https://github.com/SpecDriven/specdriven-app/blob/main/tests/taskEstimate.test.ts#L27 ]
+[test: the Estimate line is read and written like the assignment's : https://github.com/SpecDriven/specdriven-app/blob/main/tests/taskEstimate.test.ts#L38 ]
+[test: a page parses its Estimate line in any order, and writes it before the status : https://github.com/SpecDriven/specdriven-app/blob/main/tests/tasks.test.ts#L154 ]
+[test: a page with an estimate it cannot read keeps the line as body : https://github.com/SpecDriven/specdriven-app/blob/main/tests/tasks.test.ts#L165 ]
+[test: a task's estimate is saved and cleared through its document : https://github.com/SpecDriven/specdriven-app/blob/main/tests/tasks.test.ts#L219 ]
 
 ## S3: Reorder tasks by dragging @v1 [proposed]
 
@@ -97,16 +97,16 @@ Integrate with Google Calendar
   can; where it cannot, ours stands with every task only theirs names added
   at the end, so the sync never stalls on it
 
-[test: an order file lists names once, in order, and merges without losing a task : https://github.com/SpecDriven/specdriven-app/blob/main/tests/taskOrder.test.ts#L68 ]
-[test: tasks list in name order until moved, and a move keeps its place : https://github.com/SpecDriven/specdriven-app/blob/main/tests/taskOrder.test.ts#L89 ]
-[test: a renamed task keeps its place, and a deleted one leaves the order : https://github.com/SpecDriven/specdriven-app/blob/main/tests/taskOrder.test.ts#L125 ]
-[test: a task moved to another folder takes its document, and both orders follow : https://github.com/SpecDriven/specdriven-app/blob/main/tests/taskOrder.test.ts#L138 ]
-[test: two teammates reordering apart are both kept by git's own merge : https://github.com/SpecDriven/specdriven-app/blob/main/tests/taskOrder.test.ts#L207 ]
-[test: two teammates reordering the same spot merge on the next sync : https://github.com/SpecDriven/specdriven-app/blob/main/tests/taskOrder.test.ts#L220 ]
-[test: a drop lands before the row's page or after it, and a drop in place moves nothing : https://github.com/SpecDriven/specdriven-app/blob/main/tests/taskOrder.test.ts#L240 ]
-[test: Move up and Move down step one place, and stop at either end : https://github.com/SpecDriven/specdriven-app/blob/main/tests/taskOrder.test.ts#L254 ]
-[test: the sidebar groups keep the listing's order and show empty folders : https://github.com/SpecDriven/specdriven-app/blob/main/tests/taskOrder.test.ts#L263 ]
-[test: the tasks routes list folders, move a task and manage a folder : https://github.com/SpecDriven/specdriven-app/blob/main/tests/taskOrder.test.ts#L275 ]
+[test: an order file lists names once, in order, and merges without losing a task : https://github.com/SpecDriven/specdriven-app/blob/main/tests/taskOrder.test.ts#L65 ]
+[test: tasks list in name order until moved, and a move keeps its place : https://github.com/SpecDriven/specdriven-app/blob/main/tests/taskOrder.test.ts#L86 ]
+[test: a renamed task keeps its place, and a deleted one leaves the order : https://github.com/SpecDriven/specdriven-app/blob/main/tests/taskOrder.test.ts#L122 ]
+[test: a task moved to another folder takes its document, and both orders follow : https://github.com/SpecDriven/specdriven-app/blob/main/tests/taskOrder.test.ts#L135 ]
+[test: two teammates reordering apart are both kept by git's own merge : https://github.com/SpecDriven/specdriven-app/blob/main/tests/taskOrder.test.ts#L204 ]
+[test: two teammates reordering the same spot merge on the next sync : https://github.com/SpecDriven/specdriven-app/blob/main/tests/taskOrder.test.ts#L217 ]
+[test: a drop lands before the row's page or after it, and a drop in place moves nothing : https://github.com/SpecDriven/specdriven-app/blob/main/tests/taskOrder.test.ts#L237 ]
+[test: Move up and Move down step one place, and stop at either end : https://github.com/SpecDriven/specdriven-app/blob/main/tests/taskOrder.test.ts#L251 ]
+[test: the sidebar groups keep the listing's order and show empty folders : https://github.com/SpecDriven/specdriven-app/blob/main/tests/taskOrder.test.ts#L260 ]
+[test: the tasks routes list folders, move a task and manage a folder : https://github.com/SpecDriven/specdriven-app/blob/main/tests/taskOrder.test.ts#L272 ]
 
 ## S4: Task folder menu @v1 [proposed]
 
@@ -121,8 +121,8 @@ Integrate with Google Calendar
 - and Delete names how many tasks go with the folder before it removes them,
   committed and pushed
 
-[test: a task folder is created empty, renamed with its tasks, and deleted with them : https://github.com/SpecDriven/specdriven-app/blob/main/tests/taskOrder.test.ts#L164 ]
-[test: the tasks routes list folders, move a task and manage a folder : https://github.com/SpecDriven/specdriven-app/blob/main/tests/taskOrder.test.ts#L275 ]
+[test: a task folder is created empty, renamed with its tasks, and deleted with them : https://github.com/SpecDriven/specdriven-app/blob/main/tests/taskOrder.test.ts#L161 ]
+[test: the tasks routes list folders, move a task and manage a folder : https://github.com/SpecDriven/specdriven-app/blob/main/tests/taskOrder.test.ts#L272 ]
 
 ## S5: The tasks folder is created and synced @v1 [proposed]
 
@@ -142,8 +142,8 @@ Integrate with Google Calendar
 [test: the Tasks setting is off unless explicitly turned on : https://github.com/SpecDriven/specdriven-app/blob/main/tests/tasks.test.ts#L64 ]
 [test: ensurePageFolder creates the tasks folder once : https://github.com/SpecDriven/specdriven-app/blob/main/tests/tasks.test.ts#L71 ]
 [test: a sync tick creates the tasks folder only when the setting is on : https://github.com/SpecDriven/specdriven-app/blob/main/tests/tasks.test.ts#L80 ]
-[test: a sync tick commits and pushes every file in the tasks folder : https://github.com/SpecDriven/specdriven-app/blob/main/tests/tasks.test.ts#L95 ]
-[test: tasks paths are the folder and what is under it : https://github.com/SpecDriven/specdriven-app/blob/main/tests/tasks.test.ts#L114 ]
+[test: a sync tick commits and pushes every file in the tasks folder : https://github.com/SpecDriven/specdriven-app/blob/main/tests/tasks.test.ts#L92 ]
+[test: tasks paths are the folder and what is under it : https://github.com/SpecDriven/specdriven-app/blob/main/tests/tasks.test.ts#L106 ]
 
 ## S6: Transform non-complient title to allow save of file @v1 [proposed]
 
@@ -187,11 +187,11 @@ Examples
   under its folder name as a title and gets its page the first time it is
   opened
 
-[test: only a subfolder's project.md is a project's page : https://github.com/SpecDriven/specdriven-app/blob/main/tests/taskProjects.test.ts#L56 ]
-[test: a new project starts with its page, which is not listed as a task : https://github.com/SpecDriven/specdriven-app/blob/main/tests/taskProjects.test.ts#L67 ]
-[test: a project is assigned on its page, and the listing names its owner : https://github.com/SpecDriven/specdriven-app/blob/main/tests/taskProjects.test.ts#L97 ]
-[test: a project's page is not renamed, moved or deleted as a task, and no task takes its name : https://github.com/SpecDriven/specdriven-app/blob/main/tests/taskProjects.test.ts#L118 ]
-[test: renaming a project renames its folder and its heading, and deleting it counts only tasks : https://github.com/SpecDriven/specdriven-app/blob/main/tests/taskProjects.test.ts#L139 ]
-[test: a folder made before projects gets its page the first time it is opened : https://github.com/SpecDriven/specdriven-app/blob/main/tests/taskProjects.test.ts#L175 ]
-[test: the sidebar's project header follows its page's heading and owner : https://github.com/SpecDriven/specdriven-app/blob/main/tests/taskProjects.test.ts#L194 ]
-[test: the tasks routes list projects and open a project's page : https://github.com/SpecDriven/specdriven-app/blob/main/tests/taskProjects.test.ts#L215 ]
+[test: only a subfolder's project.md is a project's page : https://github.com/SpecDriven/specdriven-app/blob/main/tests/taskProjects.test.ts#L55 ]
+[test: a new project starts with its page, which is not listed as a task : https://github.com/SpecDriven/specdriven-app/blob/main/tests/taskProjects.test.ts#L66 ]
+[test: a project is assigned on its page, and the listing names its owner : https://github.com/SpecDriven/specdriven-app/blob/main/tests/taskProjects.test.ts#L96 ]
+[test: a project's page is not renamed, moved or deleted as a task, and no task takes its name : https://github.com/SpecDriven/specdriven-app/blob/main/tests/taskProjects.test.ts#L117 ]
+[test: renaming a project renames its folder and its heading, and deleting it counts only tasks : https://github.com/SpecDriven/specdriven-app/blob/main/tests/taskProjects.test.ts#L138 ]
+[test: a folder made before projects gets its page the first time it is opened : https://github.com/SpecDriven/specdriven-app/blob/main/tests/taskProjects.test.ts#L174 ]
+[test: the sidebar's project header follows its page's heading and owner : https://github.com/SpecDriven/specdriven-app/blob/main/tests/taskProjects.test.ts#L193 ]
+[test: the tasks routes list projects and open a project's page : https://github.com/SpecDriven/specdriven-app/blob/main/tests/taskProjects.test.ts#L214 ]
