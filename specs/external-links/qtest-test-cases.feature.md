@@ -92,7 +92,7 @@ plugin goes.
   plugin claims shows among the tickets")
 
 [test: its routes answer while qTest is on, and 404 while it is off : https://github.com/SpecDriven/plugins/blob/main/plugins/qtest/test/qtestPlugin.test.tsx#L85 ]
-[test: a settings file from when qTest was built in keeps it on, in every folder's list : https://github.com/SpecDriven/specdriven-app/blob/main/tests/pluginProfile.test.ts#L538 ]
+[test: a settings file from when qTest was built in keeps it on, in every folder's list : https://github.com/SpecDriven/specdriven-app/blob/main/tests/pluginProfile.test.ts#L545 ]
 [test: turning qTest on in Settings → Plugins installs the plugin and mounts it : https://github.com/SpecDriven/specdriven-app/blob/main/tests/retiredAutoInstall.test.ts#L384 ]
 
 ## S6: The links survive everything the markdown does @v1 [proposed]

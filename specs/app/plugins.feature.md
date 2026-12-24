@@ -729,14 +729,14 @@ one by hand.
 - and plugins from the marketplace take no part: only the built-in ones
   are picked by their data
 
-[test: the list is made from the data once, what has data goes on and Specs goes off where another has some : https://github.com/SpecDriven/specdriven-app/blob/main/tests/pluginProfile.test.ts#L373 ]
-[test: a folder of notebook entries opens on the Notebook alone, and one with specs too shows both : https://github.com/SpecDriven/specdriven-app/blob/main/tests/pluginProfile.test.ts#L418 ]
-[test: a folder used before the check is looked at once, its tasks go on and its empty Specs off : https://github.com/SpecDriven/specdriven-app/blob/main/tests/pluginProfile.test.ts#L522 ]
-[test: a rescan while a folder opens for the first time keeps the list picked from its data : https://github.com/SpecDriven/specdriven-app/blob/main/tests/pluginProfile.test.ts#L458 ]
-[test: a rescan reads the settings after the sync before it has stored its list : https://github.com/SpecDriven/specdriven-app/blob/main/tests/pluginProfile.test.ts#L486 ]
+[test: the list is made from the data once, what has data goes on and Specs goes off where another has some : https://github.com/SpecDriven/specdriven-app/blob/main/tests/pluginProfile.test.ts#L380 ]
+[test: a folder of notebook entries opens on the Notebook alone, and one with specs too shows both : https://github.com/SpecDriven/specdriven-app/blob/main/tests/pluginProfile.test.ts#L425 ]
+[test: a folder used before the check is looked at once, its tasks go on and its empty Specs off : https://github.com/SpecDriven/specdriven-app/blob/main/tests/pluginProfile.test.ts#L529 ]
+[test: a rescan while a folder opens for the first time keeps the list picked from its data : https://github.com/SpecDriven/specdriven-app/blob/main/tests/pluginProfile.test.ts#L465 ]
+[test: a rescan reads the settings after the sync before it has stored its list : https://github.com/SpecDriven/specdriven-app/blob/main/tests/pluginProfile.test.ts#L493 ]
 [test: a folder of notebook entries opens on the Notebook alone, with the README in the pane : https://github.com/SpecDriven/specdriven-app/blob/main/tests/specsPlugin.test.tsx#L200 ]
 [test: a folder with features and notebook entries shows both, Specs first : https://github.com/SpecDriven/specdriven-app/blob/main/tests/specsPlugin.test.tsx#L228 ]
-[test: a folder has Specs data once a feature file lies under its specs folder : https://github.com/SpecDriven/specdriven-app/blob/main/tests/pluginProfile.test.ts#L403 ]
+[test: a folder has Specs data once a feature file lies under its specs folder : https://github.com/SpecDriven/specdriven-app/blob/main/tests/pluginProfile.test.ts#L410 ]
 
 ## S26: Sync waits for the tabs that refresh on the tick @v1 [proposed]
 
@@ -1113,3 +1113,14 @@ Some versions of a plugin would do harm in a newer app: qTest before 2.0.0 looks
 [test: a running copy put back to an old version stops with the rebuild : https://github.com/SpecDriven/specdriven-app/blob/main/tests/pluginTooOld.test.ts#L267 ]
 [test: an old version can't be picked in the marketplace list, and asking for it leaves the newer one : https://github.com/SpecDriven/specdriven-app/blob/main/tests/pluginTooOld.test.ts#L280 ]
 [test: only qTest names a minimum, and a copy that names no version is below it : https://github.com/SpecDriven/specdriven-app/blob/main/tests/pluginTooOld.test.ts#L138 ]
+
+## S46: A plugin that changed its id stays switched on @v1 [proposed]
+
+The GitHub issues plugin was `issues` and is now `github-issues`. A list saved under the old id still means it.
+
+- **Given** a folder's saved plugin list names GitHub issues as `issues`
+- **When** the app reads the list
+- **Then** GitHub issues is on for that folder, as `github-issues`
+- and a list that names both has it once
+
+[test: a list that names the Issues plugin by its old id has GitHub issues on : https://github.com/SpecDriven/specdriven-app/blob/main/tests/pluginProfile.test.ts#L373 ]
