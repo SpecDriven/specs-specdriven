@@ -214,5 +214,5 @@ An edit of the feature's file that the app has not absorbed yet — another scen
 [test: only a published scenario can be unpublished : https://github.com/SpecDriven/specdriven-app/blob/main/tests/unpublish.test.ts#L107 ]
 [test: an unpublished spec keeps its tests and links, and the change is committed and pushed : https://github.com/SpecDriven/specdriven-app/blob/main/tests/unpublish.test.ts#L115 ]
 [test: an unpublish survives an edit of the file the app has not absorbed yet : https://github.com/SpecDriven/specdriven-app/blob/main/tests/unpublish.test.ts#L144 ]
-[test: with the setting on, Back to proposed moves the scenario back : https://github.com/SpecDriven/specdriven-app/blob/main/tests/unpublishChip.test.tsx#L149 ]
+[test: with the setting on, Back to proposed moves the scenario back : https://github.com/SpecDriven/specdriven-app/blob/main/tests/unpublishChip.test.tsx#L158 ]
 [test: with the setting off, it is a plain badge : https://github.com/SpecDriven/specdriven-app/blob/main/tests/unpublishChip.test.tsx#L167 ]

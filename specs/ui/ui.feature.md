@@ -506,7 +506,7 @@ proposed and published work is visible at a glance without opening a feature.
 
 [test: shows each status count with a glyph and names the triplet : https://github.com/SpecDriven/specdriven-app/blob/main/tests/statusCounts.test.tsx#L11 ]
 [test: renders nothing when there are no scenarios : https://github.com/SpecDriven/specdriven-app/blob/main/tests/statusCounts.test.tsx#L26 ]
-[test: counts zero in a status without hiding the others : https://github.com/SpecDriven/specdriven-app/blob/main/tests/statusCounts.test.tsx#L30 ]
+[test: counts zero in a status without hiding the others : https://github.com/SpecDriven/specdriven-app/blob/main/tests/statusCounts.test.tsx#L37 ]
 
 ## S13: A push that fails is shown @v1 [proposed]
 
