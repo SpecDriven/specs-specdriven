@@ -158,9 +158,10 @@ where it is and keeps working.
 - Under the bar, beside the title — editable for a draft or proposed
   scenario, a read-only heading for a published one — and the version, the
   status is a chip: a draft's opens a menu with Propose and Publish, a
-  proposed scenario's with Publish only, and a published scenario's is a
-  plain badge — or, while Settings allows deleting published specs, a menu
-  with Back to proposed ("Unpublish a Spec"). `⌘⏎` picks the first of them. A published scenario carries no
+  proposed scenario's with Publish only, a published scenario's with Mark as
+  implemented, and an implemented scenario's with Back to published
+  (specification-states.feature.md). While Settings allows deleting published
+  specs, the last two also have Back to proposed ("Unpublish a Spec"). `⌘⏎` picks the first of them. A published scenario carries no
   save action at all: the only things it can still change are its links, and
   those save themselves (traceability.feature.md).
 - Below the bar one column scrolls: the body's Markdown editor, at least 40%
@@ -191,7 +192,7 @@ where it is and keeps working.
 [test: an opened, unedited scenario's card is where it was : https://github.com/SpecDriven/specdriven-app/blob/main/tests/specEditorPane.test.tsx#L26 ]
 [test: a new scenario is appended (or placed at insertAt) and its card is found there : https://github.com/SpecDriven/specdriven-app/blob/main/tests/specEditorPane.test.tsx#L34 ]
 [test: a scenario the feature never received highlights nothing : https://github.com/SpecDriven/specdriven-app/blob/main/tests/specEditorPane.test.tsx#L62 ]
-[test: with the setting off, it is a plain badge : https://github.com/SpecDriven/specdriven-app/blob/main/tests/unpublishChip.test.tsx#L167 ]
+[test: with the setting off, it has no Back to proposed : https://github.com/SpecDriven/specdriven-app/blob/main/tests/unpublishChip.test.tsx#L176 ]
 
 ## S9: Unpublish a Spec @v1 [proposed]
 
@@ -203,7 +204,9 @@ tests and links — and its body and title are editable in the pane. The change
 is committed and pushed right away, as a Delete Published Spec is. Publish
 takes it back to [published].
 
-With the setting off, the published status chip is a plain badge, and the
+An implemented scenario moves back to proposed in the same way.
+
+With the setting off, the status chip's menu has no Back to proposed, and the
 server refuses the change too.
 
 An edit of the feature's file that the app has not absorbed yet — another scenario rewritten by hand or by an agent, seconds before — is kept, and does not take the unpublish back.
@@ -215,4 +218,5 @@ An edit of the feature's file that the app has not absorbed yet — another scen
 [test: an unpublished spec keeps its tests and links, and the change is committed and pushed : https://github.com/SpecDriven/specdriven-app/blob/main/tests/unpublish.test.ts#L115 ]
 [test: an unpublish survives an edit of the file the app has not absorbed yet : https://github.com/SpecDriven/specdriven-app/blob/main/tests/unpublish.test.ts#L144 ]
 [test: with the setting on, Back to proposed moves the scenario back : https://github.com/SpecDriven/specdriven-app/blob/main/tests/unpublishChip.test.tsx#L158 ]
-[test: with the setting off, it is a plain badge : https://github.com/SpecDriven/specdriven-app/blob/main/tests/unpublishChip.test.tsx#L167 ]
+[test: with the setting off, it has no Back to proposed : https://github.com/SpecDriven/specdriven-app/blob/main/tests/unpublishChip.test.tsx#L176 ]
+[test: an implemented scenario can be moved back to proposed : https://github.com/SpecDriven/specdriven-app/blob/main/tests/implemented.test.ts#L226 ]

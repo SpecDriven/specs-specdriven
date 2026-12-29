@@ -488,7 +488,7 @@ agent or plugin calling the API gets the same.
 
 The `Features` section head in the left pane carries a small rollup of how
 many scenarios the project has in each status, so the balance of draft,
-proposed and published work is visible at a glance without opening a feature.
+proposed, published and implemented work is visible at a glance without opening a feature.
 
 - Given: a project whose features hold scenarios in a mix of draft, proposed
   and published states
@@ -500,12 +500,18 @@ proposed and published work is visible at a glance without opening a feature.
   when a Status, Assignee or attribute filter narrows the tree below.
 - A status with no scenarios still shows its `0`, so the three always read
   together.
+- A fourth count, implemented, joins them once the project has an implemented
+  scenario; those are not in the published count.
+- In a sidebar too narrow for the counts, the Filter chip and the head's
+  action icons on one line, the chip and the icons go to a second line.
 - A project with no scenarios at all shows no rollup rather than three zeroes.
 - The rollup names itself for a screen reader as `<n> draft, <n> proposed,
-  <n> published`; the glyphs themselves are decorative.
+  <n> published`, with `<n> implemented` after it when there are any; the
+  glyphs themselves are decorative.
 
 [test: shows each status count with a glyph and names the triplet : https://github.com/SpecDriven/specdriven-app/blob/main/tests/statusCounts.test.tsx#L11 ]
 [test: renders nothing when there are no scenarios : https://github.com/SpecDriven/specdriven-app/blob/main/tests/statusCounts.test.tsx#L26 ]
+[test: an implemented count joins once there is one : https://github.com/SpecDriven/specdriven-app/blob/main/tests/statusCounts.test.tsx#L30 ]
 [test: counts zero in a status without hiding the others : https://github.com/SpecDriven/specdriven-app/blob/main/tests/statusCounts.test.tsx#L37 ]
 
 ## S13: A push that fails is shown @v1 [proposed]
