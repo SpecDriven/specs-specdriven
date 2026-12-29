@@ -4,4 +4,4 @@
 
 **Updated by:** vydra
 
-A specification can be either 'draft','proposed','published, o
+A specification can be either 'draft','proposed','published', or 'implemented'
