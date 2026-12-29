@@ -47,7 +47,7 @@ Formats so far:
   tickets and the qTest test case where they used to be, finds none, and
   would write the files without them.
 
-## S1: A blocked app does not push @v1 [proposed]
+## S1: A blocked app does not push @v1 [published]
 
 **Updated by:** vydra
 
