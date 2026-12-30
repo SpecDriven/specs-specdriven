@@ -33,8 +33,9 @@ Test: qTest, XRay
 
 **Updated by:** vydra
 
-Functional specifications should be stored in a separate data store- not with the code.
-Architecture and design documents should be stored and versined with the code
+Functional specifications should be stored in a separate data store -- not with the code.
+Functional specs should have their own versioning scheme.
+Architecture and design documents should be stored and versioned with the code.
 
 ## S4: Executable Specs via Test Traceability @v1 [proposed]
 
