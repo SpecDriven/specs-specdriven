@@ -39,7 +39,8 @@ Test: qTest, XRay
 2. Functional specs should have their own versioning scheme.
 3. Architecture and design documents should be stored and versioned with the code.
 4. Functional specifications are also the test cases.
-5. Spe
+5. Strategic requirements, roadmaps, etc. are elaborated into 
+6. Specifications can be written before the code, but often are extracted from the code.
 
 ## S4: Executable Specs via Test Traceability @v1 [proposed]
 
