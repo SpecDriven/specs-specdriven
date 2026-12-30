@@ -38,7 +38,8 @@ Test: qTest, XRay
    2. For complex business systems, specifications last much longer then the current code repo setup.
 2. Functional specs should have their own versioning scheme.
 3. Architecture and design documents should be stored and versioned with the code.
-4. 
+4. Functional specifications are also the test cases.
+5. Spe
 
 ## S4: Executable Specs via Test Traceability @v1 [proposed]
 
