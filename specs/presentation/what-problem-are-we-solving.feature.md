@@ -33,14 +33,16 @@ Test: qTest, XRay
 
 **Updated by:** vydra
 
-1. Functional specifications should be stored in a separate data store -- not with the code.
+1. Functional specification should be written for the 
+2. Functional specifications should be stored in a separate data store -- not with the code.
    1. Must be easily read and modified by all team members, not just develoeprs.
    2. For complex business systems, specifications last much longer then the current code repo setup.
-2. Functional specs should have their own versioning scheme.
-3. Architecture and design documents should be stored and versioned with the code.
-4. Functional specifications are also the test cases.
-5. Strategic requirements, roadmaps, etc. are elaborated into 
-6. Specifications can be written before the code, but often are extracted from the code.
+3. Functional specs should have their own versioning scheme.
+4. Architecture and design documents should be stored and versioned with the code.
+5. 
+6. Functional specifications are also the test cases.
+7. Strategic requirements and roadmaps are elaborated into detailed specs.
+8. Specifications can be written before the code, but often are extracted from the code.
 
 ## S4: Executable Specs via Test Traceability @v1 [proposed]
 
