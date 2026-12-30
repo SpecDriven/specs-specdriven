@@ -19,11 +19,11 @@ Test: qTest, XRay
 
 ![tower-of-babel.excalidraw](/.images/tower-of-babel-excalidraw-1803c5ef.svg)
 
-## S2: Where they should be @v1 [proposed]
+## S2: Where they should be @v1 [published]
 
 **Created by:** David Vydra
 
-**Updated by:** David Vydra
+**Updated by:** vydra
 
 ![tower-finished.excalidraw](/.images/tower-finished-excalidraw-b5a57a81.svg)
 
