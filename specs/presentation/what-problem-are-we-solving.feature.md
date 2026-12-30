@@ -31,14 +31,9 @@ Test: qTest, XRay
 
 **Created by:** David Vydra
 
-**Updated by:** David Vydra
+**Updated by:** vydra
 
-BDD has been widely used befor the AI Era.
-
-The most famous BDD tool is Cucumber. 
-Its goal was to support Executable Specifications.
-
-Unfortunately, PMs never used it!
+Functional specifications SHOULD be stored in a separate data store, NOT with the code.
 
 ## S4: Executable Specs via Test Traceability @v1 [proposed]
 
